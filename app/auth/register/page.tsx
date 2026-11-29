@@ -204,7 +204,7 @@ function RegisterContent() {
               {step === 1 ? (
                 <div className="text-center space-y-1">
                   <h1 className="text-2xl font-bold text-workhoops-primary">Únete a WorkHoops</h1>
-                  <p className="text-sm text-gray-500">El mercado de baloncesto más grande de España y LATAM</p>
+                  <p className="text-sm text-gray-500">Crea tu perfil gratis y deja que los clubes te encuentren</p>
                 </div>
               ) : (
                 <div className="text-center space-y-1">

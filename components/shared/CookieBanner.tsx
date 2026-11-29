@@ -36,52 +36,64 @@ export function CookieBanner() {
   if (!isVisible) return null
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4">
+    <div className="fixed bottom-0 left-0 right-0 z-50 p-2 sm:p-4">
       <Card className="max-w-4xl mx-auto shadow-2xl border-2">
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {!showSettings ? (
-            /* Basic Banner */
-            <div className="flex flex-col lg:flex-row items-start lg:items-center gap-4">
+            /* Basic Banner — compacto en movil para no tapar el contenido */
+            <div className="flex flex-col lg:flex-row items-start lg:items-center gap-3 lg:gap-4">
               <div className="flex items-start space-x-3 flex-1">
-                <Cookie className="w-6 h-6 text-workhoops-accent flex-shrink-0 mt-1" />
+                <Cookie className="w-5 h-5 sm:w-6 sm:h-6 text-workhoops-accent flex-shrink-0 mt-0.5" />
                 <div className="flex-1">
-                  <h3 className="font-semibold text-gray-900 mb-2">
+                  <h3 className="font-semibold text-gray-900 text-sm sm:text-base mb-1 sm:mb-2">
                     🍪 Respetamos tu privacidad
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    Utilizamos cookies esenciales para el funcionamiento del sitio y cookies opcionales 
-                    para mejorar tu experiencia. Puedes elegir qué tipos de cookies aceptar.
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    <span className="hidden sm:inline">
+                      Utilizamos cookies esenciales para el funcionamiento del sitio y cookies opcionales
+                      para mejorar tu experiencia. Puedes elegir qué tipos de cookies aceptar.
+                    </span>
+                    <span className="sm:hidden">
+                      Usamos cookies esenciales y, si quieres, opcionales para mejorar la web.
+                    </span>
                   </p>
-                  <div className="mt-2">
-                    <Link href="/legal/cookies" className="text-workhoops-accent text-sm hover:underline">
-                      Más información sobre cookies
+                  <div className="mt-1 sm:mt-2 flex items-center gap-3">
+                    <Link href="/legal/cookies" className="text-workhoops-accent text-xs sm:text-sm hover:underline">
+                      Más información
                     </Link>
+                    <button
+                      type="button"
+                      onClick={() => setShowSettings(true)}
+                      className="text-gray-500 text-xs sm:text-sm hover:underline lg:hidden"
+                    >
+                      Configurar
+                    </button>
                   </div>
                 </div>
               </div>
-              
-              <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-                <Button 
-                  variant="outline" 
+
+              <div className="flex flex-row gap-2 sm:gap-3 w-full lg:w-auto">
+                <Button
+                  variant="outline"
                   size="sm"
                   onClick={() => setShowSettings(true)}
-                  className="w-full sm:w-auto"
+                  className="hidden lg:inline-flex"
                 >
                   <Settings className="w-4 h-4 mr-2" />
                   Configurar
                 </Button>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
+                <Button
+                  variant="outline"
+                  size="sm"
                   onClick={rejectAll}
-                  className="w-full sm:w-auto"
+                  className="flex-1 lg:flex-none"
                 >
                   Solo necesarias
                 </Button>
-                <Button 
-                  size="sm" 
+                <Button
+                  size="sm"
                   onClick={acceptAll}
-                  className="w-full sm:w-auto bg-workhoops-accent hover:bg-orange-600"
+                  className="flex-1 lg:flex-none bg-workhoops-accent hover:bg-orange-600"
                 >
                   Aceptar todas
                 </Button>

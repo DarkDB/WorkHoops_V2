@@ -35,6 +35,26 @@ function isExpired(deadline: Date | null): boolean {
   return new Date(deadline) < new Date()
 }
 
+async function countOpportunitiesThisWeek(): Promise<number> {
+  const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+
+  try {
+    return await prisma.opportunity.count({
+      where: {
+        status: 'publicada',
+        publishedAt: { gte: sevenDaysAgo },
+        OR: [
+          { deadline: null },
+          { deadline: { gte: new Date() } },
+        ],
+      },
+    })
+  } catch (error) {
+    console.error('Error counting weekly opportunities:', error)
+    return 0
+  }
+}
+
 async function getOpportunities(searchParams: OpportunitiesPageProps['searchParams']) {
   const page = Math.max(1, parseInt(searchParams.page || '1'))
   const limit = 12
@@ -238,9 +258,10 @@ function OpportunitiesLoading() {
 }
 
 export default async function OpportunitiesPage({ searchParams }: OpportunitiesPageProps) {
-  const [{ opportunities, pagination }, session] = await Promise.all([
+  const [{ opportunities, pagination }, session, newThisWeek] = await Promise.all([
     getOpportunities(searchParams),
     getServerSession(authOptions),
+    countOpportunitiesThisWeek(),
   ])
 
   const GUEST_LIMIT = 6
@@ -271,9 +292,11 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
             </Link>
           </div>
           
-          {/* Urgency banner */}
+          {/* Banner informativo: solo anuncia novedades cuando las hay de verdad */}
           <div className="mt-4 mb-2 inline-flex items-center gap-2 bg-orange-50 border border-orange-200 text-orange-800 text-sm font-medium px-4 py-2 rounded-full">
-            🔥 Mercado activo — Nuevas oportunidades esta semana · Regístrate para no perderte ninguna
+            {newThisWeek > 0
+              ? `🔥 ${newThisWeek} ${newThisWeek === 1 ? 'oferta nueva' : 'ofertas nuevas'} esta semana · Regístrate para no perderte ninguna`
+              : '📩 Regístrate gratis y te avisamos en cuanto se publique una oferta que encaje contigo'}
           </div>
 
           {/* Simple search */}
