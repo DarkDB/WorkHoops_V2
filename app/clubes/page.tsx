@@ -106,7 +106,7 @@ export default async function ClubesPage({ searchParams }: ClubesPageProps) {
 
       <section className="py-3 bg-orange-50 border-b border-orange-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-orange-800 font-medium text-sm">🏟️ Descubre los clubs que están fichando este verano</p>
+          <p className="text-orange-800 font-medium text-sm">🏟️ Clubes con página pública en WorkHoops · entra y mira sus ofertas abiertas</p>
         </div>
       </section>
 

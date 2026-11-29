@@ -12,7 +12,6 @@ import {
   Briefcase,
   Heart,
   Trophy,
-  ArrowUp,
   ArrowDown
 } from 'lucide-react'
 import { Progress } from '@/components/ui/progress'
@@ -296,12 +295,9 @@ export function DashboardAnalytics() {
               <div className="text-3xl font-bold text-gray-900">
                 {analytics.profileViews || 0}
               </div>
-              <div className="flex items-center gap-1 mt-1">
-                <ArrowUp className="w-3 h-3 text-green-600" />
-                <p className="text-xs text-green-600">
-                  +12% esta semana
-                </p>
-              </div>
+              <p className="text-xs text-gray-500 mt-1">
+                Visitas acumuladas a tu perfil
+              </p>
             </CardContent>
           </Card>
 

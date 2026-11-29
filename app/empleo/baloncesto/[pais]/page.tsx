@@ -373,7 +373,7 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-sm text-gray-600">
-                  Publica tus ofertas y llega a miles de jugadores y entrenadores en {data.nombre}.
+                  Publica tus ofertas y llega a los jugadores y entrenadores registrados en {data.nombre}.
                 </p>
                 <Link href="/publicar">
                   <Button variant="outline" className="w-full">

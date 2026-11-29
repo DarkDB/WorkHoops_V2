@@ -116,14 +116,14 @@ function LoginContent() {
               <span className="text-xl">🏀</span>
               <div>
                 <p className="font-semibold text-workhoops-primary text-sm">Bienvenido de nuevo</p>
-                <p className="text-xs text-gray-500">Hay nuevas oportunidades esperándote.</p>
+                <p className="text-xs text-gray-500">Tu perfil y tus candidaturas te esperan.</p>
               </div>
             </div>
             <ul className="space-y-1">
               {[
-                'Jugadores encontrando equipo cada semana',
-                'Clubes publicando nuevas ofertas',
-                'Mercado de verano activo ahora',
+                'Tu perfil visible para los clubes de la plataforma',
+                'Aviso por email cuando se publica una oferta que encaja',
+                'Gratis para jugadores y entrenadores',
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2 text-xs text-gray-600">
                   <span className="text-green-500 font-bold">✓</span>

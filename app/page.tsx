@@ -18,6 +18,11 @@ async function getHomeData() {
         where: {
           status: 'publicada',
           publishedAt: { not: null },
+          // Solo ofertas realmente abiertas: sin fecha limite o con fecha limite futura
+          OR: [
+            { deadline: null },
+            { deadline: { gte: new Date() } },
+          ],
         },
         take: 6,
         orderBy: [
@@ -49,8 +54,21 @@ async function getHomeData() {
   }
 }
 
+// Una metrica por debajo de este valor resta credibilidad en vez de sumarla,
+// asi que no se muestra hasta que el numero real la alcanza.
+const MIN_STAT_TO_DISPLAY = 10
+
 export default async function HomePage() {
   const { featuredOpportunities, stats } = await getHomeData()
+
+  const statCards = stats
+    ? [
+        { value: stats.opportunities, label: 'Oportunidades publicadas' },
+        { value: stats.users, label: 'Usuarios registrados' },
+        { value: stats.organizations, label: 'Clubes verificados' },
+        { value: stats.profiles, label: 'Perfiles de talento' },
+      ].filter((card) => card.value >= MIN_STAT_TO_DISPLAY)
+    : []
 
   // Summer banner: visible only in July (6) and August (7) — getMonth() is 0-indexed
   const currentMonth = new Date().getMonth()
@@ -157,7 +175,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {stats && (
+      {statCards.length >= 2 && (
       <section className="py-16 bg-gradient-to-br from-workhoops-accent to-orange-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -170,33 +188,14 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 fade-in-stagger">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center card-hover">
-              <div className="text-4xl lg:text-5xl font-black text-white mb-2">
-                {stats.opportunities.toLocaleString('es-ES')}
+            {statCards.map((card) => (
+              <div key={card.label} className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center card-hover">
+                <div className="text-4xl lg:text-5xl font-black text-white mb-2">
+                  {card.value.toLocaleString('es-ES')}
+                </div>
+                <div className="text-orange-100 font-medium">{card.label}</div>
               </div>
-              <div className="text-orange-100 font-medium">Oportunidades publicadas</div>
-            </div>
-
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center card-hover">
-              <div className="text-4xl lg:text-5xl font-black text-white mb-2">
-                {stats.users.toLocaleString('es-ES')}
-              </div>
-              <div className="text-orange-100 font-medium">Usuarios registrados</div>
-            </div>
-
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center card-hover">
-              <div className="text-4xl lg:text-5xl font-black text-white mb-2">
-                {stats.organizations.toLocaleString('es-ES')}
-              </div>
-              <div className="text-orange-100 font-medium">Clubes verificados</div>
-            </div>
-
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center card-hover">
-              <div className="text-4xl lg:text-5xl font-black text-white mb-2">
-                {stats.profiles.toLocaleString('es-ES')}
-              </div>
-              <div className="text-orange-100 font-medium">Perfiles de talento</div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -257,7 +256,7 @@ export default async function HomePage() {
                 Oportunidades destacadas
               </h2>
               <p className="text-lg text-gray-600">
-                Las últimas ofertas verificadas por nuestro equipo
+                Ofertas abiertas ahora mismo, revisadas una a una
               </p>
             </div>
             <Link href="/oportunidades">
@@ -268,6 +267,28 @@ export default async function HomePage() {
             </Link>
           </div>
 
+          {featuredOpportunities.length === 0 ? (
+            <div className="bg-white border border-gray-200 rounded-xl p-10 text-center">
+              <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Target className="w-6 h-6 text-workhoops-accent" />
+              </div>
+              <p className="text-xl font-bold text-gray-900 mb-2">
+                Ahora mismo no hay ofertas abiertas
+              </p>
+              <p className="text-gray-600 mb-6 max-w-xl mx-auto">
+                Los clubes publican a lo largo de toda la temporada. Crea tu perfil y te avisamos
+                en cuanto se abra una que encaje contigo.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Link href="/auth/register">
+                  <Button className="px-6">Avisadme de nuevas ofertas</Button>
+                </Link>
+                <Link href="/publicar">
+                  <Button variant="outline" className="px-6">Soy un club, quiero publicar</Button>
+                </Link>
+              </div>
+            </div>
+          ) : (
           <div className="relative">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 fade-in-stagger">
               {/* First 2 cards — always visible */}
@@ -316,11 +337,16 @@ export default async function HomePage() {
                       Ver todas las ofertas →
                     </Button>
                   </Link>
-                  <p className="text-xs text-gray-400">Ya hay +200 jugadores registrados</p>
+                  {stats && stats.profiles >= MIN_STAT_TO_DISPLAY && (
+                    <p className="text-xs text-gray-400">
+                      Ya hay {stats.profiles.toLocaleString('es-ES')} perfiles de talento en WorkHoops
+                    </p>
+                  )}
                 </div>
               </div>
             )}
           </div>
+          )}
 
           <div className="text-center mt-8 sm:hidden">
             <Link href="/oportunidades">
@@ -337,7 +363,7 @@ export default async function HomePage() {
       <section className="py-16 bg-workhoops-accent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-            El mercado de verano no espera. ¿Tu perfil está listo?
+            Tu perfil es lo primero que ve un club. ¿Está listo?
           </h2>
           <p className="text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
             Únete gratis y aparece en las búsquedas de clubes de toda España y LATAM

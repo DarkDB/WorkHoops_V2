@@ -563,12 +563,12 @@ export async function sendWelcomeEmail(
 
     const roleContent: Record<RoleKey, { subject: string; headline: string; subheadline: string; body: string; ctaLabel: string; ctaUrl: string }> = {
       jugador: {
-        subject: '¡Bienvenido a WorkHoops! Este verano puede cambiar tu carrera',
+        subject: '¡Bienvenido a WorkHoops! Empieza por completar tu perfil',
         headline: 'Tu carrera empieza ahora, ' + userName.split(' ')[0],
         subheadline: 'Los clubes ya están buscando jugadores como tú',
         body: `
           <p style="color: #555; margin: 0 0 16px 0; line-height: 1.7; font-size: 15px;">
-            Has dado el primer paso. Este verano puede ser diferente — puede ser el verano en que un club te encuentre, te vea jugar y te haga una oferta.
+            Has dado el primer paso. Ahora toca lo que de verdad cambia las cosas: que un club pueda encontrarte, ver cómo juegas y contactarte.
           </p>
           <p style="color: #555; margin: 0 0 28px 0; line-height: 1.7; font-size: 15px;">
             En WorkHoops, los clubes buscan activamente jugadores. Con un perfil completo, <strong>ellos te encuentran a ti</strong>. No al revés.
@@ -650,8 +650,8 @@ export async function sendWelcomeEmail(
 
     const banners: Record<string, string> = {
       jugador: `<div style="background: linear-gradient(135deg, #FF6B1A, #e05a10); padding: 28px 36px;">
-        <h2 style="color: white; margin: 0; font-size: 22px; font-weight: 700;">Este verano puede cambiar tu carrera, ${userName.split(' ')[0]} 🔥</h2>
-        <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 15px; line-height: 1.5;">Los clubes ya están buscando jugadores. ¿Está tu perfil listo?</p>
+        <h2 style="color: white; margin: 0; font-size: 22px; font-weight: 700;">Tu perfil es tu carta de presentación, ${userName.split(' ')[0]} 🔥</h2>
+        <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 15px; line-height: 1.5;">Es lo primero que ve un club cuando busca. ¿Está listo?</p>
       </div>`,
       entrenador: `<div style="background: linear-gradient(135deg, #1e3a5f, #0f2a4a); padding: 28px 36px;">
         <h2 style="color: white; margin: 0; font-size: 22px; font-weight: 700;">Tu filosofía de juego merece ser vista, ${userName.split(' ')[0]} 🎯</h2>

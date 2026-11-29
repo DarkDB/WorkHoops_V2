@@ -53,6 +53,7 @@ type PipelineStatus = 'SAVED' | 'CONTACTED' | 'INVITED' | 'SIGNED' | 'REJECTED'
 export default function PerfilesPage() {
   const { data: session } = useSession()
   const [profiles, setProfiles] = useState<TalentProfile[]>([])
+  const [totalProfiles, setTotalProfiles] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
   const [roleFilter, setRoleFilter] = useState('all')
@@ -134,9 +135,11 @@ export default function PerfilesPage() {
       const response = await fetch(`/api/talent/list${query.toString() ? `?${query.toString()}` : ''}`)
       const data = await response.json()
       setProfiles(data.profiles || [])
+      setTotalProfiles(typeof data.total === 'number' ? data.total : (data.profiles || []).length)
     } catch (error) {
       console.error('Error fetching profiles:', error)
       setProfiles([])
+      setTotalProfiles(0)
     } finally {
       setIsLoading(false)
     }
@@ -327,7 +330,17 @@ export default function PerfilesPage() {
                     Solo jugadores disponibles
                   </label>
                 )}
-                <p className="text-sm text-gray-600">{profiles.length} perfiles encontrados</p>
+                <p className="text-sm text-gray-600">
+                  {totalProfiles} {totalProfiles === 1 ? 'perfil encontrado' : 'perfiles encontrados'}
+                  {!session && totalProfiles > profiles.length && (
+                    <>
+                      {' · '}
+                      <Link href="/auth/register" className="text-workhoops-accent font-medium hover:underline">
+                        regístrate gratis para verlos todos
+                      </Link>
+                    </>
+                  )}
+                </p>
               </div>
 
               <div className="md:col-span-1 flex justify-end">
