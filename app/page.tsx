@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Search, Target, Users, Shield, CheckCircle, Star, Award } from 'lucide-react'
+import { ArrowRight, Search, Target, Users, Shield, CheckCircle, Star, Award, MapPin, Ruler, Building2, UserPlus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -8,12 +8,13 @@ import { Navbar } from '@/components/shared/Navbar'
 import { OpportunityCard } from '@/components/shared/OpportunityCard'
 import { prisma } from '@/lib/prisma'
 import { getSiteStats } from '@/lib/site-stats'
+import { getHomeTalent } from '@/lib/home-talent'
 import { getOpportunityTypeLabel, getOpportunityTypeColor, formatRelativeTime } from '@/lib/utils'
 export const revalidate = 300
 
 async function getHomeData() {
   try {
-    const [featuredOpportunities, stats] = await Promise.all([
+    const [featuredOpportunities, stats, talent] = await Promise.all([
       prisma.opportunity.findMany({
         where: {
           status: 'publicada',
@@ -39,19 +40,41 @@ async function getHomeData() {
         },
       }),
       getSiteStats(),
+      getHomeTalent(6),
     ])
 
     return {
       featuredOpportunities,
       stats,
+      talent,
     }
   } catch (error) {
     console.error('Error fetching home data:', error)
     return {
       featuredOpportunities: [],
       stats: null,
+      talent: { profiles: [], total: 0 },
     }
   }
+}
+
+const POSITION_LABELS: Record<string, string> = {
+  base: 'Base',
+  escolta: 'Escolta',
+  alero: 'Alero',
+  ala_pivot: 'Ala-pívot',
+  'ala-pivot': 'Ala-pívot',
+  pivot: 'Pívot',
+}
+
+function positionLabel(position: string | null): string | null {
+  if (!position) return null
+  return POSITION_LABELS[position.toLowerCase()] || position
+}
+
+const AVAILABILITY_LABELS: Record<string, string> = {
+  AVAILABLE: 'Disponible',
+  OPEN_TO_OFFERS: 'Abierto a ofertas',
 }
 
 // Una metrica por debajo de este valor resta credibilidad en vez de sumarla,
@@ -59,7 +82,7 @@ async function getHomeData() {
 const MIN_STAT_TO_DISPLAY = 10
 
 export default async function HomePage() {
-  const { featuredOpportunities, stats } = await getHomeData()
+  const { featuredOpportunities, stats, talent } = await getHomeData()
 
   const statCards = stats
     ? [
@@ -111,32 +134,38 @@ export default async function HomePage() {
               <div className="space-y-4">
                 <div className="inline-flex items-center space-x-2 bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium">
                   <Star className="w-4 h-4" />
-                  <span>Gratis para jugadores · España y LATAM</span>
+                  <span>
+                    {talent.total >= MIN_STAT_TO_DISPLAY
+                      ? `${talent.total} perfiles disponibles · España y LATAM`
+                      : 'España y LATAM · Gratis para jugadores'}
+                  </span>
                 </div>
 
                 <h1 className="text-4xl lg:text-6xl font-black text-workhoops-primary leading-tight">
-                  Tu próximo contrato de{' '}
+                  El talento del{' '}
                   <span className="text-workhoops-accent">baloncesto</span>{' '}
-                  empieza aquí.
+                  español, en un solo sitio.
                 </h1>
 
                 <p className="text-lg lg:text-xl text-gray-600 max-w-2xl leading-relaxed">
-                  Crea tu perfil gratis y deja que los clubes de España y LATAM te encuentren. Sin intermediarios, sin agentes.
+                  Los clubes filtran por posición, categoría y provincia, y contactan directo.
+                  Los jugadores y entrenadores crean su perfil gratis y dejan que los encuentren.
+                  Sin intermediarios, sin agentes.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/auth/register">
+                <Link href="/talento/perfiles">
                   <Button size="lg" className="px-8 py-4 text-lg">
                     <Search className="w-5 h-5 mr-2" />
-                    Crear mi perfil gratis
+                    Ver talento disponible
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
                 </Link>
 
-                <Link href="/publicar">
+                <Link href="/auth/register">
                   <Button size="lg" variant="outline" className="px-8 py-4 text-lg border-2">
-                    ¿Eres un club? Publica gratis →
+                    Crear mi perfil gratis →
                   </Button>
                 </Link>
               </div>
@@ -152,7 +181,7 @@ export default async function HomePage() {
                 </div>
                 <div className="flex items-center space-x-2">
                   <Star className="w-4 h-4 text-orange-500" />
-                  <span>Gratuito para jugadores</span>
+                  <span>Primera oferta gratis para clubes</span>
                 </div>
               </div>
             </div>
@@ -174,6 +203,137 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Dos caminos: club y talento */}
+      <section className="py-12 bg-white border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="rounded-2xl border-2 border-workhoops-accent/30 bg-orange-50 p-8">
+              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
+                <Building2 className="w-6 h-6 text-workhoops-accent" />
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">Soy club o agencia</h2>
+              <p className="text-gray-600 mb-6">
+                Mira quién está disponible, filtra por posición, categoría y provincia, y
+                contacta sin intermediarios. Publicar tu primera oferta es gratis.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link href="/talento/perfiles">
+                  <Button className="w-full sm:w-auto px-6">Ver talento disponible</Button>
+                </Link>
+                <Link href="/publicar">
+                  <Button variant="outline" className="w-full sm:w-auto px-6 bg-white">
+                    Publicar una oferta
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border-2 border-gray-200 bg-gray-50 p-8">
+              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
+                <UserPlus className="w-6 h-6 text-workhoops-primary" />
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">Soy jugador o entrenador</h2>
+              <p className="text-gray-600 mb-6">
+                Crea tu perfil gratis con tu posición, tu nivel y tu vídeo. Es lo que ve un club
+                cuando busca a alguien como tú, y te avisamos de cada oferta que encaje.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link href="/auth/register">
+                  <Button className="w-full sm:w-auto px-6">Crear mi perfil gratis</Button>
+                </Link>
+                <Link href="/oportunidades">
+                  <Button variant="outline" className="w-full sm:w-auto px-6 bg-white">
+                    Ver ofertas
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Talento disponible — el inventario real de la plataforma */}
+      {talent.profiles.length > 0 && (
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-10">
+              <div>
+                <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
+                  Talento disponible ahora
+                </h2>
+                <p className="text-lg text-gray-600">
+                  Jugadores y entrenadores con el perfil al día, listos para que un club los contacte
+                </p>
+              </div>
+              <Link href="/talento/perfiles">
+                <Button variant="outline" className="whitespace-nowrap">
+                  {talent.total > talent.profiles.length
+                    ? `Ver los ${talent.total} perfiles`
+                    : 'Ver todos los perfiles'}
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 fade-in-stagger">
+              {talent.profiles.map((profile) => (
+                <Link key={profile.id} href={`/talento/perfiles/${profile.id}`} className="block">
+                  <Card className="h-full hover:shadow-lg transition-shadow">
+                    <CardContent className="p-6">
+                      <div className="flex items-center space-x-3 mb-4">
+                        <div className="w-12 h-12 bg-gradient-to-br from-workhoops-accent to-orange-600 rounded-full flex items-center justify-center text-white text-lg font-bold flex-shrink-0">
+                          {profile.fullName.charAt(0).toUpperCase()}
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="font-semibold text-gray-900 flex items-center gap-1 truncate">
+                            <span className="truncate">{profile.fullName}</span>
+                            {profile.verified && <CheckCircle className="w-4 h-4 text-blue-600 flex-shrink-0" />}
+                          </h3>
+                          <div className="flex flex-wrap items-center gap-2 mt-1">
+                            <Badge variant="outline" className="text-xs">
+                              {profile.role === 'jugador' ? 'Jugador' : 'Entrenador'}
+                            </Badge>
+                            {profile.availabilityStatus && AVAILABILITY_LABELS[profile.availabilityStatus] && (
+                              <Badge className="text-xs bg-green-100 text-green-800 hover:bg-green-100">
+                                {AVAILABILITY_LABELS[profile.availabilityStatus]}
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1 text-sm text-gray-600">
+                        {positionLabel(profile.position) && (
+                          <p><strong>Posición:</strong> {positionLabel(profile.position)}</p>
+                        )}
+                        {profile.currentLevel && (
+                          <p><strong>Nivel:</strong> {profile.currentLevel}</p>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-4 text-sm text-gray-500 mt-4">
+                        {profile.city && (
+                          <span className="flex items-center">
+                            <MapPin className="w-4 h-4 mr-1" />
+                            {profile.city}
+                          </span>
+                        )}
+                        {profile.height && (
+                          <span className="flex items-center">
+                            <Ruler className="w-4 h-4 mr-1" />
+                            {profile.height} cm
+                          </span>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {statCards.length >= 2 && (
       <section className="py-16 bg-gradient-to-br from-workhoops-accent to-orange-600">
@@ -200,52 +360,6 @@ export default async function HomePage() {
         </div>
       </section>
       )}
-
-      {/* How it Works */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Cómo funciona WorkHoops
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              En tres pasos ayudamos a clubes y talento a encontrarse
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Search className="w-8 h-8 text-workhoops-accent" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">1. Descubre</h3>
-              <p className="text-gray-600">
-                Explora oportunidades publicadas por clubes y perfiles disponibles para scouting.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Target className="w-8 h-8 text-workhoops-accent" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">2. Aplica</h3>
-              <p className="text-gray-600">
-                Los jugadores pueden aplicar o dejar que los clubes contacten desde su perfil.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Award className="w-8 h-8 text-workhoops-accent" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">3. Conecta</h3>
-              <p className="text-gray-600">
-                Gestiona el contacto entre club y talento sin salir de WorkHoops.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Featured Opportunities */}
       <section className="py-16 bg-gray-50">
@@ -359,14 +473,60 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* How it Works */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              Cómo funciona WorkHoops
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              En tres pasos ayudamos a clubes y talento a encontrarse
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Search className="w-8 h-8 text-workhoops-accent" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">1. Descubre</h3>
+              <p className="text-gray-600">
+                Explora oportunidades publicadas por clubes y perfiles disponibles para scouting.
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Target className="w-8 h-8 text-workhoops-accent" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">2. Aplica</h3>
+              <p className="text-gray-600">
+                Los jugadores pueden aplicar o dejar que los clubes contacten desde su perfil.
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <Award className="w-8 h-8 text-workhoops-accent" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">3. Conecta</h3>
+              <p className="text-gray-600">
+                Gestiona el contacto entre club y talento sin salir de WorkHoops.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-16 bg-workhoops-accent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-            Tu perfil es lo primero que ve un club. ¿Está listo?
+            Un club buscando y un jugador disponible. Aquí se encuentran.
           </h2>
           <p className="text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
-            Únete gratis y aparece en las búsquedas de clubes de toda España y LATAM
+            Gratis para jugadores y entrenadores. La primera oferta de tu club, también.
           </p>
           <div className="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center">
             <Link href="/auth/register">

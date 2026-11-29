@@ -2,8 +2,10 @@ import { getToken } from 'next-auth/jwt'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-// Protected routes requiring authentication
-const PROTECTED_ROUTES = ['/dashboard', '/profile', '/publicar']
+// Protected routes requiring authentication.
+// /publicar queda fuera a proposito: un club puede escribir la oferta sin cuenta
+// y solo se le pide registrarse al publicarla.
+const PROTECTED_ROUTES = ['/dashboard', '/profile']
 
 // Admin-only routes
 const ADMIN_ROUTES = ['/admin']

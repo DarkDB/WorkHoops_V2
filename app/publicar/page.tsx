@@ -112,6 +112,8 @@ export default function PublicarPage() {
   const [userPlan, setUserPlan] = useState<string | null>(null)
   const [opportunitiesCount, setOpportunitiesCount] = useState(0)
   const [isLoadingPlan, setIsLoadingPlan] = useState(true)
+  const isGuest = status === 'unauthenticated'
+  const DRAFT_KEY = 'workhoops-borrador-oferta'
   const [formData, setFormData] = useState({
     title: '',
     type: '',
@@ -130,6 +132,25 @@ export default function PublicarPage() {
     applicationUrl: '',
     benefits: ''
   })
+
+  // Al volver del registro, recuperar la oferta que el club ya habia escrito
+  useEffect(() => {
+    if (status !== 'authenticated') return
+
+    try {
+      const draft = localStorage.getItem(DRAFT_KEY)
+      if (!draft) return
+
+      localStorage.removeItem(DRAFT_KEY)
+      const parsed = JSON.parse(draft)
+      setFormData((prev) => ({ ...prev, ...parsed }))
+      toast.success('Tu oferta sigue aquí', {
+        description: 'La hemos guardado mientras creabas la cuenta. Revísala y publícala.'
+      })
+    } catch (error) {
+      console.error('No se pudo recuperar el borrador de la oferta:', error)
+    }
+  }, [status])
 
   // Fetch user plan and opportunities count
   useEffect(() => {
@@ -164,161 +185,8 @@ export default function PublicarPage() {
     )
   }
 
-  if (!session) {
-    return (
-      <div className="min-h-screen bg-gray-50">
-        <Navbar />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          {/* Header */}
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Publicar una oportunidad
-            </h1>
-            <p className="text-lg text-gray-600">
-              Encuentra el talento que necesitas para tu equipo u organización
-            </p>
-          </div>
-
-          {/* Hero informativo */}
-          <Card className="mb-8 bg-gradient-to-br from-orange-50 to-white border-workhoops-accent/20">
-            <CardContent className="p-8">
-              <div className="grid md:grid-cols-2 gap-8 items-center">
-                <div>
-                  <div className="inline-flex items-center space-x-2 bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium mb-4">
-                    <Shield className="w-4 h-4" />
-                    <span>Plan Club/Agencia</span>
-                  </div>
-                  <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
-                    Encuentra el talento perfecto para tu club
-                  </h2>
-                  <p className="text-gray-600 mb-6">
-                    Publica ofertas rápidamente, comparte tu página de club y conecta con
-                    jugadores y entrenadores desde una sola herramienta.
-                  </p>
-                  <div className="flex flex-wrap gap-4">
-                    <div className="flex items-center space-x-2 text-sm text-gray-600">
-                      <CheckCircle2 className="w-5 h-5 text-green-500" />
-                      <span>Base activa de talento</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-sm text-gray-600">
-                      <CheckCircle2 className="w-5 h-5 text-green-500" />
-                      <span>Publicación gratuita</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-sm text-gray-600">
-                      <CheckCircle2 className="w-5 h-5 text-green-500" />
-                      <span>Alcance nacional</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="relative">
-                  <Image
-                    src="/images/hero-coach.svg"
-                    alt="Entrenador dirigiendo equipo"
-                    width={960}
-                    height={640}
-                    className="rounded-lg shadow-lg w-full h-64 object-cover"
-                  />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Beneficios */}
-          <div className="mb-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-              ¿Por qué publicar ofertas en WorkHoops?
-            </h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {clubBenefits.map((benefit, index) => (
-                <Card key={index} className="hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6 text-center">
-                    <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-4 text-workhoops-accent">
-                      {benefit.icon}
-                    </div>
-                    <h4 className="font-semibold text-gray-900 mb-2">{benefit.title}</h4>
-                    <p className="text-sm text-gray-600">{benefit.description}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-
-          {/* Plan Features */}
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle className="text-center">Características del Plan Club/Agencia</CardTitle>
-              <CardDescription className="text-center">
-                Todo lo que necesitas para encontrar el talento perfecto
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid md:grid-cols-2 gap-6">
-                {planFeatures.map((feature, index) => (
-                  <div key={index} className="flex items-start space-x-3">
-                    <CheckCircle2 className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <div>
-                      <h4 className="font-semibold text-gray-900">{feature.title}</h4>
-                      <p className="text-sm text-gray-600">{feature.description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Stats */}
-          <div className="grid md:grid-cols-3 gap-6 mb-8">
-            <Card>
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-workhoops-accent mb-2">Scouting</div>
-                <p className="text-gray-600">Base activa de talento</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-workhoops-accent mb-2">Match</div>
-                <p className="text-gray-600">Conexión club-jugador</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-workhoops-accent mb-2">Rápido</div>
-                <p className="text-gray-600">Publicación inmediata</p>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* CTA Card */}
-          <Card className="bg-gradient-to-r from-workhoops-primary to-workhoops-accent text-white">
-            <CardContent className="p-12 text-center">
-              <Shield className="w-16 h-16 mx-auto mb-4" />
-              <h2 className="text-2xl font-bold mb-2">
-                Regístrate para publicar ofertas
-              </h2>
-              <p className="mb-6 opacity-90">
-                Necesitas una cuenta de Club o Agencia para publicar ofertas
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/auth/register?role=club">
-                  <Button size="lg" variant="secondary" className="w-full sm:w-auto">
-                    Registrarse como Club
-                  </Button>
-                </Link>
-                <Link href="/auth/login">
-                  <Button variant="outline" size="lg" className="bg-white text-workhoops-primary hover:bg-gray-100 w-full sm:w-auto">
-                    Iniciar sesión
-                  </Button>
-                </Link>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    )
-  }
-
-  // Check if user is club or agency
-  if (session.user.role !== 'club' && session.user.role !== 'agencia') {
+  // Check if user is club or agency (los visitantes aun no tienen rol)
+  if (session && session.user.role !== 'club' && session.user.role !== 'agencia') {
     return (
       <div className="min-h-screen bg-gray-50">
         <Navbar />
@@ -471,8 +339,46 @@ export default function PublicarPage() {
     )
   }
 
+  // El selector de nivel es un Radix Select: su required nativo no refleja el
+  // estado real, asi que el navegador deja pasar el formulario sin nivel y la
+  // API lo rechaza despues. Lo validamos aqui para no mandar a nadie a un error.
+  const getMissingField = (): string | null => {
+    if (!formData.title.trim()) return 'el título de la oferta'
+    if (!formData.type) return 'el tipo de oportunidad'
+    if (!formData.level) return 'el nivel de competición'
+    if (!formData.description.trim()) return 'la descripción'
+    if (!formData.city.trim()) return 'la ciudad'
+    if (!formData.contactEmail.trim()) return 'el email de contacto'
+    return null
+  }
+
   const handleSubmit = async (e: React.FormEvent, featured: boolean = false) => {
     e.preventDefault()
+
+    const missingField = getMissingField()
+    if (missingField) {
+      toast.error('Falta algo por rellenar', {
+        description: `Completa ${missingField} antes de continuar.`
+      })
+      return
+    }
+
+    // Visitante sin cuenta: guardamos lo escrito y lo mandamos a registrarse.
+    // Al volver, el borrador se restaura y solo tiene que darle a publicar.
+    if (isGuest) {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(formData))
+      } catch (error) {
+        console.error('No se pudo guardar el borrador de la oferta:', error)
+      }
+
+      toast.success('Oferta guardada', {
+        description: 'Crea tu cuenta de club y la publicamos. No la perderás.'
+      })
+      router.push('/auth/register?rol=club&callbackUrl=%2Fpublicar')
+      return
+    }
+
     setIsSubmitting(true)
 
     try {
@@ -585,6 +491,27 @@ export default function PublicarPage() {
           <p className="text-lg text-gray-600">
             Encuentra el talento que necesitas para tu equipo u organización
           </p>
+
+          {isGuest && (
+            <div className="mt-6 bg-orange-50 border-2 border-orange-200 rounded-xl p-5">
+              <div className="flex items-start gap-3">
+                <FileText className="w-6 h-6 text-workhoops-accent mt-0.5 flex-shrink-0" />
+                <div>
+                  <h3 className="font-bold text-gray-900">Escribe tu oferta ahora, la cuenta después</h3>
+                  <p className="text-gray-700 mt-1 text-sm">
+                    Rellena la oferta sin registrarte. Solo al publicarla te pediremos crear la cuenta
+                    de club, y la guardamos mientras tanto para que no tengas que escribirla otra vez.
+                  </p>
+                  <p className="text-gray-500 mt-2 text-sm">
+                    ¿Ya tienes cuenta?{' '}
+                    <Link href="/auth/login?callbackUrl=%2Fpublicar" className="text-workhoops-accent font-medium hover:underline">
+                      Inicia sesión
+                    </Link>
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Upsell Plans */}
@@ -980,7 +907,7 @@ export default function PublicarPage() {
                         Solo 1 oferta activa
                       </li>
                     </ul>
-                    {opportunitiesCount >= 1 ? (
+                    {!isGuest && opportunitiesCount >= 1 ? (
                       <div className="text-center py-2">
                         <p className="text-sm text-gray-600 mb-3">
                           Ya tienes una oferta publicada
@@ -997,7 +924,11 @@ export default function PublicarPage() {
                         className="w-full"
                         disabled={isSubmitting}
                       >
-                        {isSubmitting ? 'Publicando...' : 'Publicar Gratis'}
+                        {isSubmitting
+                          ? 'Publicando...'
+                          : isGuest
+                            ? 'Continuar y crear cuenta'
+                            : 'Publicar Gratis'}
                       </Button>
                     )}
                   </div>
