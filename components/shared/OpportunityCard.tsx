@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
-import { CheckCircle } from 'lucide-react'
+import { CheckCircle, MapPin, Clock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -39,7 +39,7 @@ export function OpportunityCard({ opportunity }: OpportunityCardProps) {
   }
 
   return (
-    <Card className="card-hover">
+    <Card className="card-hover flex h-full flex-col">
       <CardHeader className="pb-4">
         <div className="flex justify-between items-start mb-2">
           <Badge className={getOpportunityTypeColor(opportunity.type)}>
@@ -71,19 +71,21 @@ export function OpportunityCard({ opportunity }: OpportunityCardProps) {
         </div>
       </CardHeader>
 
-      <CardContent>
+      <CardContent className="flex flex-1 flex-col">
         <div className="space-y-2 mb-4">
-          <div className="text-sm text-gray-500">
-            📍 {opportunity.city}
+          <div className="flex items-center gap-2 text-sm text-gray-500">
+            <MapPin className="h-4 w-4 shrink-0 text-gray-400" />
+            <span>{opportunity.city}</span>
           </div>
           {opportunity.deadline && (
-            <div className="text-sm text-orange-600">
-              ⏰ {formatRelativeTime(opportunity.deadline)}
+            <div className="flex items-center gap-2 text-sm text-orange-600">
+              <Clock className="h-4 w-4 shrink-0" />
+              <span>{formatRelativeTime(opportunity.deadline)}</span>
             </div>
           )}
         </div>
 
-        <Button variant="outline" className="w-full" onClick={handleVerDetalles}>
+        <Button variant="outline" className="mt-auto w-full" onClick={handleVerDetalles}>
           Ver detalles
         </Button>
       </CardContent>

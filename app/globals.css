@@ -102,6 +102,17 @@ body {
   }
 }
 
+/* Seleccion de texto y foco con el color de marca, no con el azul del navegador */
+::selection {
+  background: #FF6A00;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: #FF6A00;
+  color: #ffffff;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
