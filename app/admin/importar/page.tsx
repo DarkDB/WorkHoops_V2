@@ -40,7 +40,7 @@ export default function ImportarPage() {
       id: 'jugadores' as ImportType,
       label: 'Jugadores',
       icon: Users,
-      color: 'bg-blue-100 text-official',
+      color: 'bg-paper-deep text-official',
       description: 'Perfiles de talento/jugadores',
     },
     {
@@ -217,10 +217,10 @@ export default function ImportarPage() {
                 <div className="bg-paper-deep border border-official p-4">
                   <div className="flex items-start justify-between">
                     <div>
-                      <h4 className="font-medium text-blue-900 mb-1">
+                      <h4 className="font-medium text-official mb-1">
                         Paso 1: Descarga la plantilla
                       </h4>
-                      <p className="text-sm text-blue-700">
+                      <p className="text-sm text-official">
                         Usa esta plantilla CSV para asegurar el formato correcto
                       </p>
                     </div>
@@ -346,7 +346,7 @@ export default function ImportarPage() {
                       <div className="bg-paper-deep border border-hot-deep p-4">
                         <div className="flex items-center gap-2 mb-2">
                           <XCircle className="w-5 h-5 text-hot-deep" />
-                          <span className="font-medium text-red-900">
+                          <span className="font-medium text-hot-deep">
                             {result.errors} errores encontrados
                           </span>
                         </div>

@@ -111,7 +111,7 @@ function LoginContent() {
           </div>
 
           {/* Social proof */}
-          <div className="border border-orange-100 bg-paper-deep px-5 py-4 space-y-3">
+          <div className="border border-hot bg-paper-deep px-5 py-4 space-y-3">
             <div className="flex items-center gap-2">
               <span className="text-xl">🏀</span>
               <div>
@@ -175,7 +175,7 @@ function LoginContent() {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="mt-2 border-hot-deep text-hot-deep hover:bg-red-100"
+                          className="mt-2 border-hot-deep text-hot-deep hover:bg-paper-deep"
                         >
                           Entrar con código
                         </Button>

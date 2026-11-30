@@ -31,7 +31,7 @@ interface PageProps {
 
 function getAvailabilityLabel(status?: string | null) {
   if (status === 'AVAILABLE') return { label: 'Disponible', className: 'bg-paper-deep text-ink' }
-  if (status === 'OPEN_TO_OFFERS') return { label: 'Abierto a ofertas', className: 'bg-blue-100 text-official' }
+  if (status === 'OPEN_TO_OFFERS') return { label: 'Abierto a ofertas', className: 'bg-paper-deep text-official' }
   return { label: 'No disponible', className: 'bg-paper-deep text-ink' }
 }
 

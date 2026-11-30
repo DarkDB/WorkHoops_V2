@@ -37,7 +37,7 @@ const statusLabel: Record<LeadStatus, string> = {
 }
 
 const statusClassName: Record<LeadStatus, string> = {
-  NEW: 'bg-blue-100 text-official',
+  NEW: 'bg-paper-deep text-official',
   REVIEWED: 'bg-paper-deep text-hot-deep',
   CONTACTED: 'bg-paper-deep text-ink',
   REJECTED: 'bg-paper-deep text-ink'

@@ -46,9 +46,9 @@ export default async function ApplicationsPage() {
       case 'aceptada':
         return 'bg-paper-deep text-ink border-ink'
       case 'en_revision':
-        return 'bg-blue-100 text-official border-official'
+        return 'bg-paper-deep text-official border-official'
       case 'rechazada':
-        return 'bg-red-100 text-red-800 border-hot-deep'
+        return 'bg-paper-deep text-hot-deep border-hot-deep'
       case 'finalizada':
         return 'bg-paper-deep text-official border-official'
       default:

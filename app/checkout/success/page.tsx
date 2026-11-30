@@ -45,7 +45,7 @@ function SuccessPageContent() {
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <Card>
             <CardHeader className="text-center">
-              <div className="w-16 h-16 bg-red-100 flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-paper-deep flex items-center justify-center mx-auto mb-4">
                 <XCircle className="w-10 h-10 text-hot-deep" />
               </div>
               <CardTitle className="text-2xl">Error en el pago</CardTitle>

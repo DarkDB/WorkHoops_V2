@@ -95,7 +95,7 @@ export default async function FavoritesPage() {
   const getTypeColor = (type: string) => {
     switch (type) {
       case 'empleo':
-        return 'bg-blue-100 text-official'
+        return 'bg-paper-deep text-official'
       case 'prueba':
         return 'bg-paper-deep text-ink'
       case 'torneo':
@@ -273,7 +273,7 @@ export default async function FavoritesPage() {
         {/* Tips */}
         <Card className="mt-8 bg-paper-deep border-official">
           <CardContent className="p-6">
-            <h3 className="font-semibold text-blue-900 mb-3">
+            <h3 className="font-semibold text-official mb-3">
               {isCoach ? 'Consejos para tu pipeline de entrenador' : 'Consejos para aprovechar tus favoritos'}
             </h3>
             <ul className="space-y-2 text-sm text-official">

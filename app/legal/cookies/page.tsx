@@ -47,7 +47,7 @@ export default function CookiesPage() {
               
               <div className="bg-paper-deep border border-official p-4">
                 <h4 className="font-semibold text-official mb-2">En WorkHoops utilizamos cookies para:</h4>
-                <ul className="list-disc list-inside text-blue-700 space-y-1">
+                <ul className="list-disc list-inside text-official space-y-1">
                   <li>Mantener tu sesión iniciada</li>
                   <li>Recordar tus preferencias</li>
                   <li>Mejorar la funcionalidad de la plataforma</li>
@@ -66,7 +66,7 @@ export default function CookiesPage() {
             <CardContent className="space-y-6">
               
               {/* Cookies técnicas */}
-              <div className="border-l-4 border-green-500 pl-4">
+              <div className="border-l-4 border-ink pl-4">
                 <div className="flex items-center space-x-2 mb-2">
                   <Settings className="w-5 h-5 text-ink" />
                   <h4 className="font-semibold text-ink">Cookies Técnicas (Necesarias)</h4>
@@ -105,10 +105,10 @@ export default function CookiesPage() {
               </div>
 
               {/* Cookies analíticas */}
-              <div className="border-l-4 border-blue-500 pl-4">
+              <div className="border-l-4 border-official pl-4">
                 <div className="flex items-center space-x-2 mb-2">
-                  <BarChart className="w-5 h-5 text-blue-500" />
-                  <h4 className="font-semibold text-blue-700">Cookies Analíticas</h4>
+                  <BarChart className="w-5 h-5 text-official" />
+                  <h4 className="font-semibold text-official">Cookies Analíticas</h4>
                 </div>
                 <p className="text-ink-soft text-sm mb-2">
                   Nos ayudan a entender cómo los visitantes interactúan con nuestro sitio web.

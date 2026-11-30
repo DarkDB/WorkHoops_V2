@@ -100,7 +100,7 @@ export function Navbar() {
                 {/* Admin Dashboard Button */}
                 {session.user.role === 'admin' && (
                   <Link href="/admin">
-                    <Button size="sm" variant="outline" className="border-red-500 text-hot-deep hover:bg-paper-deep">
+                    <Button size="sm" variant="outline" className="border-hot text-hot-deep hover:bg-paper-deep">
                       <Shield className="w-4 h-4 mr-2" />
                       Admin
                     </Button>
@@ -281,7 +281,7 @@ export function Navbar() {
                     {session.user.role === 'admin' && (
                       <Link
                         href="/admin"
-                        className="block px-3 py-2 text-base font-medium text-hot-deep hover:text-red-800 bg-paper-deep mx-2"
+                        className="block px-3 py-2 text-base font-medium text-hot-deep hover:text-hot-deep bg-paper-deep mx-2"
                         onClick={() => setIsOpen(false)}
                       >
                         🛡️ Panel de Administrador
@@ -357,7 +357,7 @@ export function Navbar() {
                     </Link>
                     <button
                       onClick={handleSignOut}
-                      className="block w-full text-left px-3 py-2 text-base font-medium text-hot-deep hover:text-red-800"
+                      className="block w-full text-left px-3 py-2 text-base font-medium text-hot-deep hover:text-hot-deep"
                     >
                       Cerrar sesión
                     </button>

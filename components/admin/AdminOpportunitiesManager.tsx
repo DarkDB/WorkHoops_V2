@@ -109,9 +109,9 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
       case 'borrador':
         return 'bg-paper-deep text-hot-deep'
       case 'cerrada':
-        return 'bg-red-100 text-red-800'
+        return 'bg-paper-deep text-hot-deep'
       case 'pendiente':
-        return 'bg-blue-100 text-official'
+        return 'bg-paper-deep text-official'
       case 'suspendida':
         return 'bg-paper-deep text-hot-deep'
       default:
@@ -308,7 +308,7 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
                           <Button
                             size="sm"
                             variant="outline"
-                            className="text-hot-deep hover:text-hot-deep border-red-600"
+                            className="text-hot-deep hover:text-hot-deep border-hot"
                             onClick={() => handleUpdateStatus(opportunity.id, opportunity.slug, 'cerrada')}
                             disabled={loading === opportunity.id}
                           >
@@ -318,7 +318,7 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
                           <Button
                             size="sm"
                             variant="outline"
-                            className="text-hot hover:text-hot border-orange-600"
+                            className="text-hot hover:text-hot border-hot"
                             onClick={() => handleUpdateStatus(opportunity.id, opportunity.slug, 'suspendida')}
                             disabled={loading === opportunity.id}
                           >
@@ -329,7 +329,7 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
                       {(opportunity.status === 'cerrada' || opportunity.status === 'suspendida') && (
                         <Button
                           size="sm"
-                          className="bg-official hover:bg-blue-700"
+                          className="bg-official hover:bg-official"
                           onClick={() => handleUpdateStatus(opportunity.id, opportunity.slug, 'publicada')}
                           disabled={loading === opportunity.id}
                         >

@@ -148,7 +148,7 @@ export default async function ClubesPage({ searchParams }: ClubesPageProps) {
                             )}
                           </div>
                           {club.verified && (
-                            <span className="inline-flex items-center text-xs px-2 py-1 bg-paper-deep text-blue-700 border border-official">
+                            <span className="inline-flex items-center text-xs px-2 py-1 bg-paper-deep text-official border border-official">
                               <CheckCircle className="w-3 h-3 mr-1" /> Verificado
                             </span>
                           )}

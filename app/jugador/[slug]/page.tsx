@@ -245,7 +245,7 @@ export default async function JugadorPublicPage({ params }: PageProps) {
               href={profile.videoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-paper font-medium px-4 py-2 transition-colors"
+              className="inline-flex items-center gap-2 bg-hot hover:bg-hot text-paper font-medium px-4 py-2 transition-colors"
             >
               ▶ Ver highlights
             </a>

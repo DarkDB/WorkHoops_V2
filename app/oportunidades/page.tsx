@@ -188,7 +188,7 @@ function OpportunityCard({ opportunity }: { opportunity: any }) {
           )}
           <span>{opportunity.organization?.name || 'Organizador individual'}</span>
           {opportunity.organization?.verified && (
-            <CheckCircle className="w-3 h-3 text-blue-500" />
+            <CheckCircle className="w-3 h-3 text-official" />
           )}
         </div>
       </CardHeader>
@@ -385,7 +385,7 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
                 <div className="relative mt-4">
                   {/* Faded preview of more cards */}
                   <div className="absolute inset-x-0 top-0 h-24 bg-paper-deep pointer-events-none z-10" />
-                  <div className="relative z-20 flex flex-col items-center justify-center py-12 bg-paper border border-orange-100 text-center px-6">
+                  <div className="relative z-20 flex flex-col items-center justify-center py-12 bg-paper border border-hot text-center px-6">
                     <p className="text-2xl font-bold text-ink mb-1">
                       Hay {hiddenCount} oportunidades más disponibles
                     </p>

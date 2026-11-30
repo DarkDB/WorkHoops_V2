@@ -93,9 +93,9 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
       case 'aceptada':
         return 'bg-paper-deep text-ink'
       case 'en_revision':
-        return 'bg-blue-100 text-official'
+        return 'bg-paper-deep text-official'
       case 'rechazada':
-        return 'bg-red-100 text-red-800'
+        return 'bg-paper-deep text-hot-deep'
       case 'pendiente':
         return 'bg-paper-deep text-hot-deep'
       default:
