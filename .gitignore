@@ -43,3 +43,5 @@ yarn-error.log*
 # Secrets
 *token.json*
 *credentials.json*
+.impeccable/review/
+.impeccable/reference/

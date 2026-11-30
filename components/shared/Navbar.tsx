@@ -58,63 +58,37 @@ export function Navbar() {
   }
 
   return (
-    <nav className="border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+    <nav className="border-b-4 border-ink bg-paper">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-workhoops-accent to-workhoops-accent-hover rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">W</span>
-              </div>
-              <span className="text-xl font-bold text-workhoops-primary">WorkHoops</span>
+              <span className="wh-display flex h-9 w-9 items-center justify-center bg-hot text-xl text-paper">
+                W
+              </span>
+              <span className="wh-display text-2xl tracking-tight text-ink">WorkHoops</span>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-6">
-            <Link 
-              href="/oportunidades" 
-              className="flex items-center space-x-1 text-gray-600 hover:text-workhoops-accent transition-colors"
-            >
-              <span>🏀</span>
-              <span>Ofertas</span>
-            </Link>
-            <Link 
-              href="/publicar" 
-              className="flex items-center space-x-1 text-gray-600 hover:text-workhoops-accent transition-colors"
-            >
-              <span>📝</span>
-              <span>Publicar</span>
-            </Link>
-            <Link 
-              href="/talento" 
-              className="flex items-center space-x-1 text-gray-600 hover:text-workhoops-accent transition-colors"
-            >
-              <span>⭐</span>
-              <span>Talento</span>
-            </Link>
-            <Link 
-              href="/talento/perfiles" 
-              className="flex items-center space-x-1 text-gray-600 hover:text-workhoops-accent transition-colors"
-            >
-              <span>👥</span>
-              <span>Perfiles</span>
-            </Link>
-            <Link 
-              href="/clubes" 
-              className="flex items-center space-x-1 text-gray-600 hover:text-workhoops-accent transition-colors"
-            >
-              <span>🏀</span>
-              <span>Clubes</span>
-            </Link>
-            <Link
-              href="/planes" 
-              className="flex items-center space-x-1 text-gray-600 hover:text-workhoops-accent transition-colors"
-            >
-              <span>💎</span>
-              <span>Precios</span>
-            </Link>
+          <div className="hidden items-center gap-7 lg:flex">
+            {[
+              { href: '/talento/perfiles', label: 'Talento' },
+              { href: '/oportunidades', label: 'Ofertas' },
+              { href: '/clubes', label: 'Clubes' },
+              { href: '/publicar', label: 'Publicar' },
+              { href: '/recursos', label: 'Recursos' },
+              { href: '/planes', label: 'Precios' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="wh-band border-b-2 border-transparent pb-0.5 text-sm text-ink transition-colors hover:border-hot hover:text-hot"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
 
           {/* Desktop/Tablet Auth Section */}
@@ -271,63 +245,25 @@ export function Navbar() {
         {/* Mobile menu */}
         {isOpen && (
           <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t">
-              <Link
-                href="/oportunidades"
-                className="flex items-center space-x-2 px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
-                onClick={() => setIsOpen(false)}
-              >
-                <span>🏀</span>
-                <span>Ofertas</span>
-              </Link>
-              <Link
-                href="/publicar"
-                className="flex items-center space-x-2 px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
-                onClick={() => setIsOpen(false)}
-              >
-                <span>📝</span>
-                <span>Publicar</span>
-              </Link>
-              <Link
-                href="/talento"
-                className="flex items-center space-x-2 px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
-                onClick={() => setIsOpen(false)}
-              >
-                <span>⭐</span>
-                <span>Talento</span>
-              </Link>
-              <Link
-                href="/talento/perfiles"
-                className="flex items-center space-x-2 px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
-                onClick={() => setIsOpen(false)}
-              >
-                <span>👥</span>
-                <span>Perfiles</span>
-              </Link>
-              <Link
-                href="/clubes"
-                className="flex items-center space-x-2 px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
-                onClick={() => setIsOpen(false)}
-              >
-                <span>🏀</span>
-                <span>Clubes</span>
-              </Link>
-              <Link
-                href="/sobre"
-                className="flex items-center space-x-2 px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
-                onClick={() => setIsOpen(false)}
-              >
-                <span>🎯</span>
-                <span>Sobre WorkHoops</span>
-              </Link>
-              <Link
-                href="/planes"
-                className="flex items-center space-x-2 px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
-                onClick={() => setIsOpen(false)}
-              >
-                <span>💎</span>
-                <span>Precios</span>
-              </Link>
+            <div className="space-y-0 border-t-2 border-ink pb-3 pt-2">
+              {[
+                { href: '/talento/perfiles', label: 'Talento' },
+                { href: '/oportunidades', label: 'Ofertas' },
+                { href: '/clubes', label: 'Clubes' },
+                { href: '/publicar', label: 'Publicar' },
+                { href: '/recursos', label: 'Recursos' },
+                { href: '/sobre', label: 'Sobre WorkHoops' },
+                { href: '/planes', label: 'Precios' },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="wh-band block border-b border-ink/15 px-3 py-3 text-base text-ink hover:bg-paper-deep"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
               <Link
                 href="/contacto"
                 className="flex items-center space-x-2 px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
