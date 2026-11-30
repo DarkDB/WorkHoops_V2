@@ -18,12 +18,28 @@ module.exports = {
     extend: {
       colors: {
         // WorkHoops Brand Colors
+        // El cartel del pabellon: papel, tinta y dos tintas planas.
         workhoops: {
-          primary: '#111111',
-          accent: '#FF6A00',
-          'accent-hover': '#e55a00',
-          ui: '#F5F6F8',
-          link: '#0B84FF'
+          primary: '#13110E',
+          accent: '#C62B17',
+          'accent-hover': '#A32413',
+          ui: '#F4F1E8',
+          link: '#17325E'
+        },
+        paper: {
+          DEFAULT: '#F4F1E8',
+          deep: '#E8E3D5'
+        },
+        ink: {
+          DEFAULT: '#13110E',
+          soft: '#55504A'
+        },
+        hot: {
+          DEFAULT: '#C62B17',
+          deep: '#A32413'
+        },
+        official: {
+          DEFAULT: '#17325E'
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

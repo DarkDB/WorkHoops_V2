@@ -4,7 +4,7 @@ import { SITE_CONTACT } from '@/lib/site-contact'
 
 const FooterSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div>
-    <h3 className="font-semibold text-white mb-4">{title}</h3>
+    <h3 className="wh-band mb-4 text-sm text-paper/60">{title}</h3>
     <div className="space-y-3">
       {children}
     </div>
@@ -14,7 +14,7 @@ const FooterSection = ({ title, children }: { title: string; children: React.Rea
 const FooterLink = ({ href, children, external = false }: { href: string; children: React.ReactNode; external?: boolean }) => (
   <Link 
     href={href}
-    className="text-gray-400 hover:text-workhoops-accent transition-colors text-sm block"
+    className="block text-sm text-paper/75 transition-colors hover:text-hot"
     {...(external && { target: "_blank", rel: "noopener noreferrer" })}
   >
     {children}
@@ -23,16 +23,16 @@ const FooterLink = ({ href, children, external = false }: { href: string; childr
 
 export function Footer() {
   return (
-    <footer className="bg-[#121826] border-t border-gray-800">
+    <footer className="border-t-4 border-ink bg-ink text-paper">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="lg:col-span-1">
             <div className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-workhoops-accent rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">W</span>
+              <div className="flex h-9 w-9 items-center justify-center bg-hot">
+                <span className="wh-display text-xl text-paper">W</span>
               </div>
-              <span className="font-bold text-xl text-white">WorkHoops</span>
+              <span className="wh-display text-2xl text-paper">WorkHoops</span>
             </div>
             <p className="text-gray-300 text-sm mb-4 leading-relaxed">
               Herramienta de reclutamiento para clubes que quieren descubrir talento y gestionar oportunidades dentro del baloncesto.
@@ -55,30 +55,30 @@ export function Footer() {
 
           {/* Platform Links */}
           <FooterSection title="Plataforma">
-            <FooterLink href="/oportunidades">🏀 Oportunidades</FooterLink>
-            <FooterLink href="/publicar">📝 Publicar oferta</FooterLink>
-            <FooterLink href="/talento">⭐ Crear perfil</FooterLink>
-            <FooterLink href="/recursos">📚 Recursos</FooterLink>
-            <FooterLink href="/planes">💎 Planes y precios</FooterLink>
-            <FooterLink href="/dashboard">👤 Dashboard</FooterLink>
+            <FooterLink href="/oportunidades">Oportunidades</FooterLink>
+            <FooterLink href="/publicar">Publicar oferta</FooterLink>
+            <FooterLink href="/talento">Crear perfil</FooterLink>
+            <FooterLink href="/recursos">Recursos</FooterLink>
+            <FooterLink href="/planes">Planes y precios</FooterLink>
+            <FooterLink href="/dashboard">Dashboard</FooterLink>
           </FooterSection>
 
           {/* Company Links */}
           <FooterSection title="Empresa">
-            <FooterLink href="/sobre">🎯 Sobre WorkHoops</FooterLink>
-            <FooterLink href="/contacto">📞 Contacto</FooterLink>
-            <FooterLink href="/prensa">📰 Prensa</FooterLink>
-            <FooterLink href="/carreras">💼 Únete al equipo</FooterLink>
-            <FooterLink href="https://blog.workhoops.es" external>✍️ Blog</FooterLink>
+            <FooterLink href="/sobre">Sobre WorkHoops</FooterLink>
+            <FooterLink href="/contacto">Contacto</FooterLink>
+            <FooterLink href="/prensa">Prensa</FooterLink>
+            <FooterLink href="/carreras">Únete al equipo</FooterLink>
+            <FooterLink href="https://blog.workhoops.es" external>Blog</FooterLink>
           </FooterSection>
 
           {/* Legal & Support */}
           <FooterSection title="Legal y Soporte">
-            <FooterLink href="/legal/privacidad">🔒 Privacidad</FooterLink>
-            <FooterLink href="/legal/terminos">📋 Términos de uso</FooterLink>
-            <FooterLink href="/legal/cookies">🍪 Política de cookies</FooterLink>
-            <FooterLink href="/ayuda">❓ Centro de ayuda</FooterLink>
-            <FooterLink href="/seguridad">🛡️ Seguridad</FooterLink>
+            <FooterLink href="/legal/privacidad">Privacidad</FooterLink>
+            <FooterLink href="/legal/terminos">Términos de uso</FooterLink>
+            <FooterLink href="/legal/cookies">Política de cookies</FooterLink>
+            <FooterLink href="/ayuda">Centro de ayuda</FooterLink>
+            <FooterLink href="/seguridad">Seguridad</FooterLink>
           </FooterSection>
         </div>
 

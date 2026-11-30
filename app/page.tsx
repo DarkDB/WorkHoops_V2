@@ -1,6 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, MapPin, Ruler, Building2, UserPlus, BadgeCheck } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { ArrowRight } from 'lucide-react'
 import { Navbar } from '@/components/shared/Navbar'
 import { OpportunityCard } from '@/components/shared/OpportunityCard'
 import { prisma } from '@/lib/prisma'
@@ -17,17 +16,12 @@ async function getHomeData() {
           status: 'publicada',
           publishedAt: { not: null },
           // Solo ofertas realmente abiertas: sin fecha limite o con fecha limite futura
-          OR: [
-            { deadline: null },
-            { deadline: { gte: new Date() } },
-          ],
+          OR: [{ deadline: null }, { deadline: { gte: new Date() } }],
         },
         take: 6,
         orderBy: [{ publishedAt: 'desc' }],
         include: {
-          organization: {
-            select: { name: true, logo: true, verified: true },
-          },
+          organization: { select: { name: true, logo: true, verified: true } },
         },
       }),
       getSiteStats(),
@@ -37,11 +31,7 @@ async function getHomeData() {
     return { featuredOpportunities, stats, talent }
   } catch (error) {
     console.error('Error fetching home data:', error)
-    return {
-      featuredOpportunities: [],
-      stats: null,
-      talent: { profiles: [], total: 0 },
-    }
+    return { featuredOpportunities: [], stats: null, talent: { profiles: [], total: 0 } }
   }
 }
 
@@ -64,129 +54,93 @@ const AVAILABILITY_LABELS: Record<string, string> = {
   OPEN_TO_OFFERS: 'Abierto a ofertas',
 }
 
-// Una metrica por debajo de este valor resta credibilidad en vez de sumarla,
-// asi que no se muestra hasta que el numero real la alcanza.
+// Una metrica por debajo de este valor resta credibilidad en vez de sumarla.
 const MIN_STAT_TO_DISPLAY = 10
 
 // Las rejillas se dimensionan por el contenido que hay, no por el que cabria.
-// Tres columnas con dos tarjetas dejan un hueco que parece un fallo de carga.
 function cardGridCols(count: number): string {
   if (count <= 1) return 'grid-cols-1 max-w-xl mx-auto'
   if (count === 2) return 'grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto'
   return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
 }
 
-function statGridCols(count: number): string {
-  if (count <= 2) return 'grid-cols-2'
-  if (count === 3) return 'grid-cols-3'
-  return 'grid-cols-2 md:grid-cols-4'
-}
-
-function SectionHeading({
-  title,
-  description,
-  actionHref,
-  actionLabel,
+/** La banda de seccion: el rotulo del cartel, tinta plana de borde a borde. */
+function Band({
+  children,
+  tone = 'ink',
+  href,
+  action,
 }: {
-  title: string
-  description: string
-  actionHref?: string
-  actionLabel?: string
+  children: React.ReactNode
+  tone?: 'ink' | 'red' | 'blue'
+  href?: string
+  action?: string
 }) {
+  const tones = {
+    ink: 'bg-ink text-paper',
+    red: 'bg-hot text-paper',
+    blue: 'bg-official text-paper',
+  }
+
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
-      <div className="max-w-[55ch]">
-        <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-workhoops-primary">
-          {title}
-        </h2>
-        <p className="mt-3 text-lg text-gray-600">{description}</p>
-      </div>
-      {actionHref && actionLabel && (
+    <div className={`${tones[tone]} wh-ink-pull flex items-center justify-between gap-4 px-4 py-2.5 sm:px-6`}>
+      <h2 className="wh-band text-base sm:text-lg">{children}</h2>
+      {href && action && (
         <Link
-          href={actionHref}
-          className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-workhoops-primary hover:text-workhoops-accent transition-colors"
+          href={href}
+          className="wh-band shrink-0 text-xs underline decoration-2 underline-offset-4 hover:no-underline sm:text-sm"
         >
-          {actionLabel}
-          <ArrowRight className="w-4 h-4" />
+          {action}
         </Link>
       )}
     </div>
   )
 }
 
-function TalentMeta({ profile }: { profile: HomeTalent }) {
-  const items = [
-    profile.city,
-    profile.currentLevel,
-    profile.role === 'jugador' ? positionLabel(profile.position) : null,
-  ].filter(Boolean) as string[]
-
-  return (
-    <dl className="mt-5 space-y-2 text-sm">
-      {items.map((item, index) => (
-        <div key={`${item}-${index}`} className="flex items-center gap-2 text-gray-600">
-          {index === 0 ? (
-            <MapPin className="w-4 h-4 shrink-0 text-gray-400" />
-          ) : (
-            <span className="w-4 shrink-0" aria-hidden />
-          )}
-          <span className="truncate">{item}</span>
-        </div>
-      ))}
-      {profile.role === 'jugador' && profile.height && (
-        <div className="flex items-center gap-2 text-gray-600">
-          <Ruler className="w-4 h-4 shrink-0 text-gray-400" />
-          <span>{profile.height} cm</span>
-        </div>
-      )}
-    </dl>
-  )
-}
-
-function TalentCard({ profile }: { profile: HomeTalent }) {
-  const available =
-    profile.availabilityStatus && AVAILABILITY_LABELS[profile.availabilityStatus]
+/** La ficha-cartel: cada perfil es su propio cartel pequeño, con direccion propia. */
+function TalentBill({ profile }: { profile: HomeTalent }) {
+  const available = profile.availabilityStatus && AVAILABILITY_LABELS[profile.availabilityStatus]
+  const role = profile.role === 'jugador' ? 'Jugador' : 'Entrenador'
+  const rows = [
+    ['Puesto', profile.role === 'jugador' ? positionLabel(profile.position) || '—' : 'Entrenador'],
+    ['Nivel', profile.currentLevel || '—'],
+    ['Dónde', profile.city || '—'],
+    ...(profile.role === 'jugador' && profile.height ? [['Altura', `${profile.height} cm`]] : []),
+  ] as [string, string][]
 
   return (
     <Link
       href={`/talento/perfiles/${profile.id}`}
-      className="group flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-6 transition-colors hover:border-workhoops-accent focus-visible:border-workhoops-accent"
+      className="group flex h-full flex-col border-2 border-ink bg-paper transition-colors hover:bg-paper-deep"
     >
-      <div className="flex items-start gap-4">
-        <span
-          aria-hidden
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-workhoops-primary text-base font-semibold text-white"
-        >
-          {profile.fullName.charAt(0).toUpperCase()}
-        </span>
-        <div className="min-w-0 flex-1">
-          <h3 className="flex items-center gap-1.5 font-semibold text-workhoops-primary">
-            <span className="truncate">{profile.fullName}</span>
-            {profile.verified && (
-              <BadgeCheck className="w-4 h-4 shrink-0 text-workhoops-accent" aria-label="Perfil verificado" />
-            )}
-          </h3>
-          <p className="mt-0.5 text-sm text-gray-500">
-            {profile.role === 'jugador' ? 'Jugador' : 'Entrenador'}
-          </p>
-        </div>
-      </div>
-
-      <div className="pb-6">
-        <TalentMeta profile={profile} />
-      </div>
-
-      <div className="mt-auto flex items-center justify-between border-t border-gray-100 pt-4">
-        {available ? (
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
-            {available}
-          </span>
-        ) : (
-          <span className="text-sm text-gray-400">Perfil completo</span>
+      <div className="flex items-baseline justify-between gap-3 border-b-2 border-ink px-4 pb-2 pt-3">
+        <span className="wh-band text-xs text-ink-soft">{role}</span>
+        {profile.verified && (
+          <span className="wh-band bg-official px-1.5 py-0.5 text-[10px] text-paper">Verificado</span>
         )}
-        <span className="text-sm font-medium text-gray-400 transition-colors group-hover:text-workhoops-accent">
-          Ver perfil →
+      </div>
+
+      <div className="px-4 pt-4">
+        <h3 className="wh-display text-3xl text-ink sm:text-4xl">{profile.fullName}</h3>
+      </div>
+
+      <dl className="wh-figures mt-4 flex-1 px-4 text-sm">
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex items-baseline justify-between gap-3 border-t border-ink/15 py-1.5">
+            <dt className="wh-band text-[11px] text-ink-soft">{label}</dt>
+            <dd className="truncate text-right font-medium text-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-4 flex items-center justify-between border-t-2 border-ink px-4 py-2.5">
+        {available ? (
+          <span className="wh-band text-xs text-hot">{available}</span>
+        ) : (
+          <span className="wh-band text-xs text-ink-soft">Ficha completa</span>
+        )}
+        <span className="wh-band text-xs text-ink underline decoration-2 underline-offset-4 group-hover:decoration-hot">
+          Ver ficha
         </span>
       </div>
     </Link>
@@ -198,142 +152,92 @@ export default async function HomePage() {
 
   const statCards = stats
     ? [
-        { value: stats.profiles, label: 'Perfiles de talento' },
-        { value: stats.opportunities, label: 'Oportunidades publicadas' },
-        { value: stats.users, label: 'Usuarios registrados' },
+        { value: stats.profiles, label: 'Fichas de talento' },
+        { value: stats.opportunities, label: 'Ofertas publicadas' },
+        { value: stats.users, label: 'Registrados' },
         { value: stats.organizations, label: 'Clubes verificados' },
       ].filter((card) => card.value >= MIN_STAT_TO_DISPLAY)
     : []
 
-  // Summer banner: visible only in July (6) and August (7) — getMonth() is 0-indexed
-  const currentMonth = new Date().getMonth()
-  const showSummerBanner = currentMonth === 6 || currentMonth === 7
-
-  const heroTalent = talent.profiles.slice(0, 3)
-  const visibleOpportunities = featuredOpportunities.slice(0, 2)
-  const lockedOpportunities = featuredOpportunities.slice(2, 6)
+  const visibleOpportunities = featuredOpportunities.slice(0, 3)
 
   return (
-    <div className="min-h-screen bg-white">
-      {showSummerBanner && (
-        <div className="w-full bg-workhoops-primary px-4 py-3 text-sm text-white">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-3 sm:flex-row">
-            <span>Mercado de verano activo. Crea tu perfil gratis y que los clubes te encuentren.</span>
-            <Link
-              href="/auth/register"
-              className="font-semibold text-workhoops-accent hover:underline"
-            >
-              Unirme ahora →
-            </Link>
-          </div>
-        </div>
-      )}
-
+    <div className="min-h-screen bg-paper">
       <Navbar />
 
-      {/* Hero */}
-      <section className="border-b border-gray-200 bg-workhoops-ui">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <div className={heroTalent.length > 0 ? 'grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]' : ''}>
-            <div>
-              <h1 className="max-w-[16ch] text-4xl font-black leading-[1.05] tracking-tight text-workhoops-primary lg:text-6xl">
-                El talento del{' '}
-                <span className="text-workhoops-accent">baloncesto</span> español, en un solo sitio.
-              </h1>
+      {/* El cartel: la hoja a sangre, sin costura de heroe */}
+      <section className="border-b-4 border-ink">
+        <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6 lg:px-8 lg:pb-12 lg:pt-12">
+          <h1 className="wh-display text-[13vw] leading-[0.86] text-ink sm:text-[9vw] lg:text-[7rem]">
+            Baloncesto español.
+            <br />
+            <span className="text-hot">Quién está libre.</span>
+          </h1>
 
-              <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-gray-600">
-                Los clubes filtran por posición, categoría y provincia, y contactan directo.
-                Los jugadores y entrenadores crean su perfil gratis y dejan que los encuentren.
-                Sin intermediarios y sin agentes.
-              </p>
+          <div className="mt-6">
+            <p className="max-w-[54ch] text-lg leading-relaxed text-ink-soft">
+              El tablón del baloncesto que no sale en televisión: Tercera FEB, autonómicas y
+              cantera. Los clubes miran quién está disponible sin registrarse.
+            </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/talento/perfiles">
-                  <Button size="lg" className="w-full px-8 py-6 text-base sm:w-auto">
-                    Ver talento disponible
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
-                <Link href="/auth/register">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="w-full border-2 px-8 py-6 text-base sm:w-auto"
-                  >
-                    Crear mi perfil gratis
-                  </Button>
-                </Link>
-              </div>
-
-              <p className="mt-6 text-sm text-gray-500">
-                Gratis para jugadores y entrenadores · La primera oferta de tu club, también
-              </p>
+            <div className="mt-6 flex flex-col sm:flex-row">
+              <Link
+                id="cta-principal"
+                href="/talento/perfiles"
+                className="wh-band inline-flex items-center justify-center gap-2 border-2 border-hot bg-hot px-7 py-4 text-base text-paper transition-colors hover:bg-hot-deep hover:border-hot-deep"
+              >
+                Ver quién está libre
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+              <Link
+                href="/auth/register"
+                className="wh-band inline-flex items-center justify-center border-2 border-ink bg-paper px-7 py-4 text-base text-ink transition-colors hover:bg-ink hover:text-paper sm:border-l-0"
+              >
+                Crear mi ficha
+              </Link>
             </div>
-
-            {heroTalent.length > 0 && (
-              <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-                <p className="text-sm font-semibold uppercase tracking-wide text-gray-500">
-                  Últimos perfiles disponibles
-                </p>
-                <ul className="mt-5 divide-y divide-gray-100">
-                  {heroTalent.map((profile) => (
-                    <li key={profile.id} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
-                      <span
-                        aria-hidden
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-workhoops-primary text-sm font-semibold text-white"
-                      >
-                        {profile.fullName.charAt(0).toUpperCase()}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium text-workhoops-primary">
-                          {profile.fullName}
-                        </p>
-                        <p className="truncate text-sm text-gray-500">
-                          {[
-                            profile.role === 'jugador' ? positionLabel(profile.position) || 'Jugador' : 'Entrenador',
-                            profile.city,
-                          ]
-                            .filter(Boolean)
-                            .join(' · ')}
-                        </p>
-                      </div>
-                      {profile.availabilityStatus &&
-                        AVAILABILITY_LABELS[profile.availabilityStatus] && (
-                          <span
-                            className="h-2 w-2 shrink-0 rounded-full bg-emerald-500"
-                            aria-label={AVAILABILITY_LABELS[profile.availabilityStatus]}
-                          />
-                        )}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/talento/perfiles"
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-workhoops-accent hover:underline"
-                >
-                  {talent.total > heroTalent.length
-                    ? `Ver los ${talent.total} perfiles`
-                    : 'Ver todos los perfiles'}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            )}
           </div>
         </div>
       </section>
 
-      {/* Evidencia: los numeros acompañan, no gritan */}
+      {/* La cartelera: lo que de verdad hay */}
+      {talent.profiles.length > 0 && (
+        <section className="border-b-4 border-ink">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="-mx-4 sm:-mx-6 lg:-mx-8">
+              <Band
+                tone="ink"
+                href="/talento/perfiles"
+                action={
+                  talent.total > talent.profiles.length
+                    ? `Las ${talent.total} fichas →`
+                    : 'Todas las fichas →'
+                }
+              >
+                Talento disponible
+              </Band>
+            </div>
+
+            <div className={`grid gap-4 py-10 ${cardGridCols(talent.profiles.length)}`}>
+              {talent.profiles.map((profile) => (
+                <TalentBill key={profile.id} profile={profile} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Las cifras, en registro de datos */}
       {statCards.length >= 2 && (
-        <section className="border-b border-gray-200 bg-white">
-          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-            <dl className={`grid gap-6 ${statGridCols(statCards.length)}`}>
+        <section className="border-b-4 border-ink bg-paper-deep">
+          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <dl className="wh-figures grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
               {statCards.map((card) => (
-                <div key={card.label}>
-                  <dt className="sr-only">{card.label}</dt>
-                  <dd className="text-3xl font-bold tracking-tight text-workhoops-primary lg:text-4xl">
+                <div key={card.label} className="border-l-4 border-ink pl-4">
+                  <dd className="wh-display text-5xl text-ink lg:text-6xl">
                     {card.value.toLocaleString('es-ES')}
                   </dd>
-                  <p className="mt-1 text-sm text-gray-500">{card.label}</p>
+                  <dt className="wh-band mt-1 text-xs text-ink-soft">{card.label}</dt>
                 </div>
               ))}
             </dl>
@@ -341,215 +245,163 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Talento disponible: el inventario real de la plataforma */}
-      {talent.profiles.length > 0 && (
-        <section className="bg-workhoops-ui py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionHeading
-              title="Talento disponible ahora"
-              description="Jugadores y entrenadores con el perfil al día, listos para que un club los contacte."
-              actionHref="/talento/perfiles"
-              actionLabel={
-                talent.total > talent.profiles.length
-                  ? `Ver los ${talent.total} perfiles`
-                  : 'Ver todos los perfiles'
-              }
-            />
-
-            <div className={`grid gap-6 ${cardGridCols(talent.profiles.length)}`}>
-              {talent.profiles.map((profile) => (
-                <TalentCard key={profile.id} profile={profile} />
-              ))}
+      {/* Dos caminos */}
+      <section className="border-b-4 border-ink">
+        <div className="grid lg:grid-cols-2">
+          <div className="flex flex-col border-b-4 border-ink bg-official px-6 py-12 text-paper lg:border-b-0 lg:border-r-4 lg:px-12 lg:py-16">
+            <p className="wh-band text-xs text-paper/70">Para el club</p>
+            <h2 className="wh-display mt-3 text-5xl lg:text-6xl">Fichas, no promesas</h2>
+            <p className="mt-5 max-w-[48ch] flex-1 text-lg leading-relaxed text-paper/85">
+              Entra y mira quién está disponible por puesto, categoría y provincia. No hace falta
+              cuenta para mirar. Publicar tu primera oferta es gratis y puedes escribirla antes de
+              registrarte.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row">
+              <Link
+                href="/talento/perfiles"
+                className="wh-band inline-flex items-center justify-center border-2 border-paper bg-paper px-6 py-3.5 text-ink transition-colors hover:bg-transparent hover:text-paper"
+              >
+                Ver talento
+              </Link>
+              <Link
+                href="/publicar"
+                className="wh-band inline-flex items-center justify-center border-2 border-paper px-6 py-3.5 text-paper transition-colors hover:bg-paper hover:text-ink sm:border-l-0"
+              >
+                Publicar oferta
+              </Link>
             </div>
           </div>
-        </section>
-      )}
 
-      {/* Dos caminos */}
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="flex flex-col rounded-2xl bg-workhoops-primary p-8 text-white lg:p-10">
-              <Building2 className="h-7 w-7 text-workhoops-accent" />
-              <h2 className="mt-5 text-2xl font-bold tracking-tight">Soy club o agencia</h2>
-              <p className="mt-3 flex-1 text-gray-300">
-                Mira quién está disponible, filtra por posición, categoría y provincia, y
-                contacta sin intermediarios. Publicar tu primera oferta es gratis.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/talento/perfiles">
-                  <Button className="w-full px-6 sm:w-auto">Ver talento disponible</Button>
-                </Link>
-                <Link href="/publicar">
-                  <Button
-                    variant="outline"
-                    className="w-full border-gray-600 bg-transparent px-6 text-white hover:bg-white hover:text-workhoops-primary sm:w-auto"
-                  >
-                    Publicar una oferta
-                  </Button>
-                </Link>
-              </div>
-            </div>
-
-            <div className="flex flex-col rounded-2xl border border-gray-200 p-8 lg:p-10">
-              <UserPlus className="h-7 w-7 text-workhoops-accent" />
-              <h2 className="mt-5 text-2xl font-bold tracking-tight text-workhoops-primary">
-                Soy jugador o entrenador
-              </h2>
-              <p className="mt-3 flex-1 text-gray-600">
-                Crea tu perfil gratis con tu posición, tu nivel y tu vídeo. Es lo que ve un club
-                cuando busca a alguien como tú, y te avisamos de cada oferta que encaje.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/auth/register">
-                  <Button className="w-full px-6 sm:w-auto">Crear mi perfil gratis</Button>
-                </Link>
-                <Link href="/oportunidades">
-                  <Button variant="outline" className="w-full px-6 sm:w-auto">
-                    Ver ofertas
-                  </Button>
-                </Link>
-              </div>
+          <div className="flex flex-col px-6 py-12 lg:px-12 lg:py-16">
+            <p className="wh-band text-xs text-ink-soft">Para el jugador y el entrenador</p>
+            <h2 className="wh-display mt-3 text-5xl text-ink lg:text-6xl">Tu ficha, en serio</h2>
+            <p className="mt-5 max-w-[48ch] flex-1 text-lg leading-relaxed text-ink-soft">
+              Puesto, categoría, altura y vídeo en una página con dirección propia que puedes
+              mandar por WhatsApp. Es lo que ve un club cuando busca a alguien como tú, y te
+              avisamos de cada oferta que encaje.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row">
+              <Link
+                href="/auth/register"
+                className="wh-band inline-flex items-center justify-center border-2 border-hot bg-hot px-6 py-3.5 text-paper transition-colors hover:bg-hot-deep hover:border-hot-deep"
+              >
+                Crear mi ficha
+              </Link>
+              <Link
+                href="/oportunidades"
+                className="wh-band inline-flex items-center justify-center border-2 border-ink px-6 py-3.5 text-ink transition-colors hover:bg-ink hover:text-paper sm:border-l-0"
+              >
+                Ver ofertas
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* Ofertas abiertas */}
-      <section className="border-t border-gray-200 bg-workhoops-ui py-20">
+      <section className="border-b-4 border-ink">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Ofertas abiertas"
-            description="Las que están vivas ahora mismo, revisadas una a una."
-            actionHref="/oportunidades"
-            actionLabel="Ver todas las ofertas"
-          />
+          <div className="-mx-4 sm:-mx-6 lg:-mx-8">
+            <Band tone="red" href="/oportunidades" action="Todas las ofertas →">
+              Ofertas abiertas
+            </Band>
+          </div>
 
-          {featuredOpportunities.length === 0 ? (
-            <div className="rounded-2xl border border-gray-200 bg-white px-6 py-14 text-center">
-              <p className="text-xl font-bold text-workhoops-primary">
-                Ahora mismo no hay ofertas abiertas
-              </p>
-              <p className="mx-auto mt-3 max-w-[55ch] text-gray-600">
-                Los clubes publican a lo largo de toda la temporada. Crea tu perfil y te avisamos
-                en cuanto se abra una que encaje contigo.
-              </p>
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <Link href="/auth/register">
-                  <Button className="w-full px-6 sm:w-auto">Avisadme de nuevas ofertas</Button>
-                </Link>
-                <Link href="/publicar">
-                  <Button variant="outline" className="w-full px-6 sm:w-auto">
-                    Soy un club, quiero publicar
-                  </Button>
-                </Link>
+          <div className="py-10">
+            {featuredOpportunities.length === 0 ? (
+              <div className="border-2 border-dashed border-ink/40 px-6 py-14 text-center">
+                <p className="wh-display text-4xl text-ink">Hoy no hay ninguna abierta</p>
+                <p className="mx-auto mt-4 max-w-[55ch] text-ink-soft">
+                  Los clubes publican a lo largo de toda la temporada. Deja tu ficha hecha y te
+                  avisamos en cuanto se abra una que encaje contigo.
+                </p>
+                <div className="mt-8 flex flex-col justify-center sm:flex-row">
+                  <Link
+                    href="/auth/register"
+                    className="wh-band inline-flex items-center justify-center border-2 border-hot bg-hot px-6 py-3.5 text-paper transition-colors hover:bg-hot-deep"
+                  >
+                    Avisadme de las nuevas
+                  </Link>
+                  <Link
+                    href="/publicar"
+                    className="wh-band inline-flex items-center justify-center border-2 border-ink px-6 py-3.5 text-ink transition-colors hover:bg-ink hover:text-paper sm:border-l-0"
+                  >
+                    Soy club, quiero publicar
+                  </Link>
+                </div>
               </div>
-            </div>
-          ) : (
-            <div className="relative">
-              <div className={`grid items-stretch gap-6 ${cardGridCols(featuredOpportunities.length)}`}>
+            ) : (
+              <div className={`grid items-stretch gap-4 ${cardGridCols(visibleOpportunities.length)}`}>
                 {visibleOpportunities.map((opportunity) => (
                   <div key={opportunity.id} className="h-full [&>*]:h-full">
                     <OpportunityCard opportunity={opportunity} />
                   </div>
                 ))}
-
-                {lockedOpportunities.map((opportunity) => (
-                  <div
-                    key={opportunity.id}
-                    aria-hidden
-                    className="h-full select-none blur-[4px] [&>*]:h-full"
-                    style={{ pointerEvents: 'none' }}
-                  >
-                    <OpportunityCard opportunity={opportunity} />
-                  </div>
-                ))}
               </div>
-
-              {lockedOpportunities.length > 0 && (
-                <div className="absolute inset-x-0 bottom-0 flex h-1/2 flex-col items-center justify-center gap-3 rounded-2xl bg-white/90 px-6 py-10">
-                  <p className="text-center text-xl font-bold text-workhoops-primary">
-                    {lockedOpportunities.length} ofertas más esperando
-                  </p>
-                  <p className="text-center text-sm text-gray-500">
-                    Gratis para jugadores · Sin tarjeta de crédito
-                  </p>
-                  <Link href="/auth/register">
-                    <Button className="px-8">Ver todas las ofertas</Button>
-                  </Link>
-                  {stats && stats.profiles >= MIN_STAT_TO_DISPLAY && (
-                    <p className="text-xs text-gray-400">
-                      Ya hay {stats.profiles.toLocaleString('es-ES')} perfiles de talento en WorkHoops
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </section>
 
       {/* Cómo funciona */}
-      <section className="py-20">
+      <section className="border-b-4 border-ink">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Cómo funciona"
-            description="Tres pasos para que un club y un jugador acaben hablando."
-          />
+          <div className="-mx-4 sm:-mx-6 lg:-mx-8">
+            <Band tone="blue">Cómo funciona</Band>
+          </div>
 
-          <ol className="grid gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 md:grid-cols-3">
+          <ol className="grid py-10 md:grid-cols-3">
             {[
               {
-                title: 'Descubre',
-                body: 'El club explora perfiles disponibles y el talento explora ofertas abiertas.',
+                n: '01',
+                title: 'Mira',
+                body: 'El club entra y ve quién está libre. El talento ve qué hay abierto. Sin cuenta, sin coste.',
               },
               {
-                title: 'Contacta',
-                body: 'El jugador aplica a la oferta o el club escribe directamente desde el perfil.',
+                n: '02',
+                title: 'Escribe',
+                body: 'El jugador se postula a la oferta o el club contacta directamente desde la ficha.',
               },
               {
+                n: '03',
                 title: 'Cierra',
-                body: 'La conversación sigue en WorkHoops hasta que hay acuerdo. Sin comisiones.',
+                body: 'Habláis y cerráis. WorkHoops no se mete en medio y no cobra comisión.',
               },
             ].map((step, index) => (
-              <li key={step.title} className="bg-white p-8">
-                <span className="text-sm font-semibold text-workhoops-accent">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-3 text-xl font-semibold text-workhoops-primary">{step.title}</h3>
-                <p className="mt-2 text-gray-600">{step.body}</p>
+              <li
+                key={step.n}
+                className={`px-0 py-6 md:px-8 md:py-0 ${index > 0 ? 'border-t-2 border-ink/20 md:border-l-2 md:border-t-0' : 'md:pl-0'}`}
+              >
+                <span className="wh-display text-5xl text-hot">{step.n}</span>
+                <h3 className="wh-display mt-2 text-3xl text-ink">{step.title}</h3>
+                <p className="mt-3 max-w-[40ch] text-ink-soft">{step.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* Cierre */}
-      <section className="bg-workhoops-accent py-20">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="mx-auto max-w-[20ch] text-3xl font-bold tracking-tight text-white lg:text-4xl">
-            Un club buscando y un jugador disponible. Aquí se encuentran.
+      {/* Cierre: la tinta roja se come la hoja */}
+      <section className="bg-hot">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <h2 className="wh-display max-w-[14ch] text-6xl text-paper lg:text-8xl">
+            Un club busca. Alguien está libre.
           </h2>
-          <p className="mx-auto mt-4 max-w-[55ch] text-lg text-orange-50">
+          <p className="mt-6 max-w-[55ch] text-lg text-paper">
             Gratis para jugadores y entrenadores. La primera oferta de tu club, también.
           </p>
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/auth/register">
-              <Button
-                size="lg"
-                className="w-full bg-white px-8 py-6 text-base text-workhoops-primary hover:bg-orange-50 sm:w-auto"
-              >
-                Crear mi perfil gratis
-              </Button>
+          <div className="mt-10 flex flex-col sm:flex-row">
+            <Link
+              href="/auth/register"
+              className="wh-band inline-flex items-center justify-center border-2 border-paper bg-paper px-7 py-4 text-base text-ink transition-colors hover:bg-ink hover:text-paper hover:border-ink"
+            >
+              Crear mi ficha
             </Link>
-            <Link href="/auth/register?rol=club">
-              <Button
-                size="lg"
-                variant="outline"
-                className="w-full border-2 border-white bg-transparent px-8 py-6 text-base text-white hover:bg-white hover:text-workhoops-primary sm:w-auto"
-              >
-                Soy un club, quiero fichar
-              </Button>
+            <Link
+              href="/auth/register?rol=club"
+              className="wh-band inline-flex items-center justify-center border-2 border-paper px-7 py-4 text-base text-paper transition-colors hover:bg-paper hover:text-hot sm:border-l-0"
+            >
+              Soy club, quiero fichar
             </Link>
           </div>
         </div>

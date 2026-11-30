@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import dynamic from 'next/dynamic'
 import { NextAuthProvider } from '@/components/providers/NextAuthProvider'
 import { Footer } from '@/components/shared/Footer'
@@ -8,7 +7,6 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
 const CookieBanner = dynamic(
   () => import('@/components/shared/CookieBanner').then((m) => m.CookieBanner),
   { ssr: false }
@@ -73,7 +71,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="//images.unsplash.com" />
       </head>
-      <body className={inter.className}>
+      <body>
         <NextAuthProvider>
           <div className="min-h-screen flex flex-col">
             <main className="flex-1">
