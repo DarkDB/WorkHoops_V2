@@ -168,13 +168,13 @@ export default function PerfilesPage() {
 
   const getAvailabilityBadge = (status: TalentProfile['availabilityStatus']) => {
     if (status === 'AVAILABLE') {
-      return <Badge className="bg-green-100 text-green-800">Disponible</Badge>
+      return <Badge className="bg-paper-deep text-ink">Disponible</Badge>
     }
     if (status === 'OPEN_TO_OFFERS') {
-      return <Badge className="bg-blue-100 text-blue-800">Abierto a ofertas</Badge>
+      return <Badge className="bg-blue-100 text-official">Abierto a ofertas</Badge>
     }
     if (status === 'NOT_AVAILABLE') {
-      return <Badge className="bg-gray-100 text-gray-700">No disponible</Badge>
+      return <Badge className="bg-paper-deep text-ink">No disponible</Badge>
     }
     return null
   }
@@ -198,20 +198,20 @@ export default function PerfilesPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-paper-deep flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-workhoops-accent" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Perfiles de Talento</h1>
-          <p className="text-gray-600">
+          <h1 className="text-3xl font-bold text-ink mb-2">Perfiles de Talento</h1>
+          <p className="text-ink-soft">
             Jugadores y entrenadores disponibles para nuevas oportunidades
           </p>
         </div>
@@ -220,7 +220,7 @@ export default function PerfilesPage() {
           <CardContent className="p-6 space-y-4">
             <div className="grid md:grid-cols-4 gap-4">
               <div className="relative md:col-span-2">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-soft w-4 h-4" />
                 <Input
                   placeholder="Buscar por nombre o ciudad..."
                   value={searchTerm}
@@ -322,7 +322,7 @@ export default function PerfilesPage() {
 
               <div className="md:col-span-2 flex items-center gap-4">
                 {isClubOrAgency && (
-                  <label className="flex items-center gap-2 text-sm text-gray-700">
+                  <label className="flex items-center gap-2 text-sm text-ink">
                     <Checkbox
                       checked={availableOnly}
                       onCheckedChange={(checked) => setAvailableOnly(checked === true)}
@@ -330,7 +330,7 @@ export default function PerfilesPage() {
                     Solo jugadores disponibles
                   </label>
                 )}
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-ink-soft">
                   {totalProfiles} {totalProfiles === 1 ? 'perfil encontrado' : 'perfiles encontrados'}
                   {!session && totalProfiles > profiles.length && (
                     <>
@@ -386,17 +386,17 @@ export default function PerfilesPage() {
                 const isBlurred = !session && index >= 4
                 return (
                   <div key={profile.id} style={isBlurred ? { filter: 'blur(4px)', pointerEvents: 'none' } : undefined}>
-                    <Card className="hover:shadow-lg transition-shadow">
+                    <Card className="hover: transition-shadow">
                       <CardContent className="p-6">
                         <div className="flex items-start justify-between mb-4">
                           <div className="flex items-center space-x-3">
-                            <div className="w-12 h-12 bg-gradient-to-br from-workhoops-accent to-orange-600 rounded-full flex items-center justify-center text-white text-lg font-bold">
+                            <div className="w-12 h-12 bg-hot flex items-center justify-center text-paper text-lg font-bold">
                               {profile.fullName.charAt(0).toUpperCase()}
                             </div>
                             <div>
-                              <h3 className="font-semibold text-gray-900 flex items-center space-x-1">
+                              <h3 className="font-semibold text-ink flex items-center space-x-1">
                                 <span>{profile.fullName}</span>
-                                {profile.verified && <CheckCircle className="w-4 h-4 text-blue-600" />}
+                                {profile.verified && <CheckCircle className="w-4 h-4 text-official" />}
                               </h3>
                               <div className="flex flex-wrap items-center gap-2 mt-1">
                                 <Badge variant="outline" className="text-xs">
@@ -409,25 +409,25 @@ export default function PerfilesPage() {
                         </div>
 
                         {profile.position && (
-                          <p className="text-sm text-gray-600 mb-2">
+                          <p className="text-sm text-ink-soft mb-2">
                             <strong>Posición:</strong> {getPositionLabel(profile.position)}
                           </p>
                         )}
 
                         {profile.currentLevel && (
-                          <p className="text-sm text-gray-600 mb-2">
+                          <p className="text-sm text-ink-soft mb-2">
                             <strong>Nivel:</strong> {profile.currentLevel}
                           </p>
                         )}
 
-                        {profile.bio && <p className="text-sm text-gray-600 mb-4 line-clamp-3">{profile.bio}</p>}
+                        {profile.bio && <p className="text-sm text-ink-soft mb-4 line-clamp-3">{profile.bio}</p>}
 
-                        <div className="flex items-center text-sm text-gray-500 mb-2">
+                        <div className="flex items-center text-sm text-ink-soft mb-2">
                           <MapPin className="w-4 h-4 mr-1" />
                           {formatLocation(profile.city, profile.country)}
                         </div>
 
-                        <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                        <div className="flex items-center gap-4 text-xs text-ink-soft mb-3">
                           {profile.height && (
                             <span className="flex items-center">
                               <Ruler className="w-3 h-3 mr-1" />
@@ -443,7 +443,7 @@ export default function PerfilesPage() {
                         </div>
 
                         {profile.role === 'jugador' && profile.availableFrom && (
-                          <p className="text-xs text-gray-500 mb-4">
+                          <p className="text-xs text-ink-soft mb-4">
                             Disponible desde: {formatAvailableFrom(profile.availableFrom)}
                           </p>
                         )}
@@ -455,7 +455,7 @@ export default function PerfilesPage() {
                         </Link>
 
                         {isClubOrAgency && profile.role === 'jugador' && (
-                          <div className="mt-3 pt-3 border-t border-gray-100">
+                          <div className="mt-3 pt-3 border-t border-ink/15">
                             <ClubRecruitmentActions
                               profileId={profile.id}
                               profileName={profile.fullName}
@@ -484,14 +484,14 @@ export default function PerfilesPage() {
             </div>
 
             {!session && (
-              <div className="mt-8 rounded-xl border border-orange-200 bg-white p-8 text-center shadow-sm">
+              <div className="mt-8 border border-ink bg-paper p-8 text-center">
                 <Users className="w-10 h-10 mx-auto mb-3 text-orange-400" />
-                <p className="text-lg font-semibold text-gray-800 mb-1">
+                <p className="text-lg font-semibold text-ink mb-1">
                   Hay más de 150 jugadores y entrenadores en WorkHoops
                 </p>
-                <p className="text-sm text-gray-500 mb-4">Regístrate gratis para contactar con cualquier jugador</p>
+                <p className="text-sm text-ink-soft mb-4">Regístrate gratis para contactar con cualquier jugador</p>
                 <Link href="/auth/register">
-                  <Button className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6">
+                  <Button className="bg-orange-500 hover:bg-hot-deep text-paper font-semibold px-6">
                     Ver todos los perfiles →
                   </Button>
                 </Link>
@@ -500,11 +500,11 @@ export default function PerfilesPage() {
           </>
         )}
 
-        <Card className="mt-12 bg-gradient-to-r from-workhoops-accent to-orange-600 text-white">
+        <Card className="mt-12 bg-hot text-paper">
           <CardContent className="p-8 text-center">
             <Trophy className="w-12 h-12 mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-2">¿Quieres aparecer aquí?</h2>
-            <p className="mb-6 text-orange-100">
+            <p className="mb-6 text-paper">
               Crea tu perfil de talento y sé descubierto por clubs y agencias
             </p>
             <Link href="/talento#formulario">

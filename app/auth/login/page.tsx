@@ -94,7 +94,7 @@ function LoginContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       <div className="flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -103,7 +103,7 @@ function LoginContent() {
           <div>
             <Link
               href="/"
-              className="inline-flex items-center text-sm text-gray-500 hover:text-workhoops-accent transition-colors"
+              className="inline-flex items-center text-sm text-ink-soft hover:text-workhoops-accent transition-colors"
             >
               <ArrowLeft className="w-4 h-4 mr-1" />
               Volver al inicio
@@ -111,12 +111,12 @@ function LoginContent() {
           </div>
 
           {/* Social proof */}
-          <div className="rounded-xl border border-orange-100 bg-orange-50 px-5 py-4 space-y-3">
+          <div className="border border-orange-100 bg-paper-deep px-5 py-4 space-y-3">
             <div className="flex items-center gap-2">
               <span className="text-xl">🏀</span>
               <div>
                 <p className="font-semibold text-workhoops-primary text-sm">Bienvenido de nuevo</p>
-                <p className="text-xs text-gray-500">Tu perfil y tus candidaturas te esperan.</p>
+                <p className="text-xs text-ink-soft">Tu perfil y tus candidaturas te esperan.</p>
               </div>
             </div>
             <ul className="space-y-1">
@@ -125,35 +125,35 @@ function LoginContent() {
                 'Aviso por email cuando se publica una oferta que encaja',
                 'Gratis para jugadores y entrenadores',
               ].map((item) => (
-                <li key={item} className="flex items-center gap-2 text-xs text-gray-600">
-                  <span className="text-green-500 font-bold">✓</span>
+                <li key={item} className="flex items-center gap-2 text-xs text-ink-soft">
+                  <span className="text-ink font-bold">✓</span>
                   {item}
                 </li>
               ))}
             </ul>
           </div>
 
-          <Card className="shadow-xl">
+          <Card className="">
             <CardHeader className="pb-2 pt-6 px-6">
               <div className="text-center space-y-1">
                 <h1 className="text-2xl font-bold text-workhoops-primary">Bienvenido de nuevo</h1>
-                <p className="text-sm text-gray-500">Accede a tu cuenta de WorkHoops</p>
+                <p className="text-sm text-ink-soft">Accede a tu cuenta de WorkHoops</p>
               </div>
             </CardHeader>
 
             <CardContent className="px-6 pb-4 space-y-4">
               {/* Email already exists error */}
               {emailExistsError && (
-                <Alert className="border-orange-200 bg-orange-50">
+                <Alert className="border-ink bg-paper-deep">
                   <AlertDescription className="space-y-2">
-                    <p className="text-orange-800 font-medium">Este email ya está registrado. ¿Quieres entrar?</p>
+                    <p className="text-hot-deep font-medium">Este email ya está registrado. ¿Quieres entrar?</p>
                     <Link
                       href={`/auth/login?email=${encodeURIComponent(currentEmail)}`}
                     >
                       <Button
                         variant="outline"
                         size="sm"
-                        className="border-orange-300 text-orange-700 hover:bg-orange-100"
+                        className="border-ink text-hot hover:bg-paper-deep"
                       >
                         Ir a iniciar sesión
                       </Button>
@@ -163,11 +163,11 @@ function LoginContent() {
               )}
 
               {error && !emailExistsError && (
-                <Alert variant="destructive" className="border-red-200 bg-red-50">
+                <Alert variant="destructive" className="border-hot-deep bg-paper-deep">
                   <AlertDescription className="space-y-3">
                     <p>{error}</p>
-                    <div className="pt-2 border-t border-red-200">
-                      <p className="text-sm text-red-700">
+                    <div className="pt-2 border-t border-hot-deep">
+                      <p className="text-sm text-hot-deep">
                         Si tu cuenta es anterior a la actualización de seguridad y no puedes entrar con tu contraseña,
                         entra con código (OTP) y crea una nueva contraseña.
                       </p>
@@ -175,7 +175,7 @@ function LoginContent() {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="mt-2 border-red-300 text-red-700 hover:bg-red-100"
+                          className="mt-2 border-hot-deep text-hot-deep hover:bg-red-100"
                         >
                           Entrar con código
                         </Button>
@@ -191,7 +191,7 @@ function LoginContent() {
                 variant="outline"
                 onClick={handleGoogleLogin}
                 disabled={isLoading}
-                className="w-full flex items-center justify-center gap-3 border-gray-300 bg-white hover:bg-gray-50 text-gray-700 font-medium py-5 text-base shadow-sm"
+                className="w-full flex items-center justify-center gap-3 border-ink bg-paper hover:bg-paper-deep text-ink font-medium py-5 text-base"
               >
                 <GoogleIcon />
                 Continuar con Google
@@ -200,10 +200,10 @@ function LoginContent() {
               {/* Separador */}
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t border-gray-200" />
+                  <span className="w-full border-t border-ink" />
                 </div>
                 <div className="relative flex justify-center text-xs">
-                  <span className="bg-white px-3 text-gray-400">o continúa con email</span>
+                  <span className="bg-paper px-3 text-ink-soft">o continúa con email</span>
                 </div>
               </div>
 
@@ -212,7 +212,7 @@ function LoginContent() {
                 <div className="space-y-1.5">
                   <Label htmlFor="email">Email</Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft w-4 h-4" />
                     <Input
                       id="email"
                       type="email"
@@ -228,7 +228,7 @@ function LoginContent() {
                 <div className="space-y-1.5">
                   <Label htmlFor="password">Contraseña</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft w-4 h-4" />
                     <Input
                       id="password"
                       type={showPassword ? 'text' : 'password'}
@@ -241,7 +241,7 @@ function LoginContent() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(v => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink-soft"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -251,7 +251,7 @@ function LoginContent() {
                 <div className="text-right">
                   <Link
                     href="/auth/forgot-password"
-                    className="text-xs text-gray-500 hover:text-workhoops-accent hover:underline"
+                    className="text-xs text-ink-soft hover:text-workhoops-accent hover:underline"
                   >
                     ¿Olvidaste tu contraseña?
                   </Link>
@@ -269,14 +269,14 @@ function LoginContent() {
 
               {/* OTP fallback — secundario, menos prominente */}
               <div className="text-center">
-                <Link href="/auth/otp" className="text-xs text-gray-400 hover:text-workhoops-accent hover:underline">
+                <Link href="/auth/otp" className="text-xs text-ink-soft hover:text-workhoops-accent hover:underline">
                   Entrar con código (OTP)
                 </Link>
               </div>
             </CardContent>
 
             <CardFooter className="flex flex-col space-y-2 px-6 pb-6">
-              <div className="text-sm text-center text-gray-600">
+              <div className="text-sm text-center text-ink-soft">
                 ¿Aún no tienes cuenta?{' '}
                 <Link href="/auth/register" className="text-workhoops-accent hover:underline font-medium">
                   Es gratis →
@@ -285,7 +285,7 @@ function LoginContent() {
             </CardFooter>
           </Card>
 
-          <div className="text-center text-xs text-gray-400">
+          <div className="text-center text-xs text-ink-soft">
             Al iniciar sesión, aceptas nuestros{' '}
             <Link href="/legal/terminos" className="hover:underline">Términos de Servicio</Link>
             {' '}y{' '}

@@ -298,11 +298,11 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-paper-deep">
         <Navbar />
         <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Posición no encontrada</h1>
-          <p className="text-gray-600 mb-8">No tenemos información sobre esta posición todavía.</p>
+          <h1 className="text-2xl font-bold text-ink mb-4">Posición no encontrada</h1>
+          <p className="text-ink-soft mb-8">No tenemos información sobre esta posición todavía.</p>
           <Link href="/oportunidades">
             <Button>Ver todas las oportunidades</Button>
           </Link>
@@ -312,29 +312,29 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       {/* Hero */}
-      <div className="bg-white border-b">
+      <div className="bg-paper border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-4">
-            <Link href="/" className="hover:text-gray-700">Inicio</Link>
+          <div className="flex items-center gap-2 text-sm text-ink-soft mb-4">
+            <Link href="/" className="hover:text-ink">Inicio</Link>
             <span>/</span>
-            <Link href="/oportunidades" className="hover:text-gray-700">Oportunidades</Link>
+            <Link href="/oportunidades" className="hover:text-ink">Oportunidades</Link>
             <span>/</span>
             <span>Empleo para {data.nombre}</span>
           </div>
 
-          <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl lg:text-4xl font-bold text-ink mb-4">
             Trabaja como {data.nombreFormal} de baloncesto
           </h1>
-          <p className="text-lg text-gray-600 max-w-3xl">
+          <p className="text-lg text-ink-soft max-w-3xl">
             {data.descripcion}
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <Badge className="bg-green-100 text-green-800 text-sm py-1 px-3">
+            <Badge className="bg-paper-deep text-ink text-sm py-1 px-3">
               {data.salarioRango}
             </Badge>
             <Badge variant="secondary" className="text-sm py-1 px-3">
@@ -350,22 +350,22 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
           <div className="lg:col-span-2 space-y-10">
             {/* Perfil */}
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              <h2 className="text-2xl font-bold text-ink mb-4">
                 Qué buscan los clubes en un {data.nombre}
               </h2>
-              <p className="text-gray-600 leading-relaxed">{data.perfil}</p>
+              <p className="text-ink-soft leading-relaxed">{data.perfil}</p>
             </section>
 
             {/* Habilidades */}
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              <h2 className="text-2xl font-bold text-ink mb-4">
                 Habilidades más valoradas
               </h2>
               <div className="grid sm:grid-cols-2 gap-3">
                 {data.habilidades.map((skill) => (
-                  <div key={skill} className="flex items-center gap-3 p-3 bg-white rounded-lg border">
+                  <div key={skill} className="flex items-center gap-3 p-3 bg-paper border">
                     <Star className="w-4 h-4 text-orange-500 flex-shrink-0" />
-                    <span className="text-gray-700 text-sm">{skill}</span>
+                    <span className="text-ink text-sm">{skill}</span>
                   </div>
                 ))}
               </div>
@@ -373,13 +373,13 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
 
             {/* Tipos de oportunidades */}
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              <h2 className="text-2xl font-bold text-ink mb-4">
                 Tipos de oportunidades para {data.nombre}
               </h2>
               <ul className="space-y-2">
                 {data.tiposOportunidades.map((tipo) => (
-                  <li key={tipo} className="flex items-center gap-3 text-gray-700">
-                    <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
+                  <li key={tipo} className="flex items-center gap-3 text-ink">
+                    <CheckCircle className="w-4 h-4 text-ink flex-shrink-0" />
                     {tipo}
                   </li>
                 ))}
@@ -388,18 +388,18 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
 
             {/* Ejemplos */}
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              <h2 className="text-2xl font-bold text-ink mb-6">
                 Ofertas típicas para {data.nombre}
               </h2>
               <div className="space-y-4">
                 {data.exemplos.map((ex, i) => (
-                  <Card key={i} className="hover:shadow-md transition-shadow">
+                  <Card key={i} className="hover: transition-shadow">
                     <CardHeader className="pb-2">
                       <div className="flex items-start justify-between gap-4">
                         <CardTitle className="text-lg">{ex.title}</CardTitle>
                         <Badge variant="outline">{ex.nivel}</Badge>
                       </div>
-                      <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500 mt-1">
+                      <div className="flex flex-wrap items-center gap-3 text-sm text-ink-soft mt-1">
                         <span className="flex items-center gap-1">
                           <Trophy className="w-3 h-3" />
                           {ex.club}
@@ -412,7 +412,7 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
                     </CardHeader>
                     {ex.salario && (
                       <CardContent>
-                        <p className="text-sm font-medium text-green-700">
+                        <p className="text-sm font-medium text-ink">
                           Retribución estimada: {ex.salario}
                         </p>
                       </CardContent>
@@ -433,27 +433,27 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
 
             {/* Mercado */}
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              <h2 className="text-2xl font-bold text-ink mb-4">
                 Mercado laboral para {data.nombre}
               </h2>
-              <p className="text-gray-600 leading-relaxed">{data.mercadoLaboral}</p>
+              <p className="text-ink-soft leading-relaxed">{data.mercadoLaboral}</p>
             </section>
           </div>
 
           {/* Sidebar */}
           <div className="space-y-6">
-            <Card className="border-2 border-orange-200 bg-orange-50">
+            <Card className="border-2 border-ink bg-paper-deep">
               <CardHeader>
-                <CardTitle className="text-lg text-orange-800">
+                <CardTitle className="text-lg text-hot-deep">
                   ¿Juegas de {data.nombre}?
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm text-orange-700">
+                <p className="text-sm text-hot">
                   Crea tu perfil en WorkHoops y hazte visible para cientos de clubes
                   que buscan {data.nombreFormal} ahora mismo.
                 </p>
-                <ul className="space-y-2 text-sm text-orange-700">
+                <ul className="space-y-2 text-sm text-hot">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-orange-500" />
                     Perfil con stats y vídeos
@@ -468,7 +468,7 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
                   </li>
                 </ul>
                 <Link href="/registro">
-                  <Button className="w-full bg-orange-600 hover:bg-orange-700">
+                  <Button className="w-full bg-hot-deep hover:bg-hot-deep">
                     Crear perfil gratis
                   </Button>
                 </Link>
@@ -533,7 +533,7 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
       </div>
 
       {/* Bottom CTA */}
-      <div className="bg-gray-900 text-white">
+      <div className="bg-gray-900 text-paper">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
           <h2 className="text-2xl font-bold mb-4">
             Encuentra tu próximo equipo como {data.nombreFormal}
@@ -544,12 +544,12 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/registro">
-              <Button size="lg" className="bg-orange-500 hover:bg-orange-600">
+              <Button size="lg" className="bg-orange-500 hover:bg-hot-deep">
                 Crear mi perfil
               </Button>
             </Link>
             <Link href="/oportunidades">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-gray-900">
+              <Button size="lg" variant="outline" className="border-white text-paper hover:bg-paper hover:text-ink">
                 Ver ofertas activas
               </Button>
             </Link>

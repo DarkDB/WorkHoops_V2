@@ -119,21 +119,21 @@ export default function EditProfilePage() {
 
   if (status === 'loading') {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-paper-deep flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-workhoops-accent" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Editar Cuenta</h1>
-          <p className="text-gray-600 mt-1">
+          <h1 className="text-3xl font-bold text-ink">Editar Cuenta</h1>
+          <p className="text-ink-soft mt-1">
             {isCoach
               ? 'Actualiza tus datos de cuenta. El perfil profesional de entrenador se edita aparte.'
               : isPlayer
@@ -170,9 +170,9 @@ export default function EditProfilePage() {
                   type="email"
                   value={formData.email}
                   disabled
-                  className="bg-gray-100 cursor-not-allowed"
+                  className="bg-paper-deep cursor-not-allowed"
                 />
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-ink-soft">
                   El email no puede ser modificado por seguridad
                 </p>
               </div>
@@ -184,7 +184,7 @@ export default function EditProfilePage() {
                     <img 
                       src={formData.image} 
                       alt="Preview" 
-                      className="w-24 h-24 rounded-full object-cover border-2 border-gray-200"
+                      className="w-24 h-24 object-cover border-2 border-ink"
                     />
                   </div>
                 )}
@@ -196,7 +196,7 @@ export default function EditProfilePage() {
                   disabled={uploading}
                   className="cursor-pointer"
                 />
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-ink-soft">
                   Sube una imagen (máximo 2MB). Formatos: JPG, PNG, GIF
                 </p>
               </div>
@@ -232,7 +232,7 @@ export default function EditProfilePage() {
             <CardTitle className="text-lg">¿Necesitas más opciones?</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-ink-soft mb-4">
               Para cambiar tu plan, gestionar pagos o eliminar tu cuenta, contacta con soporte.
             </p>
             <div className="flex flex-wrap gap-3">

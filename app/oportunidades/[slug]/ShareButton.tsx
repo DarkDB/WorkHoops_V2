@@ -77,7 +77,7 @@ export default function ShareButton({ opportunityTitle, opportunityUrl }: ShareB
                 type="text"
                 value={opportunityUrl}
                 readOnly
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm bg-gray-50"
+                className="flex-1 px-3 py-2 border border-ink text-sm bg-paper-deep"
               />
               <Button
                 variant="outline"
@@ -85,7 +85,7 @@ export default function ShareButton({ opportunityTitle, opportunityUrl }: ShareB
                 onClick={handleCopyLink}
               >
                 {copied ? (
-                  <Check className="w-4 h-4 text-green-600" />
+                  <Check className="w-4 h-4 text-ink" />
                 ) : (
                   <Copy className="w-4 h-4" />
                 )}
@@ -97,7 +97,7 @@ export default function ShareButton({ opportunityTitle, opportunityUrl }: ShareB
                 href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(opportunityTitle)}&url=${encodeURIComponent(opportunityUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 text-sm"
+                className="flex items-center justify-center px-4 py-2 border border-ink hover:bg-paper-deep text-sm"
               >
                 𝕏 Twitter
               </a>
@@ -105,7 +105,7 @@ export default function ShareButton({ opportunityTitle, opportunityUrl }: ShareB
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(opportunityUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 text-sm"
+                className="flex items-center justify-center px-4 py-2 border border-ink hover:bg-paper-deep text-sm"
               >
                 Facebook
               </a>
@@ -113,7 +113,7 @@ export default function ShareButton({ opportunityTitle, opportunityUrl }: ShareB
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(opportunityUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 text-sm"
+                className="flex items-center justify-center px-4 py-2 border border-ink hover:bg-paper-deep text-sm"
               >
                 LinkedIn
               </a>

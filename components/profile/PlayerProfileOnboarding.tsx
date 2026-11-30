@@ -292,10 +292,10 @@ export default function PlayerProfileOnboarding({ user, existingProfile }: Playe
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-4xl">
       {/* Header */}
       <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">
+        <h1 className="text-3xl font-bold text-ink mb-2">
           Completa tu Perfil de {user.role === 'jugador' ? 'Jugador' : 'Entrenador'}
         </h1>
-        <p className="text-gray-600">
+        <p className="text-ink-soft">
           {existingProfile 
             ? 'Actualiza tu información para destacar ante los clubs' 
             : 'Crea tu perfil profesional paso a paso'}
@@ -305,10 +305,10 @@ export default function PlayerProfileOnboarding({ user, existingProfile }: Playe
       {/* Progress bar */}
       <div className="mb-8">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium text-gray-700">
+          <span className="text-sm font-medium text-ink">
             Paso {currentStep} de {steps.length}
           </span>
-          <span className="text-sm text-gray-600">
+          <span className="text-sm text-ink-soft">
             {Math.round(calculateProgress())}% completado
           </span>
         </div>
@@ -329,12 +329,12 @@ export default function PlayerProfileOnboarding({ user, existingProfile }: Playe
                 className="flex flex-col items-center flex-1"
               >
                 <div 
-                  className={`w-12 h-12 rounded-full flex items-center justify-center mb-2 transition-colors ${
+                  className={`w-12 h-12  flex items-center justify-center mb-2 transition-colors ${
                     isCompleted 
-                      ? 'bg-green-600 text-white' 
+                      ? 'bg-ink text-paper' 
                       : isActive 
-                      ? 'bg-workhoops-accent text-white' 
-                      : 'bg-gray-200 text-gray-400'
+                      ? 'bg-workhoops-accent text-paper' 
+                      : 'bg-paper-deep text-ink-soft'
                   }`}
                 >
                   {isCompleted ? (
@@ -344,10 +344,10 @@ export default function PlayerProfileOnboarding({ user, existingProfile }: Playe
                   )}
                 </div>
                 <div className="text-center hidden md:block">
-                  <p className={`text-xs font-medium ${isActive ? 'text-workhoops-accent' : 'text-gray-600'}`}>
+                  <p className={`text-xs font-medium ${isActive ? 'text-workhoops-accent' : 'text-ink-soft'}`}>
                     {step.title}
                   </p>
-                  <p className="text-xs text-gray-500">{step.description}</p>
+                  <p className="text-xs text-ink-soft">{step.description}</p>
                 </div>
               </div>
             )
@@ -423,7 +423,7 @@ export default function PlayerProfileOnboarding({ user, existingProfile }: Playe
             <Button
               onClick={handleNext}
               disabled={isSaving}
-              className="bg-workhoops-accent hover:bg-orange-600"
+              className="bg-workhoops-accent hover:bg-hot-deep"
             >
               Siguiente
               <ChevronRight className="w-4 h-4 ml-2" />
@@ -432,7 +432,7 @@ export default function PlayerProfileOnboarding({ user, existingProfile }: Playe
             <Button
               onClick={handleFinish}
               disabled={isSaving}
-              className="bg-green-600 hover:bg-green-700"
+              className="bg-ink hover:bg-green-700"
             >
               <Check className="w-4 h-4 mr-2" />
               Finalizar
@@ -443,7 +443,7 @@ export default function PlayerProfileOnboarding({ user, existingProfile }: Playe
 
       {/* Auto-save indicator */}
       {isSaving && (
-        <div className="text-center mt-4 text-sm text-gray-500">
+        <div className="text-center mt-4 text-sm text-ink-soft">
           Guardando...
         </div>
       )}

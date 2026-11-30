@@ -103,14 +103,14 @@ export default function ClubAgencyProfileOnboarding({
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Card className="border-workhoops-accent/20 shadow-sm">
+      <Card className="border-workhoops-accent/20">
         <CardHeader className="space-y-4">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full bg-orange-100 px-3 py-1 text-sm font-medium text-orange-800">
+          <div className="inline-flex w-fit items-center gap-2 bg-paper-deep px-3 py-1 text-sm font-medium text-hot-deep">
             <Building className="h-4 w-4" />
             <span>{isAgency ? 'Onboarding rápido para agencias' : 'Onboarding rápido para clubes'}</span>
           </div>
           <div>
-            <CardTitle className="text-3xl text-gray-900">{isAgency ? 'Activa tu agencia en menos de 2 minutos' : 'Activa tu club en menos de 2 minutos'}</CardTitle>
+            <CardTitle className="text-3xl text-ink">{isAgency ? 'Activa tu agencia en menos de 2 minutos' : 'Activa tu club en menos de 2 minutos'}</CardTitle>
             <CardDescription className="mt-2 text-base">
               {isAgency ? 'Solo necesitamos lo mínimo para crear tu perfil de agencia y empezar a buscar talento.' : 'Solo necesitamos lo mínimo para crear tu página pública y empezar a recibir interés.'}
               El resto lo podrás completar después desde tu panel.
@@ -209,16 +209,16 @@ export default function ClubAgencyProfileOnboarding({
               />
             </div>
 
-            <div className="flex items-start gap-3 rounded-xl border bg-gray-50 p-4">
+            <div className="flex items-start gap-3 border bg-paper-deep p-4">
               <Checkbox id="isPublic" checked={isPublic} onCheckedChange={(checked) => setIsPublic(checked === true)} />
               <div>
                 <Label htmlFor="isPublic">Publicar mi perfil</Label>
-                <p className="mt-1 text-sm text-gray-600">{isAgency ? 'Tu agencia no aparecerá públicamente hasta que actives esta opción.' : 'Tu página de club será visible para otros usuarios si activas esta opción.'}</p>
+                <p className="mt-1 text-sm text-ink-soft">{isAgency ? 'Tu agencia no aparecerá públicamente hasta que actives esta opción.' : 'Tu página de club será visible para otros usuarios si activas esta opción.'}</p>
               </div>
             </div>
 
-            <div className="rounded-xl border bg-gray-50 p-4 text-sm text-gray-600">
-              <p className="font-medium text-gray-900">Vista previa de la URL pública</p>
+            <div className="border bg-paper-deep p-4 text-sm text-ink-soft">
+              <p className="font-medium text-ink">Vista previa de la URL pública</p>
               <p className="mt-1">
                 Se generará automáticamente a partir del nombre {isAgency ? 'de la agencia' : 'del club'}. Si vienes de un slug
                 provisional como <code>club-3</code>, se corregirá al guardar.
@@ -227,7 +227,7 @@ export default function ClubAgencyProfileOnboarding({
             </div>
 
             <div className="flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-ink-soft">
                 Después podrás añadir redes, web, contacto y más detalle en la edición del perfil.
               </p>
               <Button type="submit" disabled={saving} className="sm:min-w-[220px]">

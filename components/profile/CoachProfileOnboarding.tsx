@@ -255,8 +255,8 @@ export default function CoachProfileOnboarding({ user, existingProfile }: CoachP
       <div className="mb-8">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Completa tu Perfil de Entrenador</h1>
-            <p className="text-gray-600 mt-1">Paso {currentStep} de {steps.length}</p>
+            <h1 className="text-3xl font-bold text-ink">Completa tu Perfil de Entrenador</h1>
+            <p className="text-ink-soft mt-1">Paso {currentStep} de {steps.length}</p>
           </div>
           <Button
             variant="ghost"
@@ -281,12 +281,12 @@ export default function CoachProfileOnboarding({ user, existingProfile }: CoachP
                 }`}
               >
                 <div
-                  className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                  className={`w-12 h-12  flex items-center justify-center ${
                     step.number < currentStep
-                      ? 'bg-green-500 text-white'
+                      ? 'bg-ink text-paper'
                       : step.number === currentStep
-                      ? 'bg-workhoops-accent text-white'
-                      : 'bg-gray-200 text-gray-600'
+                      ? 'bg-workhoops-accent text-paper'
+                      : 'bg-paper-deep text-ink-soft'
                   }`}
                 >
                   {step.number < currentStep ? (
@@ -300,7 +300,7 @@ export default function CoachProfileOnboarding({ user, existingProfile }: CoachP
                 </span>
               </div>
               {index < steps.length - 1 && (
-                <div className="flex-1 h-0.5 bg-gray-200 mx-2">
+                <div className="flex-1 h-0.5 bg-paper-deep mx-2">
                   <div
                     className="h-full bg-workhoops-accent transition-all"
                     style={{ width: step.number < currentStep ? '100%' : '0%' }}
@@ -361,7 +361,7 @@ export default function CoachProfileOnboarding({ user, existingProfile }: CoachP
 
       {/* Auto-save indicator */}
       {saving && (
-        <div className="fixed bottom-4 right-4 bg-blue-100 text-blue-800 px-4 py-2 rounded-lg shadow-lg">
+        <div className="fixed bottom-4 right-4 bg-blue-100 text-official px-4 py-2">
           Guardando...
         </div>
       )}

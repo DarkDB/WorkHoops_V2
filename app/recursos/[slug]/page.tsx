@@ -8,9 +8,9 @@ import { Navbar } from '@/components/shared/Navbar'
 import { prisma } from '@/lib/prisma'
 
 const categories = [
-  { value: 'preparacion', label: 'Preparación', color: 'bg-blue-100 text-blue-800' },
+  { value: 'preparacion', label: 'Preparación', color: 'bg-blue-100 text-official' },
   { value: 'carrera', label: 'Carrera', color: 'bg-purple-100 text-purple-800' },
-  { value: 'recursos', label: 'Recursos', color: 'bg-green-100 text-green-800' },
+  { value: 'recursos', label: 'Recursos', color: 'bg-paper-deep text-ink' },
   { value: 'salud', label: 'Salud', color: 'bg-red-100 text-red-800' },
   { value: 'tactica', label: 'Táctica', color: 'bg-yellow-100 text-yellow-800' },
   { value: 'mental', label: 'Mental', color: 'bg-indigo-100 text-indigo-800' },
@@ -49,13 +49,13 @@ export default async function RecursoPage({
   const catData = categories.find(c => c.value === resource.category) || categories[0]
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       {/* Breadcrumb */}
-      <div className="bg-white border-b">
+      <div className="bg-paper border-b">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center gap-2 text-sm text-gray-600">
+          <div className="flex items-center gap-2 text-sm text-ink-soft">
             <Link href="/recursos" className="hover:text-workhoops-primary">
               Recursos
             </Link>
@@ -64,7 +64,7 @@ export default async function RecursoPage({
               {catData.label}
             </Link>
             <span>/</span>
-            <span className="text-gray-900">{resource.title}</span>
+            <span className="text-ink">{resource.title}</span>
           </div>
         </div>
       </div>
@@ -84,15 +84,15 @@ export default async function RecursoPage({
             <Badge className={`${catData.color} mb-4`}>
               {catData.label}
             </Badge>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-ink mb-6">
               {resource.title}
             </h1>
-            <p className="text-xl text-gray-600 mb-6">
+            <p className="text-xl text-ink-soft mb-6">
               {resource.excerpt}
             </p>
             
             {/* Meta Info */}
-            <div className="flex flex-wrap items-center gap-6 text-sm text-gray-600 pb-6 border-b">
+            <div className="flex flex-wrap items-center gap-6 text-sm text-ink-soft pb-6 border-b">
               <div className="flex items-center">
                 <User className="w-4 h-4 mr-2" />
                 <span>Por <strong>{resource.author}</strong></span>
@@ -118,7 +118,7 @@ export default async function RecursoPage({
 
           {/* Featured Image */}
           {resource.featuredImage && (
-            <div className="mb-12 rounded-xl overflow-hidden">
+            <div className="mb-12 overflow-hidden">
               <img
                 src={resource.featuredImage}
                 alt={resource.title}
@@ -140,8 +140,8 @@ export default async function RecursoPage({
           {/* Share */}
           <div className="flex items-center justify-between py-8 border-t border-b">
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2">¿Te ha sido útil?</h3>
-              <p className="text-sm text-gray-600">Comparte este artículo con otros</p>
+              <h3 className="font-semibold text-ink mb-2">¿Te ha sido útil?</h3>
+              <p className="text-sm text-ink-soft">Comparte este artículo con otros</p>
             </div>
             <Button variant="outline">
               <Share2 className="w-4 h-4 mr-2" />
@@ -152,13 +152,13 @@ export default async function RecursoPage({
           {/* Related Articles */}
           {relatedResources.length > 0 && (
             <section className="mt-16">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              <h2 className="text-2xl font-bold text-ink mb-6">
                 Artículos relacionados
               </h2>
               <div className="grid md:grid-cols-3 gap-6">
                 {relatedResources.map(related => (
                   <Link key={related.id} href={`/recursos/${related.slug}`}>
-                    <Card className="h-full hover:shadow-lg transition-shadow cursor-pointer group">
+                    <Card className="h-full hover: transition-shadow cursor-pointer group">
                       {related.featuredImage && (
                         <div className="relative h-40 overflow-hidden">
                           <img
@@ -169,10 +169,10 @@ export default async function RecursoPage({
                         </div>
                       )}
                       <CardContent className="p-4">
-                        <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-workhoops-primary transition-colors">
+                        <h3 className="font-semibold text-ink mb-2 line-clamp-2 group-hover:text-workhoops-primary transition-colors">
                           {related.title}
                         </h3>
-                        <div className="flex items-center text-xs text-gray-500">
+                        <div className="flex items-center text-xs text-ink-soft">
                           <Clock className="w-3 h-3 mr-1" />
                           {related.readTime} min
                         </div>
@@ -185,12 +185,12 @@ export default async function RecursoPage({
           )}
 
           {/* CTA */}
-          <Card className="mt-16 bg-gradient-to-r from-workhoops-primary to-workhoops-accent text-white">
+          <Card className="mt-16 bg-ink text-paper">
             <CardContent className="p-8 text-center">
               <h2 className="text-2xl font-bold mb-4">
                 ¿Listo para dar el siguiente paso?
               </h2>
-              <p className="text-white/90 mb-6">
+              <p className="text-paper/90 mb-6">
                 Explora oportunidades profesionales en clubes de toda España
               </p>
               <Link href="/oportunidades">

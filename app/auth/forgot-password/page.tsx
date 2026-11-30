@@ -49,19 +49,19 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       <div className="flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
         <div className="w-full max-w-md space-y-8">
           <div>
-            <Link href="/auth/login" className="inline-flex items-center text-sm text-gray-500 hover:text-workhoops-accent transition-colors">
+            <Link href="/auth/login" className="inline-flex items-center text-sm text-ink-soft hover:text-workhoops-accent transition-colors">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Volver a login
             </Link>
           </div>
 
-          <Card className="shadow-xl">
+          <Card className="">
             <CardHeader className="space-y-1 text-center">
               <CardTitle className="text-2xl font-bold text-workhoops-primary">
                 Recuperar contraseña
@@ -79,9 +79,9 @@ export default function ForgotPasswordPage() {
               )}
 
               {success && (
-                <Alert className="border-green-200 bg-green-50">
-                  <CheckCircle className="h-4 w-4 text-green-700" />
-                  <AlertDescription className="text-green-800">{success}</AlertDescription>
+                <Alert className="border-ink bg-paper-deep">
+                  <CheckCircle className="h-4 w-4 text-ink" />
+                  <AlertDescription className="text-ink">{success}</AlertDescription>
                 </Alert>
               )}
 
@@ -89,7 +89,7 @@ export default function ForgotPasswordPage() {
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft w-4 h-4" />
                     <Input
                       id="email"
                       type="email"
@@ -110,7 +110,7 @@ export default function ForgotPasswordPage() {
             </CardContent>
 
             <CardFooter>
-              <p className="text-xs text-gray-500 text-center w-full">
+              <p className="text-xs text-ink-soft text-center w-full">
                 Por seguridad, siempre mostramos un mensaje genérico aunque el email no exista.
               </p>
             </CardFooter>

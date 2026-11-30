@@ -16,14 +16,14 @@ interface ClubConditionsStepProps {
 export default function ClubConditionsStep({ formData, updateFormData }: ClubConditionsStepProps) {
   return (
     <div className="space-y-6">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-800">
+      <div className="bg-paper-deep border border-official p-4">
+        <p className="text-sm text-official">
           <strong>Paso 4 de 5:</strong> Condiciones ofrecidas (opcional pero recomendado)
         </p>
       </div>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+        <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
           <DollarSign className="w-5 h-5 mr-2 text-workhoops-accent" />
           Compensación Económica
         </h3>
@@ -35,14 +35,14 @@ export default function ClubConditionsStep({ formData, updateFormData }: ClubCon
             onChange={(e) => updateFormData({ salaryRange: e.target.value })}
             placeholder="1.000-2.000€/mes, 15.000€/temporada, Beca completa, etc."
           />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-ink-soft mt-1">
             Puedes dejarlo en blanco si prefieres no especificarlo
           </p>
         </div>
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+        <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
           <Home className="w-5 h-5 mr-2 text-workhoops-accent" />
           Beneficios Incluidos
         </h3>
@@ -94,7 +94,7 @@ export default function ClubConditionsStep({ formData, updateFormData }: ClubCon
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Tipo de Contrato</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Tipo de Contrato</h3>
         <Select
           value={formData.contractType}
           onValueChange={(value) => updateFormData({ contractType: value })}
@@ -113,7 +113,7 @@ export default function ClubConditionsStep({ formData, updateFormData }: ClubCon
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+        <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
           <FileText className="w-5 h-5 mr-2 text-workhoops-accent" />
           Documentación Requerida
         </h3>
@@ -130,7 +130,7 @@ export default function ClubConditionsStep({ formData, updateFormData }: ClubCon
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Política de Representantes</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Política de Representantes</h3>
         <Select
           value={formData.agentPolicy}
           onValueChange={(value) => updateFormData({ agentPolicy: value })}

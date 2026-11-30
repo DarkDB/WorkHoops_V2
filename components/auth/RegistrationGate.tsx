@@ -15,7 +15,7 @@ export function RegistrationGate({ slug }: RegistrationGateProps) {
   const registerUrl = `/auth/register?redirect=${encodeURIComponent(redirectPath)}`
 
   return (
-    <Card className="overflow-hidden border-0 bg-gradient-to-br from-workhoops-accent to-orange-600 text-white shadow-md">
+    <Card className="overflow-hidden border-0 bg-hot text-white shadow-md">
       <CardContent className="p-6">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
           <UserPlus className="h-5 w-5" />

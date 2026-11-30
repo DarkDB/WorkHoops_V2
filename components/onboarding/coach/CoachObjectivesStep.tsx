@@ -28,14 +28,14 @@ export default function CoachObjectivesStep({ formData, updateFormData }: CoachO
 
   return (
     <div className="space-y-6">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-800">
+      <div className="bg-paper-deep border border-official p-4">
+        <p className="text-sm text-official">
           <strong>Paso 6 de 6:</strong> Objetivos y competencias - Define qué buscas
         </p>
       </div>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+        <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
           <Target className="w-5 h-5 mr-2 text-workhoops-accent" />
           Objetivo Principal
         </h3>
@@ -52,7 +52,7 @@ export default function CoachObjectivesStep({ formData, updateFormData }: CoachO
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+        <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
           <Briefcase className="w-5 h-5 mr-2 text-workhoops-accent" />
           Tipo de Oferta que Buscas
         </h3>
@@ -98,11 +98,11 @@ export default function CoachObjectivesStep({ formData, updateFormData }: CoachO
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+        <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
           <Users className="w-5 h-5 mr-2 text-workhoops-accent" />
           Competencias Personales
         </h3>
-        <p className="text-sm text-gray-600 mb-4">
+        <p className="text-sm text-ink-soft mb-4">
           Evalúa tus competencias personales (1-5)
         </p>
         <div className="space-y-4">
@@ -112,7 +112,7 @@ export default function CoachObjectivesStep({ formData, updateFormData }: CoachO
               <div key={comp.key}>
                 <div className="flex items-center justify-between mb-2">
                   <Label className="text-sm">{comp.label}</Label>
-                  <span className="text-sm font-medium text-gray-900">{value}/5</span>
+                  <span className="text-sm font-medium text-ink">{value}/5</span>
                 </div>
                 <Slider
                   value={[value]}
@@ -129,7 +129,7 @@ export default function CoachObjectivesStep({ formData, updateFormData }: CoachO
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Biografía (opcional)</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Biografía (opcional)</h3>
         <div>
           <Label htmlFor="bio">Sobre ti</Label>
           <Textarea

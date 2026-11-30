@@ -148,7 +148,7 @@ function OpportunityCard({ opportunity }: { opportunity: any }) {
   const expired = isExpired(opportunity.deadline)
   
   return (
-    <Card className={`hover:shadow-lg transition-shadow ${expired ? 'opacity-75 bg-gray-50' : ''}`}>
+    <Card className={`hover: transition-shadow ${expired ? 'opacity-75 bg-paper-deep' : ''}`}>
       <CardHeader className="pb-4">
         <div className="flex justify-between items-start mb-2">
           <div className="flex items-center gap-2">
@@ -156,7 +156,7 @@ function OpportunityCard({ opportunity }: { opportunity: any }) {
               {getOpportunityTypeLabel(opportunity.type)}
             </Badge>
             {expired && (
-              <Badge variant="secondary" className="bg-gray-200 text-gray-600">
+              <Badge variant="secondary" className="bg-paper-deep text-ink-soft">
                 <AlertCircle className="w-3 h-3 mr-1" />
                 Plazo cerrado
               </Badge>
@@ -164,26 +164,26 @@ function OpportunityCard({ opportunity }: { opportunity: any }) {
           </div>
           <div className="flex items-center space-x-1">
             {opportunity.featured && (
-              <Badge variant="outline" className="text-orange-600 border-orange-300">
+              <Badge variant="outline" className="text-hot border-ink">
                 Destacado
               </Badge>
             )}
             {opportunity.verified && (
-              <CheckCircle className="w-4 h-4 text-green-500" />
+              <CheckCircle className="w-4 h-4 text-ink" />
             )}
           </div>
         </div>
         
-        <CardTitle className={`text-lg line-clamp-2 mb-2 ${expired ? 'text-gray-600' : ''}`}>
+        <CardTitle className={`text-lg line-clamp-2 mb-2 ${expired ? 'text-ink-soft' : ''}`}>
           {opportunity.title}
         </CardTitle>
         
-        <div className="text-sm text-gray-600 flex items-center space-x-2">
+        <div className="text-sm text-ink-soft flex items-center space-x-2">
           {opportunity.organization?.logo && (
             <img 
               src={opportunity.organization.logo}
               alt={opportunity.organization.name}
-              className="w-5 h-5 rounded-full object-cover"
+              className="w-5 h-5 object-cover"
             />
           )}
           <span>{opportunity.organization?.name || 'Organizador individual'}</span>
@@ -195,17 +195,17 @@ function OpportunityCard({ opportunity }: { opportunity: any }) {
       
       <CardContent>
         <div className="space-y-3 mb-4">
-          <div className="flex items-center text-sm text-gray-500">
+          <div className="flex items-center text-sm text-ink-soft">
             <MapPin className="w-4 h-4 mr-2" />
             {opportunity.city}
           </div>
           
-          <div className="text-sm text-gray-600">
+          <div className="text-sm text-ink-soft">
             <strong>Nivel:</strong> {getOpportunityLevelLabel(opportunity.level)}
           </div>
           
           {opportunity.remuneration && (
-            <div className="text-sm font-medium text-green-700">
+            <div className="text-sm font-medium text-ink">
               💰 {typeof opportunity.remuneration === 'object' 
                 ? `${opportunity.remuneration.min || 0}-${opportunity.remuneration.max || 0}€`
                 : opportunity.remuneration}
@@ -213,13 +213,13 @@ function OpportunityCard({ opportunity }: { opportunity: any }) {
           )}
           
           {opportunity.deadline && (
-            <div className={`flex items-center text-sm ${expired ? 'text-gray-500' : 'text-orange-600'}`}>
+            <div className={`flex items-center text-sm ${expired ? 'text-ink-soft' : 'text-hot'}`}>
               <Clock className="w-4 h-4 mr-2" />
               {expired ? 'Cerrado' : 'Hasta'} {formatRelativeTime(opportunity.deadline)}
             </div>
           )}
           
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-ink-soft">
             👥 {opportunity._count.applications} aplicaciones
           </div>
         </div>
@@ -240,15 +240,15 @@ function OpportunitiesLoading() {
       {[...Array(6)].map((_, i) => (
         <Card key={i} className="animate-pulse">
           <CardHeader>
-            <div className="h-4 bg-gray-200 rounded w-1/3 mb-2"></div>
-            <div className="h-6 bg-gray-200 rounded w-3/4 mb-2"></div>
-            <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+            <div className="h-4 bg-paper-deep rounded w-1/3 mb-2"></div>
+            <div className="h-6 bg-paper-deep rounded w-3/4 mb-2"></div>
+            <div className="h-4 bg-paper-deep rounded w-1/2"></div>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              <div className="h-4 bg-gray-200 rounded w-2/3"></div>
-              <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-              <div className="h-10 bg-gray-200 rounded"></div>
+              <div className="h-4 bg-paper-deep rounded w-2/3"></div>
+              <div className="h-4 bg-paper-deep rounded w-1/2"></div>
+              <div className="h-10 bg-paper-deep rounded"></div>
             </div>
           </CardContent>
         </Card>
@@ -269,18 +269,18 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
   const hiddenCount = !session ? Math.max(0, pagination.total - GUEST_LIMIT) : 0
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       
       {/* Header */}
-      <div className="bg-white border-b">
+      <div className="bg-paper border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex justify-between items-center mb-4">
             <div>
-              <h1 className="text-3xl lg:text-4xl font-bold text-gray-900">
+              <h1 className="text-3xl lg:text-4xl font-bold text-ink">
                 Oportunidades de baloncesto
               </h1>
-              <p className="text-lg text-gray-600 mt-2">
+              <p className="text-lg text-ink-soft mt-2">
                 Encuentra tu próxima oportunidad en el baloncesto español
               </p>
             </div>
@@ -293,7 +293,7 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
           </div>
           
           {/* Banner informativo: solo anuncia novedades cuando las hay de verdad */}
-          <div className="mt-4 mb-2 inline-flex items-center gap-2 bg-orange-50 border border-orange-200 text-orange-800 text-sm font-medium px-4 py-2 rounded-full">
+          <div className="mt-4 mb-2 inline-flex items-center gap-2 bg-paper-deep border border-ink text-hot-deep text-sm font-medium px-4 py-2">
             {newThisWeek > 0
               ? `🔥 ${newThisWeek} ${newThisWeek === 1 ? 'oferta nueva' : 'ofertas nuevas'} esta semana · Regístrate para no perderte ninguna`
               : '📩 Regístrate gratis y te avisamos en cuanto se publique una oferta que encaje contigo'}
@@ -302,11 +302,11 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
           {/* Simple search */}
           <div className="max-w-md">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-soft w-4 h-4" />
               <input
                 type="text"
                 placeholder="Buscar oportunidades..."
-                className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-workhoops-accent focus:border-transparent"
+                className="pl-10 pr-4 py-2 w-full border border-ink focus:ring-2 focus:ring-workhoops-accent focus:border-transparent"
                 defaultValue={searchParams.search || ''}
               />
             </div>
@@ -318,16 +318,16 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Results header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-          <div className="text-sm text-gray-600">
+          <div className="text-sm text-ink-soft">
             {pagination.total} oportunidades encontradas
             {searchParams.includeExpired !== 'true' && (
-              <span className="text-gray-400 ml-1">(activas)</span>
+              <span className="text-ink-soft ml-1">(activas)</span>
             )}
           </div>
           
           {/* Quick filters */}
           <div className="flex flex-wrap items-center gap-2">
-            <Filter className="w-4 h-4 text-gray-400" />
+            <Filter className="w-4 h-4 text-ink-soft" />
             <Link href="/oportunidades?type=empleo">
               <Badge variant={searchParams.type === 'empleo' ? 'default' : 'outline'}>
                 Empleo
@@ -360,8 +360,8 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
           {opportunities.length === 0 ? (
             <div className="text-center py-16 space-y-4">
               <Inbox className="w-12 h-12 text-gray-300 mx-auto" />
-              <h3 className="text-xl font-semibold text-gray-700">No se encontraron oportunidades</h3>
-              <p className="text-gray-500">
+              <h3 className="text-xl font-semibold text-ink">No se encontraron oportunidades</h3>
+              <p className="text-ink-soft">
                 {searchParams.search || searchParams.type || searchParams.level || searchParams.city
                   ? 'Prueba a ajustar los filtros de búsqueda para ver más resultados'
                   : 'Sé el primero en publicar una oferta en esta categoría'}
@@ -384,18 +384,18 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
               {!session && hiddenCount > 0 && (
                 <div className="relative mt-4">
                   {/* Faded preview of more cards */}
-                  <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent to-gray-50 pointer-events-none z-10" />
-                  <div className="relative z-20 flex flex-col items-center justify-center py-12 bg-white rounded-2xl border border-orange-100 shadow-sm text-center px-6">
-                    <p className="text-2xl font-bold text-gray-900 mb-1">
+                  <div className="absolute inset-x-0 top-0 h-24 bg-paper-deep pointer-events-none z-10" />
+                  <div className="relative z-20 flex flex-col items-center justify-center py-12 bg-paper border border-orange-100 text-center px-6">
+                    <p className="text-2xl font-bold text-ink mb-1">
                       Hay {hiddenCount} oportunidades más disponibles
                     </p>
-                    <p className="text-gray-500 mb-6 text-sm">Regístrate gratis para verlas todas</p>
+                    <p className="text-ink-soft mb-6 text-sm">Regístrate gratis para verlas todas</p>
                     <Link href="/auth/register">
-                      <Button size="lg" className="bg-workhoops-accent hover:bg-workhoops-accent-hover text-white font-semibold px-8">
+                      <Button size="lg" className="bg-workhoops-accent hover:bg-workhoops-accent-hover text-paper font-semibold px-8">
                         Ver todas gratis →
                       </Button>
                     </Link>
-                    <p className="text-xs text-gray-400 mt-3">Gratis para jugadores · Sin tarjeta de crédito</p>
+                    <p className="text-xs text-ink-soft mt-3">Gratis para jugadores · Sin tarjeta de crédito</p>
                   </div>
                 </div>
               )}

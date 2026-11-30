@@ -112,8 +112,8 @@ export default function EditOpportunityForm({ opportunity }: EditOpportunityForm
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Editar oferta</h1>
-        <p className="text-gray-600 mt-2">Actualiza la información de tu oportunidad</p>
+        <h1 className="text-3xl font-bold text-ink">Editar oferta</h1>
+        <p className="text-ink-soft mt-2">Actualiza la información de tu oportunidad</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
@@ -179,7 +179,7 @@ export default function EditOpportunityForm({ opportunity }: EditOpportunityForm
                 rows={6}
                 required
               />
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-ink-soft mt-1">
                 Mínimo 50 caracteres ({formData.description.length}/50)
               </p>
             </div>
@@ -352,7 +352,7 @@ export default function EditOpportunityForm({ opportunity }: EditOpportunityForm
             </Button>
           </Link>
 
-          <Button type="submit" disabled={loading} className="bg-workhoops-accent hover:bg-orange-600">
+          <Button type="submit" disabled={loading} className="bg-workhoops-accent hover:bg-hot-deep">
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />

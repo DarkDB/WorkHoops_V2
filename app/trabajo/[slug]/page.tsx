@@ -262,19 +262,19 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
   const metaDesc = buildMetaDescription(parsed, opportunities.length)
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       {/* Hero SEO block */}
-      <section className="bg-workhoops-primary text-white py-12">
+      <section className="bg-workhoops-primary text-paper py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <nav className="flex items-center text-sm text-gray-400 mb-4 gap-1">
-            <Link href="/" className="hover:text-white transition-colors">Inicio</Link>
+          <nav className="flex items-center text-sm text-ink-soft mb-4 gap-1">
+            <Link href="/" className="hover:text-paper transition-colors">Inicio</Link>
             <ChevronRight className="w-4 h-4" />
-            <Link href="/oportunidades" className="hover:text-white transition-colors">Ofertas</Link>
+            <Link href="/oportunidades" className="hover:text-paper transition-colors">Ofertas</Link>
             <ChevronRight className="w-4 h-4" />
-            <span className="text-white">{pageTitle}</span>
+            <span className="text-paper">{pageTitle}</span>
           </nav>
 
           <h1 className="text-3xl lg:text-4xl font-black mb-3">{pageTitle}</h1>
@@ -282,17 +282,17 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
 
           <div className="flex flex-wrap gap-3 mt-6">
             {parsed.position && (
-              <Badge className="bg-orange-500 text-white border-0 text-sm px-3 py-1">
+              <Badge className="bg-orange-500 text-paper border-0 text-sm px-3 py-1">
                 {parsed.position.label}
               </Badge>
             )}
             {parsed.level && (
-              <Badge className="bg-blue-600 text-white border-0 text-sm px-3 py-1">
+              <Badge className="bg-official text-paper border-0 text-sm px-3 py-1">
                 {parsed.level.label}
               </Badge>
             )}
             {parsed.city && (
-              <Badge className="bg-gray-600 text-white border-0 text-sm px-3 py-1">
+              <Badge className="bg-gray-600 text-paper border-0 text-sm px-3 py-1">
                 <MapPin className="w-3 h-3 mr-1 inline" />
                 {parsed.city}
               </Badge>
@@ -305,7 +305,7 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
         {/* Results */}
         {opportunities.length > 0 ? (
           <>
-            <p className="text-gray-500 text-sm mb-6">
+            <p className="text-ink-soft text-sm mb-6">
               {opportunities.length} oferta{opportunities.length !== 1 ? 's' : ''} encontrada{opportunities.length !== 1 ? 's' : ''}
             </p>
             <div className="space-y-4 mb-10">
@@ -316,7 +316,7 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
                   'Club'
                 return (
                   <Link key={opp.id} href={`/oportunidades/${opp.slug}`}>
-                    <div className="bg-white rounded-xl border border-gray-200 hover:border-workhoops-accent hover:shadow-md transition-all p-5 cursor-pointer">
+                    <div className="bg-paper border border-ink hover:border-workhoops-accent hover: transition-all p-5 cursor-pointer">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1">
@@ -324,9 +324,9 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
                               {getOpportunityTypeLabel(opp.type)}
                             </Badge>
                           </div>
-                          <h2 className="font-semibold text-gray-900 text-lg truncate">{opp.title}</h2>
-                          <p className="text-gray-500 text-sm mt-1">{clubName}</p>
-                          <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-gray-400">
+                          <h2 className="font-semibold text-ink text-lg truncate">{opp.title}</h2>
+                          <p className="text-ink-soft text-sm mt-1">{clubName}</p>
+                          <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-ink-soft">
                             {opp.city && (
                               <span className="flex items-center gap-1">
                                 <MapPin className="w-3 h-3" />
@@ -356,16 +356,16 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
             </div>
           </>
         ) : (
-          <div className="bg-white rounded-xl border border-gray-200 p-10 text-center mb-10">
+          <div className="bg-paper border border-ink p-10 text-center mb-10">
             <Briefcase className="w-10 h-10 text-gray-300 mx-auto mb-3" />
-            <h2 className="text-lg font-semibold text-gray-700 mb-2">
+            <h2 className="text-lg font-semibold text-ink mb-2">
               No hay ofertas activas ahora mismo para {pageTitle.toLowerCase()}
             </h2>
-            <p className="text-gray-500 text-sm mb-5">
+            <p className="text-ink-soft text-sm mb-5">
               Regístrate y activa alertas — te avisamos en cuanto salga una oferta nueva.
             </p>
             <Link href="/auth/register">
-              <Button className="bg-workhoops-accent hover:bg-orange-600">
+              <Button className="bg-workhoops-accent hover:bg-hot-deep">
                 Crear alerta gratuita
               </Button>
             </Link>
@@ -373,7 +373,7 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
         )}
 
         {/* CTA registro */}
-        <div className="bg-workhoops-primary rounded-2xl p-8 text-white text-center">
+        <div className="bg-workhoops-primary p-8 text-paper text-center">
           <h2 className="text-2xl font-black mb-3">
             ¿Buscas trabajo de {parsed.position?.label || 'baloncesto'} en España?
           </h2>
@@ -383,12 +383,12 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/auth/register">
-              <Button size="lg" className="bg-workhoops-accent hover:bg-orange-600 text-white w-full sm:w-auto">
+              <Button size="lg" className="bg-workhoops-accent hover:bg-hot-deep text-paper w-full sm:w-auto">
                 Crear perfil gratis →
               </Button>
             </Link>
             <Link href="/oportunidades">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 w-full sm:w-auto">
+              <Button size="lg" variant="outline" className="border-white text-paper hover:bg-paper/10 w-full sm:w-auto">
                 Ver todas las ofertas
               </Button>
             </Link>
@@ -397,7 +397,7 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
 
         {/* SEO internal links to related searches */}
         <div className="mt-10">
-          <h3 className="text-gray-500 text-sm font-medium mb-4 uppercase tracking-wide">
+          <h3 className="text-ink-soft text-sm font-medium mb-4 uppercase tracking-wide">
             Búsquedas relacionadas
           </h3>
           <div className="flex flex-wrap gap-2">
@@ -407,7 +407,7 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
                   <Link
                     key={l}
                     href={`/trabajo/${parsed.position!.label.toLowerCase().split(' ')[0].replace('á', 'a').replace('é', 'e').replace('í', 'i').replace('ó', 'o').replace('ú', 'u').replace('ñ', 'n').replace('/', '').replace(' ', '-')}-${l}`}
-                    className="text-sm text-gray-500 hover:text-workhoops-accent border border-gray-200 rounded-full px-3 py-1 hover:border-workhoops-accent transition-colors"
+                    className="text-sm text-ink-soft hover:text-workhoops-accent border border-ink px-3 py-1 hover:border-workhoops-accent transition-colors"
                   >
                     {parsed.position!.label} {LEVEL_MAP[l]?.label}
                   </Link>
@@ -420,7 +420,7 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
                   <Link
                     key={c}
                     href={`/trabajo/${params.slug}-${c}`}
-                    className="text-sm text-gray-500 hover:text-workhoops-accent border border-gray-200 rounded-full px-3 py-1 hover:border-workhoops-accent transition-colors"
+                    className="text-sm text-ink-soft hover:text-workhoops-accent border border-ink px-3 py-1 hover:border-workhoops-accent transition-colors"
                   >
                     {pageTitle} en {CITY_MAP[c]}
                   </Link>
@@ -433,7 +433,7 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
                   <Link
                     key={p}
                     href={`/trabajo/${p}${parsed.level ? '-' + Object.entries(LEVEL_MAP).find(([, v]) => v.db === parsed.level?.db)?.[0] || '' : ''}${parsed.city ? '-' + Object.entries(CITY_MAP).find(([, v]) => v === parsed.city)?.[0] || '' : ''}`}
-                    className="text-sm text-gray-500 hover:text-workhoops-accent border border-gray-200 rounded-full px-3 py-1 hover:border-workhoops-accent transition-colors"
+                    className="text-sm text-ink-soft hover:text-workhoops-accent border border-ink px-3 py-1 hover:border-workhoops-accent transition-colors"
                   >
                     {POSITION_MAP[p].label}
                     {parsed.level ? ` ${parsed.level.label}` : ''}

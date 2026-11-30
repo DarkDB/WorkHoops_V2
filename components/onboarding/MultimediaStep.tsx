@@ -13,8 +13,8 @@ interface MultimediaStepProps {
 export default function MultimediaStep({ formData, updateFormData }: MultimediaStepProps) {
   return (
     <div className="space-y-6">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-800">
+      <div className="bg-paper-deep border border-official p-4">
+        <p className="text-sm text-official">
           <strong>Contenido multimedia (opcional):</strong> Agregar videos y enlaces te ayudará a destacar. 
           Los clubs podrán ver tu juego en acción.
         </p>
@@ -22,7 +22,7 @@ export default function MultimediaStep({ formData, updateFormData }: MultimediaS
 
       {/* Videos */}
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+        <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
           <Video className="w-5 h-5 mr-2 text-workhoops-accent" />
           Videos de Juego
         </h3>
@@ -39,7 +39,7 @@ export default function MultimediaStep({ formData, updateFormData }: MultimediaS
               onChange={(e) => updateFormData({ videoUrl: e.target.value })}
               placeholder="https://youtube.com/watch?v=..."
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-ink-soft mt-1">
               Sube un video de tus mejores jugadas (3-5 minutos recomendado)
             </p>
           </div>
@@ -56,7 +56,7 @@ export default function MultimediaStep({ formData, updateFormData }: MultimediaS
               onChange={(e) => updateFormData({ fullGameUrl: e.target.value })}
               placeholder="https://youtube.com/watch?v=..."
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-ink-soft mt-1">
               Un partido completo permite ver tu juego en contexto
             </p>
           </div>
@@ -65,7 +65,7 @@ export default function MultimediaStep({ formData, updateFormData }: MultimediaS
 
       {/* Redes Sociales */}
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+        <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
           <Instagram className="w-5 h-5 mr-2 text-workhoops-accent" />
           Redes Sociales
         </h3>
@@ -81,7 +81,7 @@ export default function MultimediaStep({ formData, updateFormData }: MultimediaS
             onChange={(e) => updateFormData({ socialUrl: e.target.value })}
             placeholder="https://instagram.com/tu_usuario"
           />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-ink-soft mt-1">
             Comparte tu perfil donde muestres tu actividad deportiva
           </p>
         </div>
@@ -89,18 +89,18 @@ export default function MultimediaStep({ formData, updateFormData }: MultimediaS
 
       {/* Preview de videos */}
       {(formData.videoUrl || formData.fullGameUrl) && (
-        <Card className="p-6 bg-gray-50">
-          <h4 className="font-semibold mb-3 text-gray-900">Vista Previa</h4>
+        <Card className="p-6 bg-paper-deep">
+          <h4 className="font-semibold mb-3 text-ink">Vista Previa</h4>
           <div className="space-y-3">
             {formData.videoUrl && (
               <div>
-                <p className="text-sm text-gray-600 mb-2">Highlights:</p>
-                <div className="bg-white p-3 rounded border">
+                <p className="text-sm text-ink-soft mb-2">Highlights:</p>
+                <div className="bg-paper p-3 rounded border">
                   <a 
                     href={formData.videoUrl} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline text-sm break-all"
+                    className="text-official hover:underline text-sm break-all"
                   >
                     {formData.videoUrl}
                   </a>
@@ -109,13 +109,13 @@ export default function MultimediaStep({ formData, updateFormData }: MultimediaS
             )}
             {formData.fullGameUrl && (
               <div>
-                <p className="text-sm text-gray-600 mb-2">Partido completo:</p>
-                <div className="bg-white p-3 rounded border">
+                <p className="text-sm text-ink-soft mb-2">Partido completo:</p>
+                <div className="bg-paper p-3 rounded border">
                   <a 
                     href={formData.fullGameUrl} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline text-sm break-all"
+                    className="text-official hover:underline text-sm break-all"
                   >
                     {formData.fullGameUrl}
                   </a>
@@ -127,9 +127,9 @@ export default function MultimediaStep({ formData, updateFormData }: MultimediaS
       )}
 
       {/* Consejos */}
-      <Card className="p-6 bg-gradient-to-r from-orange-50 to-yellow-50 border-orange-200">
-        <h4 className="font-semibold mb-3 text-gray-900">💡 Consejos para mejores resultados</h4>
-        <ul className="space-y-2 text-sm text-gray-700">
+      <Card className="p-6 bg-paper-deep border-ink">
+        <h4 className="font-semibold mb-3 text-ink">💡 Consejos para mejores resultados</h4>
+        <ul className="space-y-2 text-sm text-ink">
           <li className="flex items-start">
             <span className="text-workhoops-accent mr-2">•</span>
             <span>Los videos de highlights de 3-5 minutos funcionan mejor que videos muy largos</span>
@@ -149,8 +149,8 @@ export default function MultimediaStep({ formData, updateFormData }: MultimediaS
         </ul>
       </Card>
 
-      <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-        <p className="text-sm text-green-800">
+      <div className="bg-paper-deep border border-ink p-4">
+        <p className="text-sm text-ink">
           <strong>✓ Casi listo:</strong> Tu perfil estará visible para clubs una vez completes este último paso. 
           Puedes agregar videos más tarde desde tu perfil si aún no los tienes.
         </p>

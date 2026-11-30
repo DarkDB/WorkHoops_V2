@@ -28,8 +28,8 @@ const plans = [
     cta: 'Crear perfil gratis',
     targetAudience: 'Jugadores y entrenadores que empiezan',
     icon: <Users className="w-6 h-6" />,
-    bgColor: 'bg-gray-50',
-    borderColor: 'border-gray-200'
+    bgColor: 'bg-paper-deep',
+    borderColor: 'border-ink'
   },
   {
     id: 'pro_semipro',
@@ -53,8 +53,8 @@ const plans = [
     cta: 'Empezar plan Pro',
     targetAudience: 'Jugadores y entrenadores que buscan visibilidad real',
     icon: <Zap className="w-6 h-6" />,
-    bgColor: 'bg-orange-50',
-    borderColor: 'border-orange-200'
+    bgColor: 'bg-paper-deep',
+    borderColor: 'border-ink'
   },
   {
     id: 'club_agencia',
@@ -74,8 +74,8 @@ const plans = [
     cta: 'Crear perfil de club',
     targetAudience: 'Clubes y agencias que quieren probar la plataforma',
     icon: <Trophy className="w-6 h-6" />,
-    bgColor: 'bg-blue-50',
-    borderColor: 'border-blue-200'
+    bgColor: 'bg-paper-deep',
+    borderColor: 'border-official'
   },
   {
     id: 'destacado',
@@ -159,12 +159,12 @@ export default function PlanesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-orange-50 to-blue-50">
+        <div className="absolute inset-0 bg-paper-deep">
           <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
         </div>
         
@@ -176,7 +176,7 @@ export default function PlanesPage() {
                 <span className="text-workhoops-accent">Escala cuando encuentres tu oportunidad.</span>
               </h1>
 
-              <p className="text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-lg lg:text-xl text-ink-soft max-w-3xl mx-auto leading-relaxed">
                 Los jugadores siempre acceden gratis. Los clubes publican su primera oferta sin coste.
                 Solo pagas cuando quieres más visibilidad.
               </p>
@@ -184,23 +184,23 @@ export default function PlanesPage() {
 
             {/* Billing Toggle */}
             <div className="flex justify-center">
-              <div className="inline-flex items-center bg-white rounded-lg p-1 shadow-sm">
+              <div className="inline-flex items-center bg-paper p-1">
                 <button
                   onClick={() => setBillingCycle('monthly')}
-                  className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                  className={`px-4 py-2  text-sm font-medium transition-colors ${
                     billingCycle === 'monthly'
-                      ? 'bg-workhoops-accent text-white'
-                      : 'text-gray-500 hover:text-gray-900'
+                      ? 'bg-workhoops-accent text-paper'
+                      : 'text-ink-soft hover:text-ink'
                   }`}
                 >
                   Mensual
                 </button>
                 <button
                   onClick={() => setBillingCycle('annual')}
-                  className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                  className={`px-4 py-2  text-sm font-medium transition-colors ${
                     billingCycle === 'annual'
-                      ? 'bg-workhoops-accent text-white'
-                      : 'text-gray-500 hover:text-gray-900'
+                      ? 'bg-workhoops-accent text-paper'
+                      : 'text-ink-soft hover:text-ink'
                   }`}
                 >
                   Anual (4 meses gratis)
@@ -218,13 +218,13 @@ export default function PlanesPage() {
             {plans.map((plan) => (
               <Card 
                 key={plan.id} 
-                className={`relative ${plan.bgColor} ${plan.borderColor} border-2 hover:shadow-xl transition-all duration-300 ${
+                className={`relative ${plan.bgColor} ${plan.borderColor} border-2 hover: transition-all duration-300 ${
                   plan.popular ? 'ring-2 ring-workhoops-accent transform scale-105' : ''
                 }`}
               >
                 {plan.popular && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <Badge className="bg-workhoops-accent text-white px-4 py-1">
+                    <Badge className="bg-workhoops-accent text-paper px-4 py-1">
                       Más popular
                     </Badge>
                   </div>
@@ -232,8 +232,8 @@ export default function PlanesPage() {
 
                 <CardHeader className="text-center pb-4">
                   <div className="flex justify-center mb-4">
-                    <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                      plan.popular ? 'bg-workhoops-accent text-white' : 'bg-gray-100 text-gray-600'
+                    <div className={`w-12 h-12  flex items-center justify-center ${
+                      plan.popular ? 'bg-workhoops-accent text-paper' : 'bg-paper-deep text-ink-soft'
                     }`}>
                       {plan.icon}
                     </div>
@@ -242,7 +242,7 @@ export default function PlanesPage() {
                   <CardTitle className="text-2xl font-bold">
                     {plan.name}
                   </CardTitle>
-                  <p className="text-sm text-gray-500 font-medium">
+                  <p className="text-sm text-ink-soft font-medium">
                     {plan.subtitle}
                   </p>
                   
@@ -254,19 +254,19 @@ export default function PlanesPage() {
                         }€`}
                       </span>
                       {plan.price > 0 && (
-                        <span className="text-gray-500 ml-1">
+                        <span className="text-ink-soft ml-1">
                           {billingCycle === 'annual' && plan.annualPrice ? '/año' : plan.period}
                         </span>
                       )}
                     </div>
                     {billingCycle === 'annual' && plan.annualPrice && (
-                      <p className="text-sm text-green-600 mt-1">
+                      <p className="text-sm text-ink mt-1">
                         Ahorras {((plan.price * 12) - plan.annualPrice).toFixed(0)}€ al año
                       </p>
                     )}
                   </div>
                   
-                  <p className="text-gray-600 mt-2">
+                  <p className="text-ink-soft mt-2">
                     {plan.description}
                   </p>
                 </CardHeader>
@@ -275,8 +275,8 @@ export default function PlanesPage() {
                   <div className="space-y-3">
                     {plan.features.map((feature, index) => (
                       <div key={index} className="flex items-start space-x-2">
-                        <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">{feature}</span>
+                        <Check className="w-4 h-4 text-ink mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-ink">{feature}</span>
                       </div>
                     ))}
                   </div>
@@ -287,8 +287,8 @@ export default function PlanesPage() {
                       disabled={loadingPlan === plan.id}
                       className={`w-full ${
                         plan.popular 
-                          ? 'bg-workhoops-accent hover:bg-orange-600 text-white' 
-                          : 'bg-white border-2 border-gray-300 text-gray-900 hover:bg-gray-50'
+                          ? 'bg-workhoops-accent hover:bg-hot-deep text-paper' 
+                          : 'bg-paper border-2 border-ink text-ink hover:bg-paper-deep'
                       }`}
                     >
                       {loadingPlan === plan.id ? (
@@ -302,7 +302,7 @@ export default function PlanesPage() {
                     </Button>
                   </div>
 
-                  <div className="text-xs text-gray-500 text-center pt-2">
+                  <div className="text-xs text-ink-soft text-center pt-2">
                     {plan.targetAudience}
                   </div>
                 </CardContent>
@@ -313,49 +313,49 @@ export default function PlanesPage() {
       </section>
 
       {/* Business Model Explanation */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-paper">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8">
+          <h2 className="text-3xl font-bold text-ink mb-8">
             ¿Por qué precios tan accesibles?
           </h2>
           
           <div className="grid md:grid-cols-3 gap-8">
             <div className="space-y-4">
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto">
-                <Users className="w-6 h-6 text-blue-600" />
+              <div className="w-12 h-12 bg-blue-100 flex items-center justify-center mx-auto">
+                <Users className="w-6 h-6 text-official" />
               </div>
               <h3 className="text-lg font-semibold">Volumen</h3>
-              <p className="text-gray-600">
+              <p className="text-ink-soft">
                 Precios bajos para atraer a toda la comunidad del baloncesto español y crear una masa crítica
               </p>
             </div>
 
             <div className="space-y-4">
-              <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto">
-                <Zap className="w-6 h-6 text-green-600" />
+              <div className="w-12 h-12 bg-paper-deep flex items-center justify-center mx-auto">
+                <Zap className="w-6 h-6 text-ink" />
               </div>
               <h3 className="text-lg font-semibold">Accesibilidad</h3>
-              <p className="text-gray-600">
+              <p className="text-ink-soft">
                 Que ningún jugador o entrenador se quede sin oportunidades por motivos económicos
               </p>
             </div>
 
             <div className="space-y-4">
-              <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 bg-paper-deep flex items-center justify-center mx-auto">
                 <Trophy className="w-6 h-6 text-workhoops-accent" />
               </div>
               <h3 className="text-lg font-semibold">Impacto</h3>
-              <p className="text-gray-600">
+              <p className="text-ink-soft">
                 Monetización a través del volumen de suscripciones Pro y planes destacados de clubs
               </p>
             </div>
           </div>
 
-          <div className="mt-12 bg-orange-50 rounded-2xl p-8">
+          <div className="mt-12 bg-paper-deep p-8">
             <h3 className="text-xl font-semibold text-workhoops-primary mb-4">
               🎯 Objetivo: Conectar a toda la comunidad del baloncesto
             </h3>
-            <p className="text-gray-700 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-ink max-w-2xl mx-auto leading-relaxed">
               Con precios accesibles creamos un ecosistema donde jugadores, entrenadores y clubes 
               se encuentren fácilmente. El éxito se mide en conexiones exitosas, no en precios altos.
             </p>
@@ -364,30 +364,30 @@ export default function PlanesPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-paper-deep">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
+          <h2 className="text-3xl font-bold text-center text-ink mb-12">
             Preguntas frecuentes
           </h2>
           
           <div className="space-y-6">
-            <div className="bg-white rounded-lg p-6">
+            <div className="bg-paper p-6">
               <h3 className="text-lg font-semibold mb-2">¿Puedo cambiar de plan en cualquier momento?</h3>
-              <p className="text-gray-600">
+              <p className="text-ink-soft">
                 Sí, puedes actualizar o cancelar tu plan en cualquier momento desde tu panel de usuario.
               </p>
             </div>
 
-            <div className="bg-white rounded-lg p-6">
+            <div className="bg-paper p-6">
               <h3 className="text-lg font-semibold mb-2">¿Qué incluye la verificación de ofertas?</h3>
-              <p className="text-gray-600">
+              <p className="text-ink-soft">
                 Nuestro equipo verifica manualmente cada oferta para asegurar que son reales, legales y de organizaciones legítimas.
               </p>
             </div>
 
-            <div className="bg-white rounded-lg p-6">
+            <div className="bg-paper p-6">
               <h3 className="text-lg font-semibold mb-2">¿Hay descuentos para estudiantes?</h3>
-              <p className="text-gray-600">
+              <p className="text-ink-soft">
                 Actualmente no, pero nuestros precios ya están diseñados para ser accesibles para toda la comunidad.
               </p>
             </div>
@@ -398,10 +398,10 @@ export default function PlanesPage() {
       {/* CTA Section */}
       <section className="py-16 bg-workhoops-accent">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
+          <h2 className="text-3xl lg:text-4xl font-bold text-paper mb-4">
             ¿Listo para empezar?
           </h2>
-          <p className="text-xl text-orange-100 mb-8">
+          <p className="text-xl text-paper mb-8">
             Únete a WorkHoops y encuentra tu próxima oportunidad en el baloncesto
           </p>
           <Link href="/auth/register">

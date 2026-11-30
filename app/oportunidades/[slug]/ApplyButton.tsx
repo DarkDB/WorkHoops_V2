@@ -103,7 +103,7 @@ export default function ApplyButton({
 
   return (
     <Button 
-      className="w-full bg-workhoops-accent hover:bg-orange-600" 
+      className="w-full bg-workhoops-accent hover:bg-hot-deep" 
       size="lg" 
       onClick={handleApply}
       disabled={isApplying}

@@ -134,13 +134,13 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
 
   const getAvailabilityBadge = (status?: string | null) => {
     if (status === 'AVAILABLE') {
-      return <Badge className="bg-green-100 text-green-800">Disponible</Badge>
+      return <Badge className="bg-paper-deep text-ink">Disponible</Badge>
     }
     if (status === 'OPEN_TO_OFFERS') {
-      return <Badge className="bg-blue-100 text-blue-800">Abierto a ofertas</Badge>
+      return <Badge className="bg-blue-100 text-official">Abierto a ofertas</Badge>
     }
     if (status === 'NOT_AVAILABLE') {
-      return <Badge className="bg-gray-100 text-gray-700">No disponible</Badge>
+      return <Badge className="bg-paper-deep text-ink">No disponible</Badge>
     }
     return null
   }
@@ -189,7 +189,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
   }
 
   const getSkillColor = (value: number) => {
-    if (value >= 4) return 'bg-green-500'
+    if (value >= 4) return 'bg-ink'
     if (value >= 3) return 'bg-blue-500'
     return 'bg-gray-400'
   }
@@ -246,7 +246,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
     : calculateAge((profile as any).birthDate, null)
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -267,16 +267,16 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
             <Card>
               <CardHeader>
                 <div className="flex items-center space-x-4">
-                  <div className="w-20 h-20 bg-gradient-to-br from-workhoops-accent to-orange-600 rounded-full flex items-center justify-center text-white text-3xl font-bold">
+                  <div className="w-20 h-20 bg-hot flex items-center justify-center text-paper text-3xl font-bold">
                     {profile.fullName.charAt(0).toUpperCase()}
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center space-x-2 mb-1">
-                      <h1 className="text-2xl font-bold text-gray-900">
+                      <h1 className="text-2xl font-bold text-ink">
                         {profile.fullName}
                       </h1>
                       {profile.verified && (
-                        <Badge className="bg-blue-100 text-blue-800">
+                        <Badge className="bg-blue-100 text-official">
                           <CheckCircle className="w-3 h-3 mr-1" />
                           Verificado
                         </Badge>
@@ -288,13 +288,13 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                       </Badge>
                       {!isCoach && getAvailabilityBadge((profile as any).availabilityStatus)}
                       {(profile as any).currentLevel && (
-                        <Badge className="bg-orange-100 text-orange-800 mb-2">
+                        <Badge className="bg-paper-deep text-hot-deep mb-2">
                           {(profile as any).currentLevel}
                         </Badge>
                       )}
                     </div>
                     {!isCoach && (profile as any).position && (
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-ink-soft">
                         {getPositionLabel((profile as any).position)}
                         {(profile as any).secondaryPosition && (profile as any).secondaryPosition !== 'none' && (
                           <span> / {getPositionLabel((profile as any).secondaryPosition)}</span>
@@ -302,12 +302,12 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                       </p>
                     )}
                     {!isCoach && (profile as any).availableFrom && (
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-ink-soft">
                         Disponible desde: {formatAvailableFrom((profile as any).availableFrom)}
                       </p>
                     )}
                     {isCoach && (profile as any).roleExperience && (
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-ink-soft">
                         {(profile as any).roleExperience}
                       </p>
                     )}
@@ -317,49 +317,49 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
               <CardContent>
                 {/* Datos básicos */}
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-                  <div className="flex items-center text-gray-700">
-                    <MapPin className="w-5 h-5 mr-2 text-gray-400" />
+                  <div className="flex items-center text-ink">
+                    <MapPin className="w-5 h-5 mr-2 text-ink-soft" />
                     <span>{formatLocation(profile.city, isCoach ? null : profileCountry)}</span>
                   </div>
                   {age && (
-                    <div className="flex items-center text-gray-700">
-                      <Calendar className="w-5 h-5 mr-2 text-gray-400" />
+                    <div className="flex items-center text-ink">
+                      <Calendar className="w-5 h-5 mr-2 text-ink-soft" />
                       <span>{age} años</span>
                     </div>
                   )}
                   {!isCoach && (profile as any).height && (
-                    <div className="flex items-center text-gray-700">
-                      <Ruler className="w-5 h-5 mr-2 text-gray-400" />
+                    <div className="flex items-center text-ink">
+                      <Ruler className="w-5 h-5 mr-2 text-ink-soft" />
                       <span>{(profile as any).height} cm</span>
                     </div>
                   )}
                   {!isCoach && (profile as any).weight && (
-                    <div className="flex items-center text-gray-700">
-                      <Weight className="w-5 h-5 mr-2 text-gray-400" />
+                    <div className="flex items-center text-ink">
+                      <Weight className="w-5 h-5 mr-2 text-ink-soft" />
                       <span>{(profile as any).weight} kg</span>
                     </div>
                   )}
                   {!isCoach && (profile as any).wingspan && (
-                    <div className="flex items-center text-gray-700">
-                      <Activity className="w-5 h-5 mr-2 text-gray-400" />
+                    <div className="flex items-center text-ink">
+                      <Activity className="w-5 h-5 mr-2 text-ink-soft" />
                       <span className="text-sm">Envergadura: {(profile as any).wingspan} cm</span>
                     </div>
                   )}
                   {!isCoach && (profile as any).dominantHand && (
-                    <div className="flex items-center text-gray-700">
-                      <TrendingUp className="w-5 h-5 mr-2 text-gray-400" />
+                    <div className="flex items-center text-ink">
+                      <TrendingUp className="w-5 h-5 mr-2 text-ink-soft" />
                       <span className="text-sm">Mano: {(profile as any).dominantHand}</span>
                     </div>
                   )}
                   {isCoach && (profile as any).totalExperience && (
-                    <div className="flex items-center text-gray-700">
-                      <Briefcase className="w-5 h-5 mr-2 text-gray-400" />
+                    <div className="flex items-center text-ink">
+                      <Briefcase className="w-5 h-5 mr-2 text-ink-soft" />
                       <span>{(profile as any).totalExperience} años de experiencia</span>
                     </div>
                   )}
                   {isCoach && (profile as any).federativeLicense && (
-                    <div className="flex items-center text-gray-700">
-                      <Award className="w-5 h-5 mr-2 text-gray-400" />
+                    <div className="flex items-center text-ink">
+                      <Award className="w-5 h-5 mr-2 text-ink-soft" />
                       <span>{(profile as any).federativeLicense}</span>
                     </div>
                   )}
@@ -367,8 +367,8 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
 
                 {profile.bio && (
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-2">Sobre mí</h3>
-                    <p className="text-gray-600 whitespace-pre-wrap">{profile.bio}</p>
+                    <h3 className="font-semibold text-ink mb-2">Sobre mí</h3>
+                    <p className="text-ink-soft whitespace-pre-wrap">{profile.bio}</p>
                   </div>
                 )}
               </CardContent>
@@ -391,7 +391,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
               return (
                 <Card>
                   <CardHeader><CardTitle>Preferencias para encontrar equipo</CardTitle></CardHeader>
-                  <CardContent className="space-y-3 text-sm text-gray-700">
+                  <CardContent className="space-y-3 text-sm text-ink">
                     {playerProfile.nationality && <p><span className="font-medium">Nacionalidad:</span> {playerProfile.nationality}</p>}
                     {passport && playerProfile.euPassportStatus !== 'NOT_PROVIDED' && <p><span className="font-medium">Pasaporte UE:</span> {passport}</p>}
                     {playerProfile.targetCountries.length > 0 && <p><span className="font-medium">Países de interés:</span> {playerProfile.targetCountries.join(', ')}</p>}
@@ -415,17 +415,17 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   <div className="space-y-4">
                     {/* Offensive Skills */}
                     <div>
-                      <h4 className="text-sm font-semibold text-gray-700 mb-3">Ofensivas</h4>
+                      <h4 className="text-sm font-semibold text-ink mb-3">Ofensivas</h4>
                       <div className="space-y-2">
                         {['threePointShot', 'midRangeShot', 'finishing', 'ballHandling', 'playmaking', 'offBallMovement'].map((skill) => {
                           const playerSkills = (profile as any).playerSkills
                           const value = playerSkills[skill] as number
                           return (
                             <div key={skill} className="flex items-center justify-between">
-                              <span className="text-sm text-gray-600">{getSkillLabel(skill)}</span>
+                              <span className="text-sm text-ink-soft">{getSkillLabel(skill)}</span>
                               <div className="flex items-center space-x-2">
                                 <Progress value={value * 20} className="w-24 h-2" />
-                                <span className="text-sm font-medium text-gray-900 w-8">{value}/5</span>
+                                <span className="text-sm font-medium text-ink w-8">{value}/5</span>
                               </div>
                             </div>
                           )
@@ -435,17 +435,17 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
 
                     {/* Defensive Skills */}
                     <div>
-                      <h4 className="text-sm font-semibold text-gray-700 mb-3">Defensivas</h4>
+                      <h4 className="text-sm font-semibold text-ink mb-3">Defensivas</h4>
                       <div className="space-y-2">
                         {['individualDefense', 'teamDefense', 'offensiveRebound', 'defensiveRebound'].map((skill) => {
                           const playerSkills = (profile as any).playerSkills
                           const value = playerSkills[skill] as number
                           return (
                             <div key={skill} className="flex items-center justify-between">
-                              <span className="text-sm text-gray-600">{getSkillLabel(skill)}</span>
+                              <span className="text-sm text-ink-soft">{getSkillLabel(skill)}</span>
                               <div className="flex items-center space-x-2">
                                 <Progress value={value * 20} className="w-24 h-2" />
-                                <span className="text-sm font-medium text-gray-900 w-8">{value}/5</span>
+                                <span className="text-sm font-medium text-ink w-8">{value}/5</span>
                               </div>
                             </div>
                           )
@@ -455,17 +455,17 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
 
                     {/* Physical & Mental */}
                     <div>
-                      <h4 className="text-sm font-semibold text-gray-700 mb-3">Físico y Mental</h4>
+                      <h4 className="text-sm font-semibold text-ink mb-3">Físico y Mental</h4>
                       <div className="space-y-2">
                         {['speed', 'athleticism', 'endurance', 'leadership', 'decisionMaking'].map((skill) => {
                           const playerSkills = (profile as any).playerSkills
                           const value = playerSkills[skill] as number
                           return (
                             <div key={skill} className="flex items-center justify-between">
-                              <span className="text-sm text-gray-600">{getSkillLabel(skill)}</span>
+                              <span className="text-sm text-ink-soft">{getSkillLabel(skill)}</span>
                               <div className="flex items-center space-x-2">
                                 <Progress value={value * 20} className="w-24 h-2" />
-                                <span className="text-sm font-medium text-gray-900 w-8">{value}/5</span>
+                                <span className="text-sm font-medium text-ink w-8">{value}/5</span>
                               </div>
                             </div>
                           )
@@ -490,16 +490,16 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   <div className="space-y-4">
                     {/* Technical Skills */}
                     <div>
-                      <h4 className="text-sm font-semibold text-gray-700 mb-3">Habilidades Técnicas</h4>
+                      <h4 className="text-sm font-semibold text-ink mb-3">Habilidades Técnicas</h4>
                       <div className="space-y-2">
                         {['trainingPlanning', 'individualDevelopment', 'offensiveTactics', 'defensiveTactics', 'groupManagement', 'scoutingAnalysis'].map((skill) => {
                           const value = (profile as any)[skill] as number
                           return (
                             <div key={skill} className="flex items-center justify-between">
-                              <span className="text-sm text-gray-600">{getCoachSkillLabel(skill)}</span>
+                              <span className="text-sm text-ink-soft">{getCoachSkillLabel(skill)}</span>
                               <div className="flex items-center space-x-2">
                                 <Progress value={value * 20} className="w-24 h-2" />
-                                <span className="text-sm font-medium text-gray-900 w-8">{value}/5</span>
+                                <span className="text-sm font-medium text-ink w-8">{value}/5</span>
                               </div>
                             </div>
                           )
@@ -509,16 +509,16 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
 
                     {/* Communication & Management */}
                     <div>
-                      <h4 className="text-sm font-semibold text-gray-700 mb-3">Comunicación y Gestión</h4>
+                      <h4 className="text-sm font-semibold text-ink mb-3">Comunicación y Gestión</h4>
                       <div className="space-y-2">
                         {['communication', 'staffManagement', 'tacticalAdaptability', 'digitalTools', 'physicalPreparation', 'youthDevelopment'].map((skill) => {
                           const value = (profile as any)[skill] as number
                           return (
                             <div key={skill} className="flex items-center justify-between">
-                              <span className="text-sm text-gray-600">{getCoachSkillLabel(skill)}</span>
+                              <span className="text-sm text-ink-soft">{getCoachSkillLabel(skill)}</span>
                               <div className="flex items-center space-x-2">
                                 <Progress value={value * 20} className="w-24 h-2" />
-                                <span className="text-sm font-medium text-gray-900 w-8">{value}/5</span>
+                                <span className="text-sm font-medium text-ink w-8">{value}/5</span>
                               </div>
                             </div>
                           )
@@ -528,16 +528,16 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
 
                     {/* Soft Skills */}
                     <div>
-                      <h4 className="text-sm font-semibold text-gray-700 mb-3">Competencias Personales</h4>
+                      <h4 className="text-sm font-semibold text-ink mb-3">Competencias Personales</h4>
                       <div className="space-y-2">
                         {['leadership', 'teamwork', 'conflictResolution', 'organization', 'adaptability', 'innovation'].map((skill) => {
                           const value = (profile as any)[skill] as number
                           return (
                             <div key={skill} className="flex items-center justify-between">
-                              <span className="text-sm text-gray-600">{getCoachSkillLabel(skill)}</span>
+                              <span className="text-sm text-ink-soft">{getCoachSkillLabel(skill)}</span>
                               <div className="flex items-center space-x-2">
                                 <Progress value={value * 20} className="w-24 h-2" />
-                                <span className="text-sm font-medium text-gray-900 w-8">{value}/5</span>
+                                <span className="text-sm font-medium text-ink w-8">{value}/5</span>
                               </div>
                             </div>
                           )
@@ -562,34 +562,34 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                 <CardContent className="space-y-3">
                   {!isCoach && (profile as any).lastTeam && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700">Último equipo</p>
-                      <p className="text-gray-900">{(profile as any).lastTeam}</p>
+                      <p className="text-sm font-medium text-ink">Último equipo</p>
+                      <p className="text-ink">{(profile as any).lastTeam}</p>
                     </div>
                   )}
                   {!isCoach && (profile as any).currentCategory && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700">Categoría actual</p>
-                      <p className="text-gray-900">{(profile as any).currentCategory}</p>
+                      <p className="text-sm font-medium text-ink">Categoría actual</p>
+                      <p className="text-ink">{(profile as any).currentCategory}</p>
                     </div>
                   )}
                   {isCoach && (profile as any).currentClub && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700">Club actual</p>
-                      <p className="text-gray-900">{(profile as any).currentClub}</p>
+                      <p className="text-sm font-medium text-ink">Club actual</p>
+                      <p className="text-ink">{(profile as any).currentClub}</p>
                     </div>
                   )}
                   {isCoach && (profile as any).previousClubs && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700">Clubes anteriores</p>
-                      <p className="text-gray-900 whitespace-pre-wrap">{(profile as any).previousClubs}</p>
+                      <p className="text-sm font-medium text-ink">Clubes anteriores</p>
+                      <p className="text-ink whitespace-pre-wrap">{(profile as any).previousClubs}</p>
                     </div>
                   )}
                   {isCoach && categoriesCoached.length > 0 && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700 mb-2">Categorías entrenadas</p>
+                      <p className="text-sm font-medium text-ink mb-2">Categorías entrenadas</p>
                       <div className="flex flex-wrap gap-2">
                         {categoriesCoached.map((cat: string) => (
-                          <Badge key={cat} variant="outline" className="bg-blue-50">
+                          <Badge key={cat} variant="outline" className="bg-paper-deep">
                             {cat}
                           </Badge>
                         ))}
@@ -598,19 +598,19 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {isCoach && (profile as any).achievements && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700">Logros destacados</p>
-                      <p className="text-gray-900 whitespace-pre-wrap">{(profile as any).achievements}</p>
+                      <p className="text-sm font-medium text-ink">Logros destacados</p>
+                      <p className="text-ink whitespace-pre-wrap">{(profile as any).achievements}</p>
                     </div>
                   )}
                   {(profile as any).currentGoal && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700">Objetivo actual</p>
-                      <p className="text-gray-900">{(profile as any).currentGoal}</p>
+                      <p className="text-sm font-medium text-ink">Objetivo actual</p>
+                      <p className="text-ink">{(profile as any).currentGoal}</p>
                     </div>
                   )}
                   {!isCoach && (profile as any).internationalExperience && (
                     <div className="pt-2">
-                      <Badge className="bg-green-100 text-green-800">
+                      <Badge className="bg-paper-deep text-ink">
                         <Award className="w-3 h-3 mr-1" />
                         Experiencia internacional
                       </Badge>
@@ -618,18 +618,18 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {isCoach && (profile as any).internationalExp && (
                     <div>
-                      <Badge className="bg-green-100 text-green-800 mb-2">
+                      <Badge className="bg-paper-deep text-ink mb-2">
                         <Award className="w-3 h-3 mr-1" />
                         Experiencia internacional
                       </Badge>
                       {(profile as any).internationalExpDesc && (
-                        <p className="text-sm text-gray-600 mt-2">{(profile as any).internationalExpDesc}</p>
+                        <p className="text-sm text-ink-soft mt-2">{(profile as any).internationalExpDesc}</p>
                       )}
                     </div>
                   )}
                   {isCoach && (profile as any).nationalTeamExp && (
                     <div>
-                      <Badge className="bg-blue-100 text-blue-800">
+                      <Badge className="bg-blue-100 text-official">
                         <Award className="w-3 h-3 mr-1" />
                         Experiencia en selecciones nacionales
                       </Badge>
@@ -637,7 +637,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {!isCoach && (profile as any).hasLicense && (
                     <div>
-                      <Badge className="bg-blue-100 text-blue-800">
+                      <Badge className="bg-blue-100 text-official">
                         <CheckCircle className="w-3 h-3 mr-1" />
                         Licencia federativa
                       </Badge>
@@ -659,10 +659,10 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                 <CardContent className="space-y-4">
                   {playingStyles.length > 0 && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700 mb-2">Estilo de juego</p>
+                      <p className="text-sm font-medium text-ink mb-2">Estilo de juego</p>
                       <div className="flex flex-wrap gap-2">
                         {playingStyles.map((style: string) => (
-                          <Badge key={style} variant="outline" className="bg-orange-50">
+                          <Badge key={style} variant="outline" className="bg-paper-deep">
                             {style}
                           </Badge>
                         ))}
@@ -671,7 +671,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {languages.length > 0 && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700 mb-2">Idiomas</p>
+                      <p className="text-sm font-medium text-ink mb-2">Idiomas</p>
                       <div className="flex flex-wrap gap-2">
                         {languages.map((lang: string) => (
                           <Badge key={lang} variant="outline">
@@ -684,8 +684,8 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {!isCoach && (profile as any).weeklyCommitment && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700">Disponibilidad semanal</p>
-                      <p className="text-gray-900">{(profile as any).weeklyCommitment} horas/semana</p>
+                      <p className="text-sm font-medium text-ink">Disponibilidad semanal</p>
+                      <p className="text-ink">{(profile as any).weeklyCommitment} horas/semana</p>
                     </div>
                   )}
                   {!isCoach && (profile as any).willingToTravel && (
@@ -713,7 +713,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                 <CardContent className="space-y-4">
                   {(profile as any).videoUrl && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700 mb-2">
+                      <p className="text-sm font-medium text-ink mb-2">
                         {isCoach ? 'Video de presentación' : 'Video de highlights'}
                       </p>
                       <a 
@@ -729,7 +729,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {!isCoach && (profile as any).fullGameUrl && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700 mb-2">Partido completo</p>
+                      <p className="text-sm font-medium text-ink mb-2">Partido completo</p>
                       <a 
                         href={(profile as any).fullGameUrl} 
                         target="_blank" 
@@ -743,7 +743,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {isCoach && (profile as any).presentationsUrl && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700 mb-2">Presentaciones y material</p>
+                      <p className="text-sm font-medium text-ink mb-2">Presentaciones y material</p>
                       <a 
                         href={(profile as any).presentationsUrl} 
                         target="_blank" 
@@ -757,7 +757,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {(profile as any).socialUrl && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700 mb-2">Redes sociales</p>
+                      <p className="text-sm font-medium text-ink mb-2">Redes sociales</p>
                       <a 
                         href={(profile as any).socialUrl} 
                         target="_blank" 
@@ -771,14 +771,14 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {photoUrls.length > 0 && (
                     <div>
-                      <p className="text-sm font-medium text-gray-700 mb-2">Galería de fotos</p>
+                      <p className="text-sm font-medium text-ink mb-2">Galería de fotos</p>
                       <div className="grid grid-cols-3 gap-2">
                         {photoUrls.slice(0, 6).map((url: string, idx: number) => (
                           <img 
                             key={idx}
                             src={url}
                             alt={`Foto ${idx + 1}`}
-                            className="w-full h-24 object-cover rounded-lg border border-gray-200"
+                            className="w-full h-24 object-cover border border-ink"
                           />
                         ))}
                       </div>
@@ -797,7 +797,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                 <CardTitle className="text-lg">Información de contacto</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-600 mb-4">
+                <p className="text-sm text-ink-soft mb-4">
                   ¿Interesado en este perfil? Contacta directamente
                 </p>
                 {isClubOrAgencyViewer && !isCoach && (
@@ -819,12 +819,12 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
               </CardContent>
             </Card>
 
-            <Card className="bg-orange-50">
+            <Card className="bg-paper-deep">
               <CardHeader>
                 <CardTitle className="text-lg">¿Buscas talento?</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-600 mb-4">
+                <p className="text-sm text-ink-soft mb-4">
                   Explora más perfiles de jugadores y entrenadores
                 </p>
                 <Link href="/talento/perfiles">
@@ -840,7 +840,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                 <CardTitle className="text-lg">Compartir perfil</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-xs text-gray-600 mb-2">
+                <p className="text-xs text-ink-soft mb-2">
                   Perfil creado el {toValidDate(profile.createdAt)?.toLocaleDateString('es-ES') || 'Fecha no disponible'}
                 </p>
               </CardContent>

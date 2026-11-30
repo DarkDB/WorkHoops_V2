@@ -86,35 +86,35 @@ function OtpForm() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-50 to-white p-4">
+    <div className="min-h-screen flex items-center justify-center bg-paper-deep p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           {/* Progress Steps */}
           <div className="flex justify-center mb-6">
             <div className="flex items-center space-x-2">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                step === 'email' ? 'bg-orange-600 text-white' : 'bg-green-500 text-white'
+              <div className={`w-8 h-8  flex items-center justify-center text-sm font-medium ${
+                step === 'email' ? 'bg-hot-deep text-paper' : 'bg-ink text-paper'
               }`}>
                 {step === 'otp' ? <CheckCircle className="w-5 h-5" /> : '1'}
               </div>
-              <div className={`w-12 h-1 ${step === 'otp' ? 'bg-orange-600' : 'bg-gray-200'}`} />
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                step === 'otp' ? 'bg-orange-600 text-white' : 'bg-gray-200 text-gray-500'
+              <div className={`w-12 h-1 ${step === 'otp' ? 'bg-hot-deep' : 'bg-paper-deep'}`} />
+              <div className={`w-8 h-8  flex items-center justify-center text-sm font-medium ${
+                step === 'otp' ? 'bg-hot-deep text-paper' : 'bg-paper-deep text-ink-soft'
               }`}>
                 2
               </div>
-              <div className="w-12 h-1 bg-gray-200" />
-              <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium bg-gray-200 text-gray-500">
+              <div className="w-12 h-1 bg-paper-deep" />
+              <div className="w-8 h-8 flex items-center justify-center text-sm font-medium bg-paper-deep text-ink-soft">
                 3
               </div>
             </div>
           </div>
 
-          <div className="mx-auto w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mb-4">
+          <div className="mx-auto w-12 h-12 bg-paper-deep flex items-center justify-center mb-4">
             {step === 'email' ? (
-              <Mail className="w-6 h-6 text-orange-600" />
+              <Mail className="w-6 h-6 text-hot" />
             ) : (
-              <KeyRound className="w-6 h-6 text-orange-600" />
+              <KeyRound className="w-6 h-6 text-hot" />
             )}
           </div>
           
@@ -132,14 +132,14 @@ function OtpForm() {
         <CardContent>
           {/* Info box */}
           {step === 'email' && (
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-              <h4 className="font-medium text-blue-800 mb-2">¿Cómo funciona?</h4>
+            <div className="bg-paper-deep border border-official p-4 mb-6">
+              <h4 className="font-medium text-official mb-2">¿Cómo funciona?</h4>
               <ol className="text-sm text-blue-700 space-y-1 list-decimal list-inside">
                 <li>Escribe tu email registrado</li>
                 <li>Recibirás un código de 6 dígitos</li>
                 <li>Introduce el código y crea tu nueva contraseña</li>
               </ol>
-              <p className="text-xs text-blue-600 mt-2">
+              <p className="text-xs text-official mt-2">
                 Este proceso tarda menos de 1 minuto.
               </p>
             </div>
@@ -152,15 +152,15 @@ function OtpForm() {
           )}
 
           {message && !error && (
-            <Alert className="mb-4 bg-green-50 border-green-200">
-              <AlertDescription className="text-green-800">{message}</AlertDescription>
+            <Alert className="mb-4 bg-paper-deep border-ink">
+              <AlertDescription className="text-ink">{message}</AlertDescription>
             </Alert>
           )}
 
           {step === 'email' ? (
             <form onSubmit={handleRequestOtp} className="space-y-4">
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="email" className="block text-sm font-medium text-ink mb-1">
                   Email de tu cuenta
                 </label>
                 <Input
@@ -177,7 +177,7 @@ function OtpForm() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-orange-600 hover:bg-orange-700"
+                className="w-full bg-hot-deep hover:bg-hot-deep"
                 disabled={loading}
                 data-testid="otp-request-btn"
               >
@@ -197,7 +197,7 @@ function OtpForm() {
           ) : (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
               <div>
-                <label htmlFor="otp" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="otp" className="block text-sm font-medium text-ink mb-1">
                   Código de 6 dígitos
                 </label>
                 <Input
@@ -214,14 +214,14 @@ function OtpForm() {
                   autoFocus
                   data-testid="otp-code-input"
                 />
-                <p className="text-xs text-gray-500 mt-1 text-center">
+                <p className="text-xs text-ink-soft mt-1 text-center">
                   El código expira en 10 minutos
                 </p>
               </div>
 
               <Button 
                 type="submit" 
-                className="w-full bg-orange-600 hover:bg-orange-700"
+                className="w-full bg-hot-deep hover:bg-hot-deep"
                 disabled={loading || otp.length !== 6}
                 data-testid="otp-verify-btn"
               >
@@ -242,7 +242,7 @@ function OtpForm() {
                 <button
                   type="button"
                   onClick={() => handleRequestOtp({ preventDefault: () => {} } as React.FormEvent)}
-                  className="text-sm text-orange-600 hover:text-orange-700 hover:underline"
+                  className="text-sm text-hot hover:text-hot hover:underline"
                   disabled={loading}
                 >
                   ¿No recibiste el código? Reenviar
@@ -256,7 +256,7 @@ function OtpForm() {
                     setError('')
                     setMessage('')
                   }}
-                  className="text-sm text-gray-500 hover:text-gray-700 flex items-center justify-center gap-1"
+                  className="text-sm text-ink-soft hover:text-ink flex items-center justify-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   Cambiar email
@@ -265,9 +265,9 @@ function OtpForm() {
             </form>
           )}
 
-          <div className="mt-6 pt-4 border-t text-center text-sm text-gray-500">
+          <div className="mt-6 pt-4 border-t text-center text-sm text-ink-soft">
             ¿Ya tienes contraseña?{' '}
-            <Link href="/auth/login" className="text-orange-600 hover:underline font-medium">
+            <Link href="/auth/login" className="text-hot hover:underline font-medium">
               Iniciar sesión normal
             </Link>
           </div>
@@ -281,7 +281,7 @@ export default function OtpPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-hot" />
       </div>
     }>
       <OtpForm />

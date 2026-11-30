@@ -69,12 +69,12 @@ export default async function PrensaPage() {
   ] : null
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       
       {/* Hero Section */}
       <section className="relative py-16 lg:py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-orange-50">
+        <div className="absolute inset-0 bg-paper-deep">
           <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
         </div>
         
@@ -86,7 +86,7 @@ export default async function PrensaPage() {
                 <span className="text-workhoops-accent">Prensa</span>
               </h1>
               
-              <p className="text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-lg lg:text-xl text-ink-soft max-w-2xl mx-auto leading-relaxed">
                 Recursos, noticias y materiales para periodistas y medios de comunicación 
                 interesados en WorkHoops y el futuro del baloncesto español.
               </p>
@@ -108,13 +108,13 @@ export default async function PrensaPage() {
       </section>
 
       {statItems && (
-        <section className="py-16 bg-white">
+        <section className="py-16 bg-paper">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              <h2 className="text-3xl font-bold text-ink mb-4">
                 WorkHoops en cifras
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-lg text-ink-soft">
                 Datos actualizados automaticamente desde la plataforma
               </p>
             </div>
@@ -122,7 +122,7 @@ export default async function PrensaPage() {
             <div className="grid md:grid-cols-4 gap-8">
               {statItems.map((stat, index) => (
                 <div key={index} className="text-center">
-                  <div className="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-paper-deep flex items-center justify-center mx-auto mb-4">
                     <div className="text-workhoops-accent">
                       {stat.icon}
                     </div>
@@ -130,7 +130,7 @@ export default async function PrensaPage() {
                   <div className="text-3xl font-black text-workhoops-accent mb-2">
                     {stat.number}
                   </div>
-                  <div className="text-gray-600 font-medium">
+                  <div className="text-ink-soft font-medium">
                     {stat.label}
                   </div>
                 </div>
@@ -141,20 +141,20 @@ export default async function PrensaPage() {
       )}
 
       {/* Press Releases */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-paper-deep">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl font-bold text-ink mb-4">
               Comunicados de prensa
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-ink-soft">
               Las últimas novedades y anuncios oficiales de WorkHoops
             </p>
           </div>
 
           <div className="space-y-6">
             {pressReleases.map((release, index) => (
-              <Card key={index} className="hover:shadow-lg transition-shadow">
+              <Card key={index} className="hover: transition-shadow">
                 <CardContent className="p-6">
                   <div className="flex flex-col md:flex-row md:items-center justify-between">
                     <div className="flex-1 mb-4 md:mb-0">
@@ -162,16 +162,16 @@ export default async function PrensaPage() {
                         <Badge variant="outline" className="text-workhoops-accent border-workhoops-accent">
                           {release.category}
                         </Badge>
-                        <span className="text-sm text-gray-500">
+                        <span className="text-sm text-ink-soft">
                           {new Date(release.date).toLocaleDateString('es-ES')}
                         </span>
                       </div>
                       
-                      <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                      <h3 className="text-xl font-semibold text-ink mb-2">
                         {release.title}
                       </h3>
                       
-                      <p className="text-gray-600">
+                      <p className="text-ink-soft">
                         {release.excerpt}
                       </p>
                     </div>
@@ -194,13 +194,13 @@ export default async function PrensaPage() {
       </section>
 
       {/* Media Kit */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl font-bold text-ink mb-4">
               Kit de medios
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-ink-soft">
               Logotipos, imágenes y recursos oficiales para usar en tus publicaciones
             </p>
           </div>
@@ -215,10 +215,10 @@ export default async function PrensaPage() {
                 <CardContent>
                   <div className="space-y-3">
                     {kit.files.map((file, fileIndex) => (
-                      <div key={fileIndex} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <div key={fileIndex} className="flex items-center justify-between p-3 bg-paper-deep">
                         <div className="flex-1">
-                          <p className="font-medium text-sm text-gray-900">{file.name}</p>
-                          <p className="text-xs text-gray-500">{file.size}</p>
+                          <p className="font-medium text-sm text-ink">{file.name}</p>
+                          <p className="text-xs text-ink-soft">{file.size}</p>
                         </div>
                         <Button variant="ghost" size="sm">
                           <Download className="w-4 h-4" />
@@ -238,15 +238,15 @@ export default async function PrensaPage() {
       </section>
 
       {/* Company Info */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-paper-deep">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl font-bold text-ink mb-6">
                 Sobre WorkHoops
               </h2>
               
-              <div className="space-y-4 text-gray-600 leading-relaxed">
+              <div className="space-y-4 text-ink-soft leading-relaxed">
                 <p>
                   <strong>WorkHoops</strong> es una plataforma de reclutamiento para el
                   baloncesto, pensada para que los clubes encuentren talento y para que
@@ -269,28 +269,28 @@ export default async function PrensaPage() {
             </div>
 
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">
+              <h3 className="text-2xl font-bold text-ink mb-6">
                 Contacto de prensa
               </h3>
               
               <div className="space-y-6">
-                <div className="bg-white rounded-lg p-6 border">
-                  <h4 className="font-semibold text-gray-900 mb-2">Departamento de Comunicación</h4>
+                <div className="bg-paper p-6 border">
+                  <h4 className="font-semibold text-ink mb-2">Departamento de Comunicación</h4>
                   <div className="space-y-2 text-sm">
                     <p>Si necesitas información adicional sobre el producto o el proyecto, utiliza nuestro formulario de contacto.</p>
                   </div>
                 </div>
 
-                <div className="bg-white rounded-lg p-6 border">
-                  <h4 className="font-semibold text-gray-900 mb-2">Equipo WorkHoops</h4>
+                <div className="bg-paper p-6 border">
+                  <h4 className="font-semibold text-ink mb-2">Equipo WorkHoops</h4>
                   <div className="space-y-2 text-sm">
                     <p>Podemos compartir contexto de producto, roadmap y materiales para medios cuando sea necesario.</p>
                   </div>
                 </div>
 
-                <div className="bg-orange-50 rounded-lg p-6 border border-orange-200">
-                  <h4 className="font-semibold text-orange-800 mb-2">Nota para editores</h4>
-                  <p className="text-sm text-orange-700">
+                <div className="bg-paper-deep p-6 border border-ink">
+                  <h4 className="font-semibold text-hot-deep mb-2">Nota para editores</h4>
+                  <p className="text-sm text-hot">
                     Todas las imágenes y logotipos están libres de derechos para uso editorial. 
                     Se requiere atribución a WorkHoops.
                   </p>
@@ -304,10 +304,10 @@ export default async function PrensaPage() {
       {/* CTA */}
       <section className="py-16 bg-workhoops-accent">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
+          <h2 className="text-3xl lg:text-4xl font-bold text-paper mb-4">
             ¿Quieres saber más sobre WorkHoops?
           </h2>
-          <p className="text-xl text-orange-100 mb-8">
+          <p className="text-xl text-paper mb-8">
             Si necesitas más contexto del producto o materiales de apoyo, te respondemos desde contacto
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -318,7 +318,7 @@ export default async function PrensaPage() {
               </Button>
             </Link>
             <Link href="/sobre">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-workhoops-accent px-8 py-4">
+              <Button size="lg" variant="outline" className="border-white text-paper hover:bg-paper hover:text-workhoops-accent px-8 py-4">
                 Conocer el producto
               </Button>
             </Link>

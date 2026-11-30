@@ -7,9 +7,9 @@ import { Navbar } from '@/components/shared/Navbar'
 import { prisma } from '@/lib/prisma'
 
 const categories = [
-  { value: 'preparacion', label: 'Preparación', color: 'bg-blue-100 text-blue-800' },
+  { value: 'preparacion', label: 'Preparación', color: 'bg-blue-100 text-official' },
   { value: 'carrera', label: 'Carrera', color: 'bg-purple-100 text-purple-800' },
-  { value: 'recursos', label: 'Recursos', color: 'bg-green-100 text-green-800' },
+  { value: 'recursos', label: 'Recursos', color: 'bg-paper-deep text-ink' },
   { value: 'salud', label: 'Salud', color: 'bg-red-100 text-red-800' },
   { value: 'tactica', label: 'Táctica', color: 'bg-yellow-100 text-yellow-800' },
   { value: 'mental', label: 'Mental', color: 'bg-indigo-100 text-indigo-800' },
@@ -58,11 +58,11 @@ export default async function RecursosPage({
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-workhoops-primary to-workhoops-accent text-white py-20">
+      <section className="bg-ink text-paper py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex items-center mb-4">
@@ -72,7 +72,7 @@ export default async function RecursosPage({
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
               Guías, consejos y recursos para tu carrera
             </h1>
-            <p className="text-xl text-white/90 mb-8">
+            <p className="text-xl text-paper/90 mb-8">
               Artículos, plantillas y recursos creados por expertos para ayudarte a avanzar en tu carrera deportiva profesional.
             </p>
           </div>
@@ -80,14 +80,14 @@ export default async function RecursosPage({
       </section>
 
       {/* Filters */}
-      <section className="bg-white border-b sticky top-0 z-10 shadow-sm">
+      <section className="bg-paper border-b sticky top-0 z-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2 flex-wrap">
               <Link href="/recursos">
                 <Badge 
                   variant={!category || category === 'all' ? 'default' : 'outline'}
-                  className="cursor-pointer hover:bg-gray-100"
+                  className="cursor-pointer hover:bg-paper-deep"
                 >
                   Todos
                 </Badge>
@@ -96,7 +96,7 @@ export default async function RecursosPage({
                 <Link key={cat.value} href={`/recursos?category=${cat.value}`}>
                   <Badge 
                     variant={category === cat.value ? 'default' : 'outline'}
-                    className="cursor-pointer hover:bg-gray-100"
+                    className="cursor-pointer hover:bg-paper-deep"
                   >
                     {cat.label}
                   </Badge>
@@ -112,14 +112,14 @@ export default async function RecursosPage({
         {featuredResources.length > 0 && !search && (
           <section className="mb-16">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-3xl font-bold text-gray-900">Destacados</h2>
+              <h2 className="text-3xl font-bold text-ink">Destacados</h2>
             </div>
             <div className="grid md:grid-cols-3 gap-8">
               {featuredResources.map(resource => {
                 const catData = getCategoryData(resource.category)
                 return (
                   <Link key={resource.id} href={`/recursos/${resource.slug}`}>
-                    <Card className="h-full hover:shadow-xl transition-shadow cursor-pointer group">
+                    <Card className="h-full hover: transition-shadow cursor-pointer group">
                       {resource.featuredImage && (
                         <div className="relative h-48 overflow-hidden">
                           <img
@@ -135,13 +135,13 @@ export default async function RecursosPage({
                         </div>
                       )}
                       <CardContent className="p-6">
-                        <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-workhoops-primary transition-colors">
+                        <h3 className="text-xl font-bold text-ink mb-3 group-hover:text-workhoops-primary transition-colors">
                           {resource.title}
                         </h3>
-                        <p className="text-gray-600 mb-4 line-clamp-2">
+                        <p className="text-ink-soft mb-4 line-clamp-2">
                           {resource.excerpt}
                         </p>
-                        <div className="flex items-center justify-between text-sm text-gray-500">
+                        <div className="flex items-center justify-between text-sm text-ink-soft">
                           <div className="flex items-center gap-4">
                             <span className="flex items-center">
                               <User className="w-4 h-4 mr-1" />
@@ -166,20 +166,20 @@ export default async function RecursosPage({
         {/* All Articles */}
         <section>
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-bold text-gray-900">
+            <h2 className="text-3xl font-bold text-ink">
               {search ? `Resultados para "${search}"` : 'Todos los recursos'}
             </h2>
-            <p className="text-gray-600">{allResources.length} artículos</p>
+            <p className="text-ink-soft">{allResources.length} artículos</p>
           </div>
 
           {allResources.length === 0 ? (
             <Card>
               <CardContent className="py-12 text-center">
-                <BookOpen className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                <BookOpen className="w-12 h-12 text-ink-soft mx-auto mb-4" />
+                <h3 className="text-xl font-semibold text-ink mb-2">
                   No se encontraron recursos
                 </h3>
-                <p className="text-gray-600 mb-6">
+                <p className="text-ink-soft mb-6">
                   {search ? 'Intenta con otros términos de búsqueda' : 'Próximamente agregaremos contenido en esta categoría'}
                 </p>
                 <Link href="/recursos">
@@ -193,7 +193,7 @@ export default async function RecursosPage({
                 const catData = getCategoryData(resource.category)
                 return (
                   <Link key={resource.id} href={`/recursos/${resource.slug}`}>
-                    <Card className="h-full hover:shadow-xl transition-shadow cursor-pointer group">
+                    <Card className="h-full hover: transition-shadow cursor-pointer group">
                       {resource.featuredImage && (
                         <div className="relative h-48 overflow-hidden">
                           <img
@@ -209,13 +209,13 @@ export default async function RecursosPage({
                         </div>
                       )}
                       <CardContent className="p-6">
-                        <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-workhoops-primary transition-colors line-clamp-2">
+                        <h3 className="text-lg font-bold text-ink mb-2 group-hover:text-workhoops-primary transition-colors line-clamp-2">
                           {resource.title}
                         </h3>
-                        <p className="text-sm text-gray-600 mb-4 line-clamp-3">
+                        <p className="text-sm text-ink-soft mb-4 line-clamp-3">
                           {resource.excerpt}
                         </p>
-                        <div className="flex items-center justify-between text-xs text-gray-500">
+                        <div className="flex items-center justify-between text-xs text-ink-soft">
                           <div className="flex items-center gap-3">
                             <span className="flex items-center">
                               <Clock className="w-3 h-3 mr-1" />
@@ -235,9 +235,9 @@ export default async function RecursosPage({
         </section>
 
         {/* CTA Section */}
-        <section className="mt-16 bg-gradient-to-r from-workhoops-primary to-workhoops-accent rounded-2xl p-8 md:p-12 text-white text-center">
+        <section className="mt-16 bg-ink p-8 md:p-12 text-paper text-center">
           <h2 className="text-3xl font-bold mb-4">¿Buscas oportunidades?</h2>
-          <p className="text-xl mb-8 text-white/90">
+          <p className="text-xl mb-8 text-paper/90">
             Explora oportunidades activas y descubre cómo se está moviendo el mercado
           </p>
           <Link href="/oportunidades">

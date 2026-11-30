@@ -38,14 +38,14 @@ export default function ClubEntityStep({ formData, updateFormData }: ClubEntityS
 
   return (
     <div className="space-y-6">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-800">
+      <div className="bg-paper-deep border border-official p-4">
+        <p className="text-sm text-official">
           <strong>Paso 1 de 5:</strong> Perfil de la entidad - Información básica
         </p>
       </div>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Información Básica</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Información Básica</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <Label htmlFor="legalName">Nombre legal *</Label>
@@ -107,7 +107,7 @@ export default function ClubEntityStep({ formData, updateFormData }: ClubEntityS
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Ubicación</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Ubicación</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <Label htmlFor="country">País</Label>
@@ -142,7 +142,7 @@ export default function ClubEntityStep({ formData, updateFormData }: ClubEntityS
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Competiciones</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Competiciones</h3>
         <div className="flex flex-wrap gap-2 mb-4">
           {competitions.map((comp) => (
             <Badge
@@ -161,7 +161,7 @@ export default function ClubEntityStep({ formData, updateFormData }: ClubEntityS
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Secciones</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Secciones</h3>
         <div className="flex flex-wrap gap-2 mb-4">
           {sections.map((section) => (
             <Badge
@@ -180,7 +180,7 @@ export default function ClubEntityStep({ formData, updateFormData }: ClubEntityS
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Detalles Organizativos</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Detalles Organizativos</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <Label htmlFor="rosterSize">Tamaño de plantilla (jugadores)</Label>
@@ -207,7 +207,7 @@ export default function ClubEntityStep({ formData, updateFormData }: ClubEntityS
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Idiomas de Trabajo</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Idiomas de Trabajo</h3>
         <div className="space-y-2">
           {languages.map((lang) => (
             <div key={lang} className="flex items-center space-x-2">
@@ -225,7 +225,7 @@ export default function ClubEntityStep({ formData, updateFormData }: ClubEntityS
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Descripción</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Descripción</h3>
         <div>
           <Label htmlFor="description">Sobre la organización</Label>
           <Textarea

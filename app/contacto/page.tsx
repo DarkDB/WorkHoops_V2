@@ -53,12 +53,12 @@ const officeHours = [
 
 export default function ContactoPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       
       {/* Hero Section */}
       <section className="relative py-16 lg:py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-orange-50">
+        <div className="absolute inset-0 bg-paper-deep">
           <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
         </div>
         
@@ -70,15 +70,15 @@ export default function ContactoPage() {
                 <span className="text-workhoops-accent">ayudarte</span>
               </h1>
               
-              <p className="text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-lg lg:text-xl text-ink-soft max-w-2xl mx-auto leading-relaxed">
                 ¿Tienes preguntas sobre WorkHoops? ¿Necesitas ayuda con tu perfil o una oferta? 
                 Nuestro equipo está listo para asistirte.
               </p>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
+            <div className="flex flex-wrap justify-center gap-4 text-sm text-ink-soft">
               <div className="flex items-center space-x-2">
-                <Clock className="w-4 h-4 text-green-500" />
+                <Clock className="w-4 h-4 text-ink" />
                 <span>Respuesta en 24h</span>
               </div>
               <div className="flex items-center space-x-2">
@@ -95,29 +95,29 @@ export default function ContactoPage() {
       </section>
 
       {/* Contact Methods */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl lg:text-4xl font-bold text-ink mb-4">
               Elige cómo contactarnos
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-ink-soft">
               Selecciona el método que prefieras según tu necesidad
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {contactMethods.map((method, index) => (
-              <Card key={index} className="text-center hover:shadow-lg transition-shadow cursor-pointer group">
+              <Card key={index} className="text-center hover: transition-shadow cursor-pointer group">
                 <CardHeader>
-                  <div className="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-workhoops-accent group-hover:text-white transition-colors">
+                  <div className="w-16 h-16 bg-paper-deep flex items-center justify-center mx-auto mb-4 group-hover:bg-workhoops-accent group-hover:text-paper transition-colors">
                     {method.icon}
                   </div>
                   <CardTitle>{method.title}</CardTitle>
                   <CardDescription>{method.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="font-medium text-gray-900 mb-4">{method.contact}</p>
+                  <p className="font-medium text-ink mb-4">{method.contact}</p>
                   <Button className="w-full group-hover:bg-workhoops-accent group-hover:border-workhoops-accent">
                     {method.action}
                   </Button>
@@ -129,16 +129,16 @@ export default function ContactoPage() {
       </section>
 
       {/* Contact Form */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-paper-deep">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Form */}
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl font-bold text-ink mb-6">
                 Envíanos un mensaje
               </h2>
               
-              <Card className="shadow-xl">
+              <Card className="">
                 <CardContent className="p-6">
                   <form className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6">
@@ -227,7 +227,7 @@ export default function ContactoPage() {
                           <Label htmlFor="rgpd" className="text-sm font-medium">
                             Acepto el tratamiento de mis datos *
                           </Label>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-ink-soft">
                             He leído y acepto la{' '}
                             <Link href="/legal/privacidad" className="text-workhoops-accent hover:underline">
                               política de privacidad
@@ -242,7 +242,7 @@ export default function ContactoPage() {
                           <Label htmlFor="newsletter" className="text-sm font-medium">
                             Quiero recibir el newsletter de WorkHoops
                           </Label>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-ink-soft">
                             Recursos y oportunidades cada semana (opcional)
                           </p>
                         </div>
@@ -254,7 +254,7 @@ export default function ContactoPage() {
                       Enviar mensaje
                     </Button>
 
-                    <div className="text-center text-sm text-gray-500">
+                    <div className="text-center text-sm text-ink-soft">
                       <p>
                         Te responderemos en menos de 24 horas en días laborables
                       </p>
@@ -267,38 +267,38 @@ export default function ContactoPage() {
             {/* Info */}
             <div className="space-y-8">
               <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">
+                <h3 className="text-2xl font-bold text-ink mb-6">
                   Información de contacto
                 </h3>
                 
                 <div className="space-y-6">
                   <div className="flex items-start space-x-4">
-                    <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <div className="w-12 h-12 bg-paper-deep flex items-center justify-center flex-shrink-0">
                       <Mail className="w-5 h-5 text-workhoops-accent" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-gray-900">Email general</h4>
-                      <p className="text-gray-600">{SITE_CONTACT.email}</p>
+                      <h4 className="font-semibold text-ink">Email general</h4>
+                      <p className="text-ink-soft">{SITE_CONTACT.email}</p>
                     </div>
                   </div>
 
                   <div className="flex items-start space-x-4">
-                    <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <div className="w-12 h-12 bg-paper-deep flex items-center justify-center flex-shrink-0">
                       <Phone className="w-5 h-5 text-workhoops-accent" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-gray-900">Teléfono/WhatsApp</h4>
-                      <p className="text-gray-600">Atención principal por email</p>
+                      <h4 className="font-semibold text-ink">Teléfono/WhatsApp</h4>
+                      <p className="text-ink-soft">Atención principal por email</p>
                     </div>
                   </div>
 
                   <div className="flex items-start space-x-4">
-                    <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <div className="w-12 h-12 bg-paper-deep flex items-center justify-center flex-shrink-0">
                       <MapPin className="w-5 h-5 text-workhoops-accent" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-gray-900">Ubicación</h4>
-                      <p className="text-gray-600">
+                      <h4 className="font-semibold text-ink">Ubicación</h4>
+                      <p className="text-ink-soft">
                         {SITE_CONTACT.locationLabel}<br/>
                         <span className="text-sm">(Trabajo remoto)</span>
                       </p>
@@ -308,45 +308,45 @@ export default function ContactoPage() {
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-gray-900 mb-4">
+                <h3 className="text-xl font-bold text-ink mb-4">
                   Horarios de atención
                 </h3>
                 
-                <div className="bg-white rounded-lg p-6 space-y-3">
+                <div className="bg-paper p-6 space-y-3">
                   {officeHours.map((schedule, index) => (
                     <div key={index} className="flex justify-between items-center">
-                      <span className="font-medium text-gray-900">{schedule.day}</span>
-                      <span className="text-gray-600">{schedule.hours}</span>
+                      <span className="font-medium text-ink">{schedule.day}</span>
+                      <span className="text-ink-soft">{schedule.hours}</span>
                     </div>
                   ))}
                 </div>
                 
-                <p className="text-sm text-gray-500 mt-4">
+                <p className="text-sm text-ink-soft mt-4">
                   * Los mensajes recibidos fuera del horario laboral serán respondidos 
                   el siguiente día hábil
                 </p>
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-gray-900 mb-4">
+                <h3 className="text-xl font-bold text-ink mb-4">
                   Preguntas frecuentes
                 </h3>
                 
                 <div className="space-y-3">
-                  <Link href="/recursos" className="block bg-white rounded-lg p-4 hover:bg-orange-50 transition-colors group">
-                    <h4 className="font-medium text-gray-900 group-hover:text-workhoops-accent">
+                  <Link href="/recursos" className="block bg-paper p-4 hover:bg-paper-deep transition-colors group">
+                    <h4 className="font-medium text-ink group-hover:text-workhoops-accent">
                       ¿Cómo creo mi perfil de jugador?
                     </h4>
-                    <p className="text-sm text-gray-600 mt-1">
+                    <p className="text-sm text-ink-soft mt-1">
                       Guía paso a paso en nuestros recursos →
                     </p>
                   </Link>
                   
-                  <Link href="/planes" className="block bg-white rounded-lg p-4 hover:bg-orange-50 transition-colors group">
-                    <h4 className="font-medium text-gray-900 group-hover:text-workhoops-accent">
+                  <Link href="/planes" className="block bg-paper p-4 hover:bg-paper-deep transition-colors group">
+                    <h4 className="font-medium text-ink group-hover:text-workhoops-accent">
                       ¿Qué planes tenéis disponibles?
                     </h4>
-                    <p className="text-sm text-gray-600 mt-1">
+                    <p className="text-sm text-ink-soft mt-1">
                       Ver todos los precios y funcionalidades →
                     </p>
                   </Link>
@@ -360,10 +360,10 @@ export default function ContactoPage() {
       {/* WhatsApp CTA */}
       <section className="py-16 bg-workhoops-accent">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
+          <h2 className="text-3xl lg:text-4xl font-bold text-paper mb-4">
             ¿Necesitas ayuda inmediata?
           </h2>
-          <p className="text-xl text-orange-100 mb-8">
+          <p className="text-xl text-paper mb-8">
             Escríbenos por WhatsApp y te responderemos al instante
           </p>
           <Button 

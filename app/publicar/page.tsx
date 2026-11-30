@@ -179,7 +179,7 @@ export default function PublicarPage() {
   // Check if user is logged in
   if (status === 'loading') {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-paper-deep flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-workhoops-accent" />
       </div>
     )
@@ -188,46 +188,46 @@ export default function PublicarPage() {
   // Check if user is club or agency (los visitantes aun no tienen rol)
   if (session && session.user.role !== 'club' && session.user.role !== 'agencia') {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-paper-deep">
         <Navbar />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           {/* Header */}
           <div className="mb-8 text-center">
-            <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+            <h1 className="text-3xl lg:text-4xl font-bold text-ink mb-4">
               Publicar una oportunidad
             </h1>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-ink-soft">
               Esta funcionalidad está disponible para Clubs y Agencias
             </p>
           </div>
 
           {/* Hero informativo */}
-          <Card className="mb-8 bg-gradient-to-br from-orange-50 to-white border-workhoops-accent/20">
+          <Card className="mb-8 bg-paper-deep border-workhoops-accent/20">
             <CardContent className="p-8">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
-                  <div className="inline-flex items-center space-x-2 bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium mb-4">
+                  <div className="inline-flex items-center space-x-2 bg-paper-deep text-hot-deep px-3 py-1 text-sm font-medium mb-4">
                     <Shield className="w-4 h-4" />
                     <span>Plan Club/Agencia</span>
                   </div>
-                  <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
+                  <h2 className="text-2xl lg:text-3xl font-bold text-ink mb-4">
                     Encuentra el talento perfecto para tu club
                   </h2>
-                  <p className="text-gray-600 mb-6">
+                  <p className="text-ink-soft mb-6">
                     Publica ofertas rápidamente, comparte tu página de club y conecta con
                     jugadores y entrenadores desde una sola herramienta.
                   </p>
                   <div className="flex flex-wrap gap-4">
-                    <div className="flex items-center space-x-2 text-sm text-gray-600">
-                      <CheckCircle2 className="w-5 h-5 text-green-500" />
+                    <div className="flex items-center space-x-2 text-sm text-ink-soft">
+                      <CheckCircle2 className="w-5 h-5 text-ink" />
                       <span>Base activa de talento</span>
                     </div>
-                    <div className="flex items-center space-x-2 text-sm text-gray-600">
-                      <CheckCircle2 className="w-5 h-5 text-green-500" />
+                    <div className="flex items-center space-x-2 text-sm text-ink-soft">
+                      <CheckCircle2 className="w-5 h-5 text-ink" />
                       <span>Publicación gratuita</span>
                     </div>
-                    <div className="flex items-center space-x-2 text-sm text-gray-600">
-                      <CheckCircle2 className="w-5 h-5 text-green-500" />
+                    <div className="flex items-center space-x-2 text-sm text-ink-soft">
+                      <CheckCircle2 className="w-5 h-5 text-ink" />
                       <span>Alcance nacional</span>
                     </div>
                   </div>
@@ -238,7 +238,7 @@ export default function PublicarPage() {
                     alt="Entrenador dirigiendo equipo"
                     width={960}
                     height={640}
-                    className="rounded-lg shadow-lg w-full h-64 object-cover"
+                    className="w-full h-64 object-cover"
                   />
                 </div>
               </div>
@@ -247,18 +247,18 @@ export default function PublicarPage() {
 
           {/* Beneficios */}
           <div className="mb-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
+            <h3 className="text-2xl font-bold text-ink mb-6 text-center">
               ¿Por qué publicar ofertas en WorkHoops?
             </h3>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {clubBenefits.map((benefit, index) => (
-                <Card key={index} className="hover:shadow-lg transition-shadow">
+                <Card key={index} className="hover: transition-shadow">
                   <CardContent className="p-6 text-center">
-                    <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-4 text-workhoops-accent">
+                    <div className="w-12 h-12 bg-paper-deep flex items-center justify-center mx-auto mb-4 text-workhoops-accent">
                       {benefit.icon}
                     </div>
-                    <h4 className="font-semibold text-gray-900 mb-2">{benefit.title}</h4>
-                    <p className="text-sm text-gray-600">{benefit.description}</p>
+                    <h4 className="font-semibold text-ink mb-2">{benefit.title}</h4>
+                    <p className="text-sm text-ink-soft">{benefit.description}</p>
                   </CardContent>
                 </Card>
               ))}
@@ -277,10 +277,10 @@ export default function PublicarPage() {
               <div className="grid md:grid-cols-2 gap-6">
                 {planFeatures.map((feature, index) => (
                   <div key={index} className="flex items-start space-x-3">
-                    <CheckCircle2 className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-ink mt-0.5 flex-shrink-0" />
                     <div>
-                      <h4 className="font-semibold text-gray-900">{feature.title}</h4>
-                      <p className="text-sm text-gray-600">{feature.description}</p>
+                      <h4 className="font-semibold text-ink">{feature.title}</h4>
+                      <p className="text-sm text-ink-soft">{feature.description}</p>
                     </div>
                   </div>
                 ))}
@@ -293,31 +293,31 @@ export default function PublicarPage() {
             <Card>
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-workhoops-accent mb-2">Scouting</div>
-                <p className="text-gray-600">Base activa de talento</p>
+                <p className="text-ink-soft">Base activa de talento</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-workhoops-accent mb-2">Match</div>
-                <p className="text-gray-600">Conexión club-jugador</p>
+                <p className="text-ink-soft">Conexión club-jugador</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-workhoops-accent mb-2">Rápido</div>
-                <p className="text-gray-600">Publicación inmediata</p>
+                <p className="text-ink-soft">Publicación inmediata</p>
               </CardContent>
             </Card>
           </div>
 
           {/* Notice Card */}
-          <Card className="bg-orange-50 border-workhoops-accent/30">
+          <Card className="bg-paper-deep border-workhoops-accent/30">
             <CardContent className="p-8 text-center">
               <Shield className="w-16 h-16 mx-auto mb-4 text-orange-500" />
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">
+              <h2 className="text-2xl font-bold text-ink mb-2">
                 Solo Clubs y Agencias pueden publicar
               </h2>
-              <p className="text-gray-600 mb-6">
+              <p className="text-ink-soft mb-6">
                 Tu cuenta actual es de tipo <strong>&quot;{session.user.role}&quot;</strong>. Solo los Clubs y Agencias pueden publicar ofertas.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -456,19 +456,19 @@ export default function PublicarPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">
           {isOnboarding ? (
-            <div className="mb-6 bg-green-50 border-2 border-green-300 rounded-xl p-5">
+            <div className="mb-6 bg-paper-deep border-2 border-ink p-5">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-6 h-6 text-green-600 mt-0.5 flex-shrink-0" />
+                <CheckCircle2 className="w-6 h-6 text-ink mt-0.5 flex-shrink-0" />
                 <div>
-                  <h3 className="font-bold text-green-900 text-lg">¡Perfil de club creado! 🎉</h3>
-                  <p className="text-green-800 mt-1">
+                  <h3 className="font-bold text-ink text-lg">¡Perfil de club creado! 🎉</h3>
+                  <p className="text-ink mt-1">
                     Ahora publica tu primera oferta para que los jugadores puedan encontrarte.
                     Sin una oferta activa, tu club no aparece en las búsquedas.
                   </p>
@@ -478,31 +478,31 @@ export default function PublicarPage() {
           ) : (
             <Link
               href="/"
-              className="inline-flex items-center text-sm text-gray-500 hover:text-workhoops-accent transition-colors mb-4"
+              className="inline-flex items-center text-sm text-ink-soft hover:text-workhoops-accent transition-colors mb-4"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Volver al inicio
             </Link>
           )}
 
-          <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl lg:text-4xl font-bold text-ink mb-4">
             Publicar una oportunidad
           </h1>
-          <p className="text-lg text-gray-600">
+          <p className="text-lg text-ink-soft">
             Encuentra el talento que necesitas para tu equipo u organización
           </p>
 
           {isGuest && (
-            <div className="mt-6 bg-orange-50 border-2 border-orange-200 rounded-xl p-5">
+            <div className="mt-6 bg-paper-deep border-2 border-ink p-5">
               <div className="flex items-start gap-3">
                 <FileText className="w-6 h-6 text-workhoops-accent mt-0.5 flex-shrink-0" />
                 <div>
-                  <h3 className="font-bold text-gray-900">Escribe tu oferta ahora, la cuenta después</h3>
-                  <p className="text-gray-700 mt-1 text-sm">
+                  <h3 className="font-bold text-ink">Escribe tu oferta ahora, la cuenta después</h3>
+                  <p className="text-ink mt-1 text-sm">
                     Rellena la oferta sin registrarte. Solo al publicarla te pediremos crear la cuenta
                     de club, y la guardamos mientras tanto para que no tengas que escribirla otra vez.
                   </p>
-                  <p className="text-gray-500 mt-2 text-sm">
+                  <p className="text-ink-soft mt-2 text-sm">
                     ¿Ya tienes cuenta?{' '}
                     <Link href="/auth/login?callbackUrl=%2Fpublicar" className="text-workhoops-accent font-medium hover:underline">
                       Inicia sesión
@@ -515,7 +515,7 @@ export default function PublicarPage() {
         </div>
 
         {/* Upsell Plans */}
-        <Card className="mb-8 border-workhoops-accent bg-orange-50">
+        <Card className="mb-8 border-workhoops-accent bg-paper-deep">
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
               <Shield className="w-5 h-5 text-workhoops-accent" />
@@ -530,12 +530,12 @@ export default function PublicarPage() {
               <div className="flex-1">
                 <Badge className="mb-2">Gratis</Badge>
                 <h3 className="font-medium">Publicación básica</h3>
-                <p className="text-sm text-gray-600">Aparece en listados generales</p>
+                <p className="text-sm text-ink-soft">Aparece en listados generales</p>
               </div>
-              <div className="flex-1 bg-white rounded-lg p-4 border-2 border-workhoops-accent">
+              <div className="flex-1 bg-paper p-4 border-2 border-workhoops-accent">
                 <Badge className="mb-2 bg-workhoops-accent">Destacado - {getPlanPriceLabel('destacado')}</Badge>
                 <h3 className="font-medium">Publicación destacada</h3>
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-ink-soft">
                   • Posición premium por 60 días<br/>
                   • Promoción en redes sociales<br/>
                   • Soporte prioritario
@@ -563,14 +563,14 @@ export default function PublicarPage() {
                   <div 
                     key={type.value}
                     onClick={() => handleInputChange('type', type.value)}
-                    className={`border-2 rounded-lg p-4 cursor-pointer transition-colors ${
+                    className={`border-2  p-4 cursor-pointer transition-colors ${
                       formData.type === type.value 
-                        ? 'border-workhoops-accent bg-orange-50' 
-                        : 'border-gray-200 hover:border-workhoops-accent hover:bg-orange-50'
+                        ? 'border-workhoops-accent bg-paper-deep' 
+                        : 'border-ink hover:border-workhoops-accent hover:bg-paper-deep'
                     }`}
                   >
                     <h3 className="font-medium mb-2">{type.label}</h3>
-                    <p className="text-sm text-gray-600">{type.description}</p>
+                    <p className="text-sm text-ink-soft">{type.description}</p>
                   </div>
                 ))}
               </div>
@@ -617,7 +617,7 @@ export default function PublicarPage() {
                 <div>
                   <Label htmlFor="city">Ciudad *</Label>
                   <div className="relative">
-                    <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                    <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-soft w-4 h-4" />
                     <Input 
                       id="city"
                       value={formData.city}
@@ -704,7 +704,7 @@ export default function PublicarPage() {
                 <div>
                   <Label htmlFor="deadline">Fecha límite de aplicación</Label>
                   <div className="relative">
-                    <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                    <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-soft w-4 h-4" />
                     <Input 
                       id="deadline"
                       value={formData.deadline}
@@ -718,7 +718,7 @@ export default function PublicarPage() {
                 <div>
                   <Label htmlFor="startDate">Fecha de inicio (opcional)</Label>
                   <div className="relative">
-                    <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                    <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-soft w-4 h-4" />
                     <Input 
                       id="startDate"
                       value={formData.startDate}
@@ -734,7 +734,7 @@ export default function PublicarPage() {
                 <div>
                   <Label htmlFor="remunerationMin">Remuneración mínima (€)</Label>
                   <div className="relative">
-                    <Euro className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                    <Euro className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-soft w-4 h-4" />
                     <Input 
                       id="remunerationMin"
                       value={formData.remunerationMin}
@@ -749,7 +749,7 @@ export default function PublicarPage() {
                 <div>
                   <Label htmlFor="remunerationMax">Remuneración máxima (€)</Label>
                   <div className="relative">
-                    <Euro className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                    <Euro className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-soft w-4 h-4" />
                     <Input 
                       id="remunerationMax"
                       value={formData.remunerationMax}
@@ -810,7 +810,7 @@ export default function PublicarPage() {
                   placeholder="https://www.miclub.es/aplica"
                   className="mt-1"
                 />
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-ink-soft mt-1">
                   Si prefieres que apliquen por tu web, añade el enlace aquí
                 </p>
               </div>
@@ -818,7 +818,7 @@ export default function PublicarPage() {
           </Card>
 
           {/* Botones de Publicación */}
-          <Card className="border-workhoops-accent/30 bg-orange-50/30">
+          <Card className="border-workhoops-accent/30 bg-paper-deep/30">
             <CardHeader>
               <CardTitle>Opciones de publicación</CardTitle>
               <CardDescription>
@@ -834,7 +834,7 @@ export default function PublicarPage() {
                       <div className="flex items-center justify-between mb-4">
                         <div>
                           <h3 className="font-bold text-xl">Tu Plan Premium</h3>
-                          <p className="text-sm text-gray-600 mt-1">
+                          <p className="text-sm text-ink-soft mt-1">
                             {remainingOpportunities > 0 
                               ? `Te quedan ${remainingOpportunities} de ${maxOpportunities} ofertas disponibles`
                               : 'Has usado todas tus ofertas disponibles'}
@@ -847,7 +847,7 @@ export default function PublicarPage() {
                       
                       {remainingOpportunities > 0 ? (
                         <>
-                          <ul className="space-y-2 mb-6 text-sm text-gray-600">
+                          <ul className="space-y-2 mb-6 text-sm text-ink-soft">
                             <li className="flex items-center">
                               <Shield className="w-4 h-4 mr-2 text-workhoops-accent" />
                               Visibilidad prioritaria
@@ -863,7 +863,7 @@ export default function PublicarPage() {
                           </ul>
                           <Button 
                             type="submit"
-                            className="w-full bg-workhoops-accent hover:bg-orange-600 text-lg py-6"
+                            className="w-full bg-workhoops-accent hover:bg-hot-deep text-lg py-6"
                             disabled={isSubmitting}
                           >
                             {isSubmitting ? 'Publicando...' : `Publicar Oferta (${remainingOpportunities} disponibles)`}
@@ -871,7 +871,7 @@ export default function PublicarPage() {
                         </>
                       ) : (
                         <div className="text-center py-4">
-                          <p className="text-gray-600 mb-4">
+                          <p className="text-ink-soft mb-4">
                             Has alcanzado el límite de ofertas de tu plan. Espera a que alguna expire o elimina una existente.
                           </p>
                           <Link href="/dashboard">
@@ -887,29 +887,29 @@ export default function PublicarPage() {
               ) : (
                 <div className="grid md:grid-cols-2 gap-4">
                   {/* Publicación Gratis */}
-                  <div className="border-2 rounded-lg p-6 bg-white">
+                  <div className="border-2 p-6 bg-paper">
                     <h3 className="font-bold text-xl mb-2">Publicación Gratis</h3>
-                    <div className="text-3xl font-bold text-gray-900 mb-4">
+                    <div className="text-3xl font-bold text-ink mb-4">
                       €0
-                      <span className="text-sm font-normal text-gray-600">/ 30 días</span>
+                      <span className="text-sm font-normal text-ink-soft">/ 30 días</span>
                     </div>
-                    <ul className="space-y-2 mb-6 text-sm text-gray-600">
+                    <ul className="space-y-2 mb-6 text-sm text-ink-soft">
                       <li className="flex items-center">
-                        <Shield className="w-4 h-4 mr-2 text-green-600" />
+                        <Shield className="w-4 h-4 mr-2 text-ink" />
                         Visibilidad estándar
                       </li>
                       <li className="flex items-center">
-                        <Shield className="w-4 h-4 mr-2 text-green-600" />
+                        <Shield className="w-4 h-4 mr-2 text-ink" />
                         Visible por 30 días
                       </li>
                       <li className="flex items-center">
-                        <Shield className="w-4 h-4 mr-2 text-green-600" />
+                        <Shield className="w-4 h-4 mr-2 text-ink" />
                         Solo 1 oferta activa
                       </li>
                     </ul>
                     {!isGuest && opportunitiesCount >= 1 ? (
                       <div className="text-center py-2">
-                        <p className="text-sm text-gray-600 mb-3">
+                        <p className="text-sm text-ink-soft mb-3">
                           Ya tienes una oferta publicada
                         </p>
                         <Link href="/planes">
@@ -934,7 +934,7 @@ export default function PublicarPage() {
                   </div>
 
                   {/* Publicación Destacada */}
-                  <div className="border-2 border-workhoops-accent rounded-lg p-6 bg-gradient-to-br from-orange-50 to-white relative overflow-hidden">
+                  <div className="border-2 border-workhoops-accent p-6 bg-paper-deep relative overflow-hidden">
                     <div className="absolute top-2 right-2">
                       <Badge className="bg-workhoops-accent">Recomendado</Badge>
                     </div>
@@ -944,9 +944,9 @@ export default function PublicarPage() {
                     </div>
                     <div className="text-3xl font-bold text-workhoops-accent mb-4">
                       €49,90
-                      <span className="text-sm font-normal text-gray-600">/ 60 días</span>
+                      <span className="text-sm font-normal text-ink-soft">/ 60 días</span>
                     </div>
-                    <ul className="space-y-2 mb-6 text-sm text-gray-600">
+                    <ul className="space-y-2 mb-6 text-sm text-ink-soft">
                       <li className="flex items-center">
                         <Shield className="w-4 h-4 mr-2 text-workhoops-accent" />
                         Visibilidad prioritaria
@@ -967,7 +967,7 @@ export default function PublicarPage() {
                     <Link href="/planes">
                       <Button 
                         type="button"
-                        className="w-full bg-workhoops-accent hover:bg-orange-600"
+                        className="w-full bg-workhoops-accent hover:bg-hot-deep"
                       >
                         Contratar Plan Destacado
                       </Button>
@@ -976,7 +976,7 @@ export default function PublicarPage() {
                 </div>
               )}
 
-              <div className="text-center text-xs text-gray-500 mt-4">
+              <div className="text-center text-xs text-ink-soft mt-4">
                 <p>
                   Al publicar aceptas nuestros{' '}
                   <Link href="/legal/terminos" className="text-workhoops-accent hover:underline">

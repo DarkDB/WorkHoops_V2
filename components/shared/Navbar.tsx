@@ -32,7 +32,7 @@ const NotificationBell = dynamic(
   () => import('@/components/shared/NotificationBell').then((m) => m.NotificationBell),
   {
     ssr: false,
-    loading: () => <div className="w-8 h-8 rounded-full bg-gray-100 animate-pulse" />
+    loading: () => <div className="w-8 h-8 bg-paper-deep animate-pulse" />
   }
 )
 
@@ -64,9 +64,7 @@ export function Navbar() {
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-2">
-              <span className="wh-display flex h-9 w-9 items-center justify-center bg-hot text-xl text-paper">
-                W
-              </span>
+              <img src="/brand/simbolo.svg" alt="" aria-hidden width={36} height={36} className="h-9 w-9" />
               <span className="wh-display text-2xl tracking-tight text-ink">WorkHoops</span>
             </Link>
           </div>
@@ -96,13 +94,13 @@ export function Navbar() {
 
             {/* Auth Section */}
             {status === 'loading' ? (
-              <div className="w-8 h-8 rounded-full bg-gray-200 animate-pulse" />
+              <div className="w-8 h-8 bg-paper-deep animate-pulse" />
             ) : session ? (
               <div className="flex items-center space-x-4">
                 {/* Admin Dashboard Button */}
                 {session.user.role === 'admin' && (
                   <Link href="/admin">
-                    <Button size="sm" variant="outline" className="border-red-500 text-red-600 hover:bg-red-50">
+                    <Button size="sm" variant="outline" className="border-red-500 text-hot-deep hover:bg-paper-deep">
                       <Shield className="w-4 h-4 mr-2" />
                       Admin
                     </Button>
@@ -125,7 +123,7 @@ export function Navbar() {
                 {/* User menu */}
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                    <Button variant="ghost" className="relative h-8 w-8">
                       <Avatar className="h-8 w-8">
                         <AvatarImage src={session.user.image || ''} alt={session.user.name || ''} />
                         <AvatarFallback>
@@ -204,7 +202,7 @@ export function Navbar() {
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem 
-                      className="cursor-pointer text-red-600 focus:text-red-600"
+                      className="cursor-pointer text-hot-deep focus:text-hot-deep"
                       onClick={handleSignOut}
                     >
                       <LogOut className="mr-2 h-4 w-4" />
@@ -220,11 +218,11 @@ export function Navbar() {
                 </Link>
                 <div className="flex flex-col items-center">
                   <Link href="/auth/register">
-                    <Button className="bg-workhoops-accent hover:bg-workhoops-accent-hover text-white font-semibold shadow-md">
+                    <Button className="bg-workhoops-accent hover:bg-workhoops-accent-hover text-paper font-semibold">
                       Registrarse
                     </Button>
                   </Link>
-                  <span className="text-[10px] text-gray-400 mt-0.5 leading-none">Es gratis</span>
+                  <span className="text-[10px] text-ink-soft mt-0.5 leading-none">Es gratis</span>
                 </div>
               </div>
             )}
@@ -266,7 +264,7 @@ export function Navbar() {
               ))}
               <Link
                 href="/contacto"
-                className="flex items-center space-x-2 px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
+                className="flex items-center space-x-2 px-3 py-2 text-base font-medium text-ink-soft hover:text-workhoops-accent"
                 onClick={() => setIsOpen(false)}
               >
                 <span>📞</span>
@@ -277,13 +275,13 @@ export function Navbar() {
                 {session ? (
                   <div className="space-y-2">
                     <div className="px-3 py-2">
-                      <p className="text-base font-medium text-gray-800">{session.user.name}</p>
-                      <p className="text-sm text-gray-500">{session.user.email}</p>
+                      <p className="text-base font-medium text-ink">{session.user.name}</p>
+                      <p className="text-sm text-ink-soft">{session.user.email}</p>
                     </div>
                     {session.user.role === 'admin' && (
                       <Link
                         href="/admin"
-                        className="block px-3 py-2 text-base font-medium text-red-600 hover:text-red-800 bg-red-50 rounded-lg mx-2"
+                        className="block px-3 py-2 text-base font-medium text-hot-deep hover:text-red-800 bg-paper-deep mx-2"
                         onClick={() => setIsOpen(false)}
                       >
                         🛡️ Panel de Administrador
@@ -291,7 +289,7 @@ export function Navbar() {
                     )}
                     <Link
                       href="/dashboard"
-                      className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
+                      className="block px-3 py-2 text-base font-medium text-ink-soft hover:text-workhoops-accent"
                       onClick={() => setIsOpen(false)}
                     >
                       Dashboard
@@ -299,7 +297,7 @@ export function Navbar() {
                     {isClubLike && (
                       <Link
                         href="/publicar"
-                        className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
+                        className="block px-3 py-2 text-base font-medium text-ink-soft hover:text-workhoops-accent"
                         onClick={() => setIsOpen(false)}
                       >
                         Publicar Oportunidad
@@ -308,7 +306,7 @@ export function Navbar() {
                     {isClubLike && (
                       <Link
                         href="/dashboard/shortlist"
-                        className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
+                        className="block px-3 py-2 text-base font-medium text-ink-soft hover:text-workhoops-accent"
                         onClick={() => setIsOpen(false)}
                       >
                         Shortlist
@@ -317,7 +315,7 @@ export function Navbar() {
                     {isClubLike && (
                       <Link
                         href="/dashboard/leads"
-                        className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
+                        className="block px-3 py-2 text-base font-medium text-ink-soft hover:text-workhoops-accent"
                         onClick={() => setIsOpen(false)}
                       >
                         Jugadores interesados
@@ -326,7 +324,7 @@ export function Navbar() {
                     {(isPlayer || isCoach) && (
                       <Link
                         href="/dashboard/applications"
-                        className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
+                        className="block px-3 py-2 text-base font-medium text-ink-soft hover:text-workhoops-accent"
                         onClick={() => setIsOpen(false)}
                       >
                         {isCoach ? 'Mis procesos' : 'Mis aplicaciones'}
@@ -335,7 +333,7 @@ export function Navbar() {
                     {(isPlayer || isCoach) && (
                       <Link
                         href="/dashboard/favorites"
-                        className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
+                        className="block px-3 py-2 text-base font-medium text-ink-soft hover:text-workhoops-accent"
                         onClick={() => setIsOpen(false)}
                       >
                         {isCoach ? 'Guardadas' : 'Favoritos'}
@@ -344,7 +342,7 @@ export function Navbar() {
                     {(isPlayer || isCoach) && (
                       <Link
                         href="/profile/complete"
-                        className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
+                        className="block px-3 py-2 text-base font-medium text-ink-soft hover:text-workhoops-accent"
                         onClick={() => setIsOpen(false)}
                       >
                         Perfil profesional
@@ -352,14 +350,14 @@ export function Navbar() {
                     )}
                     <Link
                       href="/dashboard/notifications"
-                      className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
+                      className="block px-3 py-2 text-base font-medium text-ink-soft hover:text-workhoops-accent"
                       onClick={() => setIsOpen(false)}
                     >
                       Preferencias de email
                     </Link>
                     <button
                       onClick={handleSignOut}
-                      className="block w-full text-left px-3 py-2 text-base font-medium text-red-600 hover:text-red-800"
+                      className="block w-full text-left px-3 py-2 text-base font-medium text-hot-deep hover:text-red-800"
                     >
                       Cerrar sesión
                     </button>
@@ -368,14 +366,14 @@ export function Navbar() {
                   <div className="space-y-2">
                     <Link
                       href="/auth/login"
-                      className="block px-3 py-2 text-base font-medium text-gray-600 hover:text-workhoops-accent"
+                      className="block px-3 py-2 text-base font-medium text-ink-soft hover:text-workhoops-accent"
                       onClick={() => setIsOpen(false)}
                     >
                       Iniciar sesión
                     </Link>
                     <Link
                       href="/auth/register"
-                      className="block px-3 py-2 text-base font-medium bg-workhoops-accent text-white rounded-md mx-3"
+                      className="block px-3 py-2 text-base font-medium bg-workhoops-accent text-paper mx-3"
                       onClick={() => setIsOpen(false)}
                     >
                       Registrarse

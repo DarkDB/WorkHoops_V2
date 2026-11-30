@@ -229,7 +229,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
   const clubLocation = clubProfile ? getLocationLabel(clubProfile.city, null) : null
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
@@ -242,12 +242,12 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
           </Link>
         </div>
 
-        <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white px-5 py-7 shadow-sm sm:px-8 sm:py-9">
+        <section className="relative overflow-hidden border border-slate-200 bg-paper px-5 py-7 sm:px-8 sm:py-9">
           <div className="absolute inset-x-0 top-0 h-1 bg-workhoops-accent" />
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
             <div className="max-w-3xl">
               <div className="mb-4 flex flex-wrap gap-2">
-                <Badge className="bg-slate-900 text-white hover:bg-slate-900">{getTypeLabel(opportunity.type)}</Badge>
+                <Badge className="bg-slate-900 text-paper hover:bg-slate-900">{getTypeLabel(opportunity.type)}</Badge>
                 {opportunity.verified && (
                   <Badge className="border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-50">
                     <CheckCircle className="mr-1 h-3.5 w-3.5" />
@@ -255,7 +255,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
                   </Badge>
                 )}
                 {isExpired ? (
-                  <Badge className="border-red-200 bg-red-50 text-red-800 hover:bg-red-50">
+                  <Badge className="border-hot-deep bg-paper-deep text-red-800 hover:bg-paper-deep">
                     <Clock className="mr-1 h-3.5 w-3.5" />
                     Plazo cerrado
                   </Badge>
@@ -271,28 +271,28 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
               </h1>
 
               <div className="mt-5 flex flex-wrap gap-2.5 text-sm">
-                <Badge variant="outline" className="gap-1.5 rounded-full border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-700">
+                <Badge variant="outline" className="gap-1.5 border-slate-200 bg-paper-deep px-3 py-1.5 text-slate-700">
                   <MapPin className="h-3.5 w-3.5 text-workhoops-accent" />
                   {location}
                 </Badge>
-                <Badge variant="outline" className="gap-1.5 rounded-full border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-700">
+                <Badge variant="outline" className="gap-1.5 border-slate-200 bg-paper-deep px-3 py-1.5 text-slate-700">
                   <Trophy className="h-3.5 w-3.5 text-workhoops-accent" />
                   {getLevelLabel(opportunity.level)}
                 </Badge>
                 {publicPositionSummary && (
-                  <Badge variant="outline" className="gap-1.5 rounded-full border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-700">
+                  <Badge variant="outline" className="gap-1.5 border-slate-200 bg-paper-deep px-3 py-1.5 text-slate-700">
                     <Users className="h-3.5 w-3.5 text-workhoops-accent" />
                     {publicPositionSummary}
                   </Badge>
                 )}
-                <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50 px-3 py-1.5 capitalize text-slate-700">
+                <Badge variant="outline" className="border-slate-200 bg-paper-deep px-3 py-1.5 capitalize text-slate-700">
                   {opportunity.modality}
                 </Badge>
               </div>
 
               <p className="mt-5 text-sm font-medium text-slate-600">
                 {isAuthenticated ? clubName || 'Club de baloncesto' : 'Club de baloncesto'}
-                {clubVerified && isAuthenticated && <CheckCircle className="ml-1 inline h-4 w-4 text-blue-600" />}
+                {clubVerified && isAuthenticated && <CheckCircle className="ml-1 inline h-4 w-4 text-official" />}
               </p>
             </div>
 
@@ -311,7 +311,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
         <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1.9fr)_minmax(280px,0.9fr)] lg:items-start">
           <aside className="order-1 space-y-5 lg:order-2 lg:sticky lg:top-24">
             {isAuthenticated ? (
-              <Card className="border-slate-200 shadow-sm">
+              <Card className="border-slate-200">
                 <CardContent className="p-6">
                   <p className="text-sm font-semibold text-workhoops-accent">Candidatura</p>
                   <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-950">¿Te interesa esta oportunidad?</h2>
@@ -335,7 +335,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
               <RegistrationGate slug={params.slug} />
             )}
 
-            <Card className="border-slate-200 shadow-sm">
+            <Card className="border-slate-200">
               <CardContent className="p-6">
                 <h2 className="text-base font-bold text-slate-950">Resumen de la oportunidad</h2>
                 <dl className="mt-5 space-y-4 text-sm">
@@ -383,7 +383,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
             </Card>
 
             {isAuthenticated && (
-              <Card className="border-slate-200 shadow-sm">
+              <Card className="border-slate-200">
                 <CardContent className="p-6">
                   <h2 className="text-base font-bold text-slate-950">Contacto</h2>
                   <div className="mt-4 space-y-3 text-sm">
@@ -404,7 +404,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
           </aside>
 
           <div className="order-2 space-y-7 lg:order-1">
-            <section className="rounded-2xl border border-slate-200 bg-white px-5 py-6 shadow-sm sm:px-7 sm:py-7">
+            <section className="border border-slate-200 bg-paper px-5 py-6 sm:px-7 sm:py-7">
               <h2 className="text-xl font-bold tracking-tight text-slate-950">Sobre la oportunidad</h2>
               {!isAuthenticated ? (
                 <div className="mt-4 space-y-4 text-[15px] leading-7 text-slate-700">
@@ -414,12 +414,12 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
                       : 'Oportunidad real de baloncesto en un proyecto competitivo.'}
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl bg-slate-50 p-4">
+                    <div className="bg-paper-deep p-4">
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Ubicación</p>
                       <p className="mt-1 font-medium text-slate-900">{location}</p>
                     </div>
                     {publicPositionSummary && (
-                      <div className="rounded-xl bg-slate-50 p-4">
+                      <div className="bg-paper-deep p-4">
                         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Posición</p>
                         <p className="mt-1 font-medium text-slate-900">{publicPositionSummary}</p>
                       </div>
@@ -438,12 +438,12 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
             </section>
 
             {isAuthenticated && profileTags.length > 0 && (
-              <section className="rounded-2xl border border-slate-200 bg-white px-5 py-6 shadow-sm sm:px-7 sm:py-7">
+              <section className="border border-slate-200 bg-paper px-5 py-6 sm:px-7 sm:py-7">
                 <h2 className="text-xl font-bold tracking-tight text-slate-950">Perfil que buscamos</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600">Requisitos y preferencias indicados por el club.</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {profileTags.map((tag) => (
-                    <Badge key={tag} variant="outline" className="rounded-full border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">
+                    <Badge key={tag} variant="outline" className="border-slate-200 bg-paper-deep px-3 py-1.5 text-sm font-medium text-slate-700">
                       <CheckCircle className="mr-1.5 h-3.5 w-3.5 text-workhoops-accent" />
                       {tag}
                     </Badge>
@@ -453,11 +453,11 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
             )}
 
             {isAuthenticated && benefitItems.length > 0 && (
-              <section className="rounded-2xl border border-slate-200 bg-white px-5 py-6 shadow-sm sm:px-7 sm:py-7">
+              <section className="border border-slate-200 bg-paper px-5 py-6 sm:px-7 sm:py-7">
                 <h2 className="text-xl font-bold tracking-tight text-slate-950">Lo que ofrece el club</h2>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   {benefitItems.map((benefit) => (
-                    <div key={benefit} className="flex gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4">
+                    <div key={benefit} className="flex gap-3 border border-slate-100 bg-paper-deep p-4">
                       <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-workhoops-accent" />
                       <p className="text-sm leading-6 text-slate-700">{benefit}</p>
                     </div>
@@ -467,20 +467,20 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
             )}
 
             {isAuthenticated && clubName && (
-              <section className="rounded-2xl border border-slate-200 bg-white px-5 py-6 shadow-sm sm:px-7 sm:py-7">
+              <section className="border border-slate-200 bg-paper px-5 py-6 sm:px-7 sm:py-7">
                 <h2 className="text-xl font-bold tracking-tight text-slate-950">Sobre el club</h2>
                 <div className="mt-5 flex items-start gap-4">
                   {clubLogo ? (
-                    <img src={clubLogo} alt={clubName} className="h-14 w-14 rounded-xl object-cover" />
+                    <img src={clubLogo} alt={clubName} className="h-14 w-14 object-cover" />
                   ) : (
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-slate-100 text-slate-500">
                       <Trophy className="h-6 w-6" />
                     </div>
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-semibold text-slate-950">{clubName}</h3>
-                      {clubVerified && <CheckCircle className="h-4 w-4 text-blue-600" />}
+                      {clubVerified && <CheckCircle className="h-4 w-4 text-official" />}
                     </div>
                     {clubLocation && <p className="mt-1 text-sm text-slate-600">{clubLocation}</p>}
                     {opportunity.organization?.description && <p className="mt-3 text-sm leading-6 text-slate-600">{opportunity.organization.description}</p>}
