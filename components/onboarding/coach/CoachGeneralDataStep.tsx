@@ -28,14 +28,14 @@ export default function CoachGeneralDataStep({ formData, updateFormData }: Coach
 
   return (
     <div className="space-y-6">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-800">
+      <div className="bg-paper-deep border border-official p-4">
+        <p className="text-sm text-official">
           <strong>Paso 1 de 6:</strong> Datos generales - Información básica de identificación
         </p>
       </div>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Información Personal</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Información Personal</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <Label htmlFor="fullName">Nombre completo *</Label>
@@ -89,7 +89,7 @@ export default function CoachGeneralDataStep({ formData, updateFormData }: Coach
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Idiomas</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Idiomas</h3>
         <div className="space-y-2">
           {availableLanguages.map((lang) => (
             <div key={lang} className="flex items-center space-x-2">
@@ -107,7 +107,7 @@ export default function CoachGeneralDataStep({ formData, updateFormData }: Coach
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Experiencia y Nivel</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Experiencia y Nivel</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <Label htmlFor="currentLevel">Nivel actual de entrenamiento</Label>
@@ -162,7 +162,7 @@ export default function CoachGeneralDataStep({ formData, updateFormData }: Coach
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Disponibilidad</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Disponibilidad</h3>
         <div className="flex items-center space-x-2">
           <Checkbox
             id="willingToRelocate"

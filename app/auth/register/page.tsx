@@ -53,11 +53,11 @@ function ProgressIndicator({ step }: { step: number }) {
   return (
     <div className="flex flex-col items-center space-y-1 mb-6">
       <div className="flex items-center space-x-2">
-        <div className={`w-3 h-3 rounded-full ${step === 1 ? 'bg-workhoops-accent' : 'bg-gray-300'}`} />
-        <div className={`w-16 h-0.5 ${step === 2 ? 'bg-workhoops-accent' : 'bg-gray-200'}`} />
-        <div className={`w-3 h-3 rounded-full ${step === 2 ? 'bg-workhoops-accent' : 'bg-gray-300'}`} />
+        <div className={`w-3 h-3  ${step === 1 ? 'bg-workhoops-accent' : 'bg-gray-300'}`} />
+        <div className={`w-16 h-0.5 ${step === 2 ? 'bg-workhoops-accent' : 'bg-paper-deep'}`} />
+        <div className={`w-3 h-3  ${step === 2 ? 'bg-workhoops-accent' : 'bg-gray-300'}`} />
       </div>
-      <span className="text-xs text-gray-400">Paso {step} de 2</span>
+      <span className="text-xs text-ink-soft">Paso {step} de 2</span>
     </div>
   )
 }
@@ -172,7 +172,7 @@ function RegisterContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       <div className="flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -181,7 +181,7 @@ function RegisterContent() {
           <div>
             <button
               onClick={step === 2 ? () => { setStep(1); setError('') } : undefined}
-              className="inline-flex items-center text-sm text-gray-500 hover:text-workhoops-accent transition-colors cursor-pointer"
+              className="inline-flex items-center text-sm text-ink-soft hover:text-workhoops-accent transition-colors cursor-pointer"
             >
               {step === 2 ? (
                 <>
@@ -189,7 +189,7 @@ function RegisterContent() {
                   Paso anterior
                 </>
               ) : (
-                <Link href="/" className="inline-flex items-center text-sm text-gray-500 hover:text-workhoops-accent">
+                <Link href="/" className="inline-flex items-center text-sm text-ink-soft hover:text-workhoops-accent">
                   <ArrowLeft className="w-4 h-4 mr-1" />
                   Volver al inicio
                 </Link>
@@ -197,19 +197,19 @@ function RegisterContent() {
             </button>
           </div>
 
-          <Card className="shadow-xl">
+          <Card className="">
             <CardHeader className="pb-2 pt-6 px-6">
               <ProgressIndicator step={step} />
 
               {step === 1 ? (
                 <div className="text-center space-y-1">
                   <h1 className="text-2xl font-bold text-workhoops-primary">Únete a WorkHoops</h1>
-                  <p className="text-sm text-gray-500">Crea tu perfil gratis y deja que los clubes te encuentren</p>
+                  <p className="text-sm text-ink-soft">Crea tu perfil gratis y deja que los clubes te encuentren</p>
                 </div>
               ) : (
                 <div className="text-center space-y-1">
                   <h1 className="text-2xl font-bold text-workhoops-primary">Cuéntanos sobre ti</h1>
-                  <p className="text-sm text-gray-500">Para mostrarte las oportunidades más relevantes</p>
+                  <p className="text-sm text-ink-soft">Para mostrarte las oportunidades más relevantes</p>
                 </div>
               )}
             </CardHeader>
@@ -229,7 +229,7 @@ function RegisterContent() {
                     variant="outline"
                     onClick={handleGoogleRegister}
                     disabled={isLoading}
-                    className="w-full flex items-center justify-center gap-3 border-gray-300 bg-white hover:bg-gray-50 text-gray-700 font-medium py-5 text-base shadow-sm"
+                    className="w-full flex items-center justify-center gap-3 border-ink bg-paper hover:bg-paper-deep text-ink font-medium py-5 text-base"
                   >
                     <GoogleIcon />
                     Continuar con Google
@@ -238,10 +238,10 @@ function RegisterContent() {
                   {/* Separador */}
                   {!organizationRoleFromUrl && <div className="relative">
                     <div className="absolute inset-0 flex items-center">
-                      <span className="w-full border-t border-gray-200" />
+                      <span className="w-full border-t border-ink" />
                     </div>
                     <div className="relative flex justify-center text-xs">
-                      <span className="bg-white px-3 text-gray-400">o continúa con email</span>
+                      <span className="bg-paper px-3 text-ink-soft">o continúa con email</span>
                     </div>
                   </div>}
 
@@ -250,7 +250,7 @@ function RegisterContent() {
                     <div className="space-y-1.5">
                       <Label htmlFor="email">Email</Label>
                       <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft w-4 h-4" />
                         <Input
                           id="email"
                           type="email"
@@ -269,7 +269,7 @@ function RegisterContent() {
                     </Button>
                   </form>
 
-                  <p className="text-center text-xs text-gray-400">
+                  <p className="text-center text-xs text-ink-soft">
                     Gratis para siempre · Sin tarjeta de crédito · 30 segundos
                   </p>
                 </>
@@ -281,7 +281,7 @@ function RegisterContent() {
                   <div className="space-y-1.5">
                     <Label htmlFor="name">¿Cómo te llaman en la pista?</Label>
                     <div className="relative">
-                      <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                      <User className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft w-4 h-4" />
                       <Input
                         id="name"
                         type="text"
@@ -299,7 +299,7 @@ function RegisterContent() {
                   <div className="space-y-1.5">
                     <Label htmlFor="password">Contraseña</Label>
                     <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft w-4 h-4" />
                       <Input
                         id="password"
                         type={showPassword ? 'text' : 'password'}
@@ -312,7 +312,7 @@ function RegisterContent() {
                       <button
                         type="button"
                         onClick={() => setShowPassword(v => !v)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink-soft"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -328,15 +328,15 @@ function RegisterContent() {
                           key={role.value}
                           type="button"
                           onClick={() => handleInputChange('role', role.value)}
-                          className={`flex flex-col items-start p-3 rounded-lg border-2 text-left transition-all ${
+                          className={`flex flex-col items-start p-3  border-2 text-left transition-all ${
                             formData.role === role.value
-                              ? 'border-workhoops-accent bg-orange-50'
-                              : 'border-gray-200 hover:border-gray-300 bg-white'
+                              ? 'border-workhoops-accent bg-paper-deep'
+                              : 'border-ink hover:border-ink bg-paper'
                           }`}
                         >
                           <span className="text-2xl mb-1">{role.emoji}</span>
                           <span className="font-semibold text-sm text-workhoops-primary">{role.label}</span>
-                          <span className="text-xs text-gray-500">{role.sublabel}</span>
+                          <span className="text-xs text-ink-soft">{role.sublabel}</span>
                         </button>
                       ))}
                     </div>
@@ -355,7 +355,7 @@ function RegisterContent() {
             </CardContent>
 
             <CardFooter className="flex flex-col space-y-2 px-6 pb-6">
-              <div className="text-sm text-center text-gray-600">
+              <div className="text-sm text-center text-ink-soft">
                 ¿Ya tienes cuenta?{' '}
                 <Link href="/auth/login" className="text-workhoops-accent hover:underline font-medium">
                   Entra aquí →
@@ -364,7 +364,7 @@ function RegisterContent() {
             </CardFooter>
           </Card>
 
-          <div className="text-center text-xs text-gray-400">
+          <div className="text-center text-xs text-ink-soft">
             Al registrarte, aceptas nuestros{' '}
             <Link href="/legal/terminos" className="hover:underline">Términos de Servicio</Link>
             {' '}y{' '}

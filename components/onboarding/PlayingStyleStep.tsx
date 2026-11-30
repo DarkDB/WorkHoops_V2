@@ -94,20 +94,20 @@ export default function PlayingStyleStep({ formData, updateFormData }: PlayingSt
     <div className="space-y-6">
       {/* Estilo de Juego */}
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">
+        <h3 className="text-lg font-semibold mb-4 text-ink">
           Estilo de Juego
         </h3>
-        <p className="text-sm text-gray-600 mb-4">
+        <p className="text-sm text-ink-soft mb-4">
           Selecciona uno o varios estilos que te definan (máximo 3)
         </p>
         <div className="grid md:grid-cols-2 gap-3">
           {playingStyles.map((style) => (
             <div
               key={style.value}
-              className={`border rounded-lg p-3 cursor-pointer transition-colors ${
+              className={`border  p-3 cursor-pointer transition-colors ${
                 (formData.playingStyle || []).includes(style.value)
-                  ? 'border-workhoops-accent bg-orange-50'
-                  : 'border-gray-200 hover:border-gray-300'
+                  ? 'border-workhoops-accent bg-paper-deep'
+                  : 'border-ink hover:border-ink'
               }`}
               onClick={() => toggleStyle(style.value)}
             >
@@ -118,7 +118,7 @@ export default function PlayingStyleStep({ formData, updateFormData }: PlayingSt
                 />
                 <div>
                   <p className="font-medium text-sm">{style.label}</p>
-                  <p className="text-xs text-gray-500">{style.description}</p>
+                  <p className="text-xs text-ink-soft">{style.description}</p>
                 </div>
               </div>
             </div>
@@ -128,7 +128,7 @@ export default function PlayingStyleStep({ formData, updateFormData }: PlayingSt
 
       {/* Biografía */}
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">
+        <h3 className="text-lg font-semibold mb-4 text-ink">
           Biografía / Presentación
         </h3>
         <Textarea
@@ -138,15 +138,15 @@ export default function PlayingStyleStep({ formData, updateFormData }: PlayingSt
           rows={4}
           maxLength={500}
         />
-        <p className="text-xs text-gray-500 mt-2">
+        <p className="text-xs text-ink-soft mt-2">
           {formData.bio?.length || 0} / 500 caracteres
         </p>
       </Card>
 
       {/* Aspectos Complementarios */}
       <Card className="p-6">
-        <h3 className="text-lg font-semibold text-gray-900">Preferencias para encontrar equipo</h3>
-        <p className="mt-1 text-sm text-gray-600">
+        <h3 className="text-lg font-semibold text-ink">Preferencias para encontrar equipo</h3>
+        <p className="mt-1 text-sm text-ink-soft">
           Opcional. Ayuda a los clubes a entender qué oportunidades pueden encajar contigo.
         </p>
         <div className="mt-5 space-y-5">
@@ -199,7 +199,7 @@ export default function PlayingStyleStep({ formData, updateFormData }: PlayingSt
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">
+        <h3 className="text-lg font-semibold mb-4 text-ink">
           Información Adicional
         </h3>
         <div className="space-y-4">
@@ -343,7 +343,7 @@ export default function PlayingStyleStep({ formData, updateFormData }: PlayingSt
               placeholder="Si has tenido lesiones significativas, menciónalo aquí..."
               rows={2}
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-ink-soft mt-1">
               Esta información es opcional y confidencial
             </p>
           </div>

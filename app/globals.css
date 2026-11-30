@@ -136,6 +136,16 @@ body {
   font-feature-settings: 'tnum' 1;
 }
 
+/* El titulo de cada pagina habla con la voz de cartel, sin tener que marcarlo
+   uno a uno en cada plantilla. */
+h1 {
+  font-family: 'Big Shoulders Display', 'Archivo Narrow', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
 /* Las cifras son datos: siempre tabulares, nunca saltan al cambiar */
 .wh-figures {
   font-variant-numeric: tabular-nums;

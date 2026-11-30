@@ -29,25 +29,23 @@ export function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-1">
             <div className="flex items-center space-x-2 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center bg-hot">
-                <span className="wh-display text-xl text-paper">W</span>
-              </div>
+              <img src="/brand/simbolo.svg" alt="" aria-hidden width={36} height={36} className="h-9 w-9" />
               <span className="wh-display text-2xl text-paper">WorkHoops</span>
             </div>
             <p className="text-gray-300 text-sm mb-4 leading-relaxed">
               Herramienta de reclutamiento para clubes que quieren descubrir talento y gestionar oportunidades dentro del baloncesto.
             </p>
             <div className="flex space-x-4">
-              <Link href="#" className="text-gray-500 hover:text-workhoops-accent transition-colors">
+              <Link href="#" className="text-ink-soft hover:text-workhoops-accent transition-colors">
                 <Twitter className="w-5 h-5" />
               </Link>
-              <Link href="#" className="text-gray-500 hover:text-workhoops-accent transition-colors">
+              <Link href="#" className="text-ink-soft hover:text-workhoops-accent transition-colors">
                 <Instagram className="w-5 h-5" />
               </Link>
-              <Link href="#" className="text-gray-500 hover:text-workhoops-accent transition-colors">
+              <Link href="#" className="text-ink-soft hover:text-workhoops-accent transition-colors">
                 <Linkedin className="w-5 h-5" />
               </Link>
-              <Link href="#" className="text-gray-500 hover:text-workhoops-accent transition-colors">
+              <Link href="#" className="text-ink-soft hover:text-workhoops-accent transition-colors">
                 <Youtube className="w-5 h-5" />
               </Link>
             </div>
@@ -83,13 +81,13 @@ export function Footer() {
         </div>
 
         {/* Contact Info */}
-        <div className="mt-12 pt-8 border-t border-gray-200">
+        <div className="mt-12 pt-8 border-t border-ink">
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             <div className="flex items-start space-x-3">
               <Mail className="w-5 h-5 text-workhoops-accent mt-0.5" />
               <div>
-                <p className="font-medium text-gray-900 text-sm">Email</p>
-                <Link href={`mailto:${SITE_CONTACT.email}`} className="text-gray-600 text-sm hover:text-workhoops-accent">
+                <p className="font-medium text-ink text-sm">Email</p>
+                <Link href={`mailto:${SITE_CONTACT.email}`} className="text-ink-soft text-sm hover:text-workhoops-accent">
                   {SITE_CONTACT.email}
                 </Link>
               </div>
@@ -98,8 +96,8 @@ export function Footer() {
             <div className="flex items-start space-x-3">
               <MapPin className="w-5 h-5 text-workhoops-accent mt-0.5" />
               <div>
-                <p className="font-medium text-gray-900 text-sm">Oficina</p>
-                <p className="text-gray-600 text-sm">{SITE_CONTACT.locationLabel}</p>
+                <p className="font-medium text-ink text-sm">Oficina</p>
+                <p className="text-ink-soft text-sm">{SITE_CONTACT.locationLabel}</p>
               </div>
             </div>
           </div>
@@ -108,43 +106,43 @@ export function Footer() {
         {/* Trust Badges */}
         <div className="mt-8 pt-8 border-t border-gray-700">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg">
+            <div className="flex items-center space-x-3 p-4 bg-gray-800/50">
               <div className="flex-shrink-0">
-                <Shield className="w-6 h-6 text-green-500" />
+                <Shield className="w-6 h-6 text-ink" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-white">Ofertas Verificadas</p>
-                <p className="text-xs text-gray-400">Revisión manual</p>
+                <p className="text-xs font-semibold text-paper">Ofertas Verificadas</p>
+                <p className="text-xs text-ink-soft">Revisión manual</p>
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg">
+            <div className="flex items-center space-x-3 p-4 bg-gray-800/50">
               <div className="flex-shrink-0">
                 <Lock className="w-6 h-6 text-blue-500" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-white">Datos Seguros</p>
-                <p className="text-xs text-gray-400">RGPD compliant</p>
+                <p className="text-xs font-semibold text-paper">Datos Seguros</p>
+                <p className="text-xs text-ink-soft">RGPD compliant</p>
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg">
+            <div className="flex items-center space-x-3 p-4 bg-gray-800/50">
               <div className="flex-shrink-0">
                 <CheckCircle className="w-6 h-6 text-orange-500" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-white">Controles básicos</p>
-                <p className="text-xs text-gray-400">Revisión manual inicial</p>
+                <p className="text-xs font-semibold text-paper">Controles básicos</p>
+                <p className="text-xs text-ink-soft">Revisión manual inicial</p>
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg">
+            <div className="flex items-center space-x-3 p-4 bg-gray-800/50">
               <div className="flex-shrink-0">
                 <Award className="w-6 h-6 text-yellow-500" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-white">Gratis para Jugadores</p>
-                <p className="text-xs text-gray-400">Sin comisiones</p>
+                <p className="text-xs font-semibold text-paper">Gratis para Jugadores</p>
+                <p className="text-xs text-ink-soft">Sin comisiones</p>
               </div>
             </div>
           </div>
@@ -153,11 +151,11 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-gray-700 mt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="text-sm text-gray-400">
+            <div className="text-sm text-ink-soft">
               © 2026 WorkHoops. Todos los derechos reservados.
             </div>
             
-            <div className="flex flex-wrap items-center space-x-6 text-sm text-gray-400">
+            <div className="flex flex-wrap items-center space-x-6 text-sm text-ink-soft">
               <span>🇪🇸 Español</span>
               <Link href="?lang=cat" className="hover:text-workhoops-accent">
                 Català
@@ -168,9 +166,9 @@ export function Footer() {
           </div>
 
           {/* Legal Notice */}
-          <div className="mt-6 pt-6 border-t border-gray-100">
-            <div className="bg-gray-800 p-4 rounded-lg">
-              <p className="text-xs text-gray-400 leading-relaxed">
+          <div className="mt-6 pt-6 border-t border-ink/15">
+            <div className="bg-gray-800 p-4">
+              <p className="text-xs text-ink-soft leading-relaxed">
                 <strong>Aviso legal:</strong> WorkHoops actúa como intermediario de difusión entre profesionales 
                 del baloncesto y organizaciones. Verificamos ofertas a nivel razonable mediante revisión manual, 
                 pero el organizador es el responsable final de su contenido, veracidad y cumplimiento de la 

@@ -37,7 +37,7 @@ export function CookieBanner() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 p-2 sm:p-4">
-      <Card className="max-w-4xl mx-auto shadow-2xl border-2">
+      <Card className="max-w-4xl mx-auto border-2">
         <div className="p-4 sm:p-6">
           {!showSettings ? (
             /* Basic Banner — compacto en movil para no tapar el contenido */
@@ -45,10 +45,10 @@ export function CookieBanner() {
               <div className="flex items-start space-x-3 flex-1">
                 <Cookie className="w-5 h-5 sm:w-6 sm:h-6 text-workhoops-accent flex-shrink-0 mt-0.5" />
                 <div className="flex-1">
-                  <h3 className="font-semibold text-gray-900 text-sm sm:text-base mb-1 sm:mb-2">
+                  <h3 className="font-semibold text-ink text-sm sm:text-base mb-1 sm:mb-2">
                     🍪 Respetamos tu privacidad
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">
                     <span className="hidden sm:inline">
                       Utilizamos cookies esenciales para el funcionamiento del sitio y cookies opcionales
                       para mejorar tu experiencia. Puedes elegir qué tipos de cookies aceptar.
@@ -64,7 +64,7 @@ export function CookieBanner() {
                     <button
                       type="button"
                       onClick={() => setShowSettings(true)}
-                      className="text-gray-500 text-xs sm:text-sm hover:underline lg:hidden"
+                      className="text-ink-soft text-xs sm:text-sm hover:underline lg:hidden"
                     >
                       Configurar
                     </button>
@@ -93,7 +93,7 @@ export function CookieBanner() {
                 <Button
                   size="sm"
                   onClick={acceptAll}
-                  className="flex-1 lg:flex-none bg-workhoops-accent hover:bg-orange-600"
+                  className="flex-1 lg:flex-none bg-workhoops-accent hover:bg-hot-deep"
                 >
                   Aceptar todas
                 </Button>
@@ -103,7 +103,7 @@ export function CookieBanner() {
             /* Settings Panel */
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-gray-900">
+                <h3 className="text-lg font-semibold text-ink">
                   Configuración de cookies
                 </h3>
                 <Button 
@@ -116,22 +116,22 @@ export function CookieBanner() {
               </div>
 
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-4 bg-paper-deep">
                   <div className="flex-1">
-                    <h4 className="font-medium text-gray-900">Cookies necesarias</h4>
-                    <p className="text-sm text-gray-600">
+                    <h4 className="font-medium text-ink">Cookies necesarias</h4>
+                    <p className="text-sm text-ink-soft">
                       Esenciales para el funcionamiento del sitio web. No se pueden desactivar.
                     </p>
                   </div>
-                  <div className="bg-green-500 text-white text-xs px-2 py-1 rounded">
+                  <div className="bg-ink text-paper text-xs px-2 py-1 rounded">
                     Siempre activas
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-4 bg-paper-deep">
                   <div className="flex-1">
-                    <h4 className="font-medium text-gray-900">Cookies analíticas</h4>
-                    <p className="text-sm text-gray-600">
+                    <h4 className="font-medium text-ink">Cookies analíticas</h4>
+                    <p className="text-sm text-ink-soft">
                       Nos ayudan a entender cómo utilizas el sitio web para mejorarlo.
                     </p>
                   </div>
@@ -142,10 +142,10 @@ export function CookieBanner() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between p-4 bg-paper-deep">
                   <div className="flex-1">
-                    <h4 className="font-medium text-gray-900">Cookies de funcionalidad</h4>
-                    <p className="text-sm text-gray-600">
+                    <h4 className="font-medium text-ink">Cookies de funcionalidad</h4>
+                    <p className="text-sm text-ink-soft">
                       Permiten recordar tus preferencias para una mejor experiencia.
                     </p>
                   </div>
@@ -167,13 +167,13 @@ export function CookieBanner() {
                 </Button>
                 <Button 
                   onClick={savePreferences}
-                  className="flex-1 bg-workhoops-accent hover:bg-orange-600"
+                  className="flex-1 bg-workhoops-accent hover:bg-hot-deep"
                 >
                   Guardar preferencias
                 </Button>
               </div>
 
-              <div className="text-xs text-gray-500 text-center">
+              <div className="text-xs text-ink-soft text-center">
                 Puedes cambiar estas preferencias en cualquier momento en{' '}
                 <Link href="/legal/cookies" className="text-workhoops-accent hover:underline">
                   nuestra política de cookies

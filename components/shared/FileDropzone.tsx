@@ -90,7 +90,7 @@ export function FileDropzone({
       <Card className={cn("p-4", className)}>
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <CheckCircle className="w-5 h-5 text-green-500" />
+            <CheckCircle className="w-5 h-5 text-ink" />
             <div>
               <p className="text-sm font-medium">Archivo subido</p>
               <p className="text-xs text-muted-foreground">
@@ -103,7 +103,7 @@ export function FileDropzone({
             variant="ghost"
             size="sm"
             onClick={handleRemove}
-            className="text-red-500 hover:text-red-700"
+            className="text-hot-deep hover:text-hot-deep"
           >
             <X className="w-4 h-4" />
           </Button>
@@ -119,8 +119,8 @@ export function FileDropzone({
         className={cn(
           "border-2 border-dashed cursor-pointer transition-colors p-6",
           isDragActive && "border-workhoops-accent bg-workhoops-accent/5",
-          uploadStatus === 'error' && "border-red-300 bg-red-50",
-          uploadStatus === 'success' && "border-green-300 bg-green-50",
+          uploadStatus === 'error' && "border-hot-deep bg-paper-deep",
+          uploadStatus === 'success' && "border-ink bg-paper-deep",
           disabled && "opacity-50 cursor-not-allowed"
         )}
       >
@@ -132,9 +132,9 @@ export function FileDropzone({
               <Upload className="w-8 h-8 mx-auto text-workhoops-accent animate-pulse" />
               <div>
                 <p className="text-sm font-medium">Subiendo archivo...</p>
-                <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                <div className="w-full bg-paper-deep h-2 mt-2">
                   <div
-                    className="bg-workhoops-accent h-2 rounded-full transition-all duration-300"
+                    className="bg-workhoops-accent h-2 transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -145,10 +145,10 @@ export function FileDropzone({
             </div>
           ) : uploadStatus === 'error' ? (
             <div className="space-y-2">
-              <AlertCircle className="w-8 h-8 mx-auto text-red-500" />
+              <AlertCircle className="w-8 h-8 mx-auto text-hot-deep" />
               <div>
-                <p className="text-sm font-medium text-red-600">Error al subir archivo</p>
-                <p className="text-xs text-red-500">{error}</p>
+                <p className="text-sm font-medium text-hot-deep">Error al subir archivo</p>
+                <p className="text-xs text-hot-deep">{error}</p>
               </div>
               <Button
                 type="button"
@@ -164,7 +164,7 @@ export function FileDropzone({
             </div>
           ) : (
             <div className="space-y-2">
-              <File className="w-8 h-8 mx-auto text-gray-400" />
+              <File className="w-8 h-8 mx-auto text-ink-soft" />
               <div>
                 <p className="text-sm font-medium">
                   {isDragActive ? 'Suelta el archivo aquí' : 'Arrastra un archivo o haz clic para seleccionar'}

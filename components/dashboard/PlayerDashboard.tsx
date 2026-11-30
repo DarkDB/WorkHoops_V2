@@ -104,7 +104,7 @@ export default function PlayerDashboard({ applications, recommendations, interes
   return (
     <>
       {interestNotifications.length > 0 && (
-        <Card className="bg-gradient-to-r from-orange-50 to-yellow-50 border-orange-200 mb-8">
+        <Card className="bg-paper-deep border-orange-200 mb-8">
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle className="flex items-center space-x-2">

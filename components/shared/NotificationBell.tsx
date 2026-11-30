@@ -107,7 +107,7 @@ export function NotificationBell() {
   if (loading) {
     return (
       <div className="relative">
-        <Bell className="w-5 h-5 text-gray-600" />
+        <Bell className="w-5 h-5 text-ink-soft" />
       </div>
     )
   }
@@ -116,9 +116,9 @@ export function NotificationBell() {
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="sm" className="relative">
-          <Bell className="w-5 h-5 text-gray-600" />
+          <Bell className="w-5 h-5 text-ink-soft" />
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-semibold animate-pulse">
+            <span className="absolute -top-1 -right-1 bg-red-500 text-paper text-xs w-5 h-5 flex items-center justify-center font-semibold animate-pulse">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}
@@ -128,7 +128,7 @@ export function NotificationBell() {
       <DropdownMenuContent align="end" className="w-80 p-0">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b">
-          <h3 className="font-semibold text-gray-900">Notificaciones</h3>
+          <h3 className="font-semibold text-ink">Notificaciones</h3>
           {unreadCount > 0 && (
             <Button
               variant="ghost"
@@ -145,7 +145,7 @@ export function NotificationBell() {
         {/* Notifications list */}
         <div className="max-h-96 overflow-y-auto">
           {notifications.length === 0 ? (
-            <div className="p-8 text-center text-gray-500">
+            <div className="p-8 text-center text-ink-soft">
               <Bell className="w-12 h-12 mx-auto mb-2 text-gray-300" />
               <p className="text-sm">No tienes notificaciones</p>
             </div>
@@ -154,8 +154,8 @@ export function NotificationBell() {
               {notifications.slice(0, 10).map((notification) => (
                 <div
                   key={notification.id}
-                  className={`p-4 hover:bg-gray-50 transition-colors ${
-                    !notification.read ? 'bg-blue-50' : ''
+                  className={`p-4 hover:bg-paper-deep transition-colors ${
+                    !notification.read ? 'bg-paper-deep' : ''
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -165,13 +165,13 @@ export function NotificationBell() {
                     
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
-                        <h4 className="text-sm font-medium text-gray-900">
+                        <h4 className="text-sm font-medium text-ink">
                           {notification.title}
                         </h4>
                         {!notification.read && (
                           <button
                             onClick={() => markAsRead(notification.id)}
-                            className="flex-shrink-0 text-blue-600 hover:text-blue-700"
+                            className="flex-shrink-0 text-official hover:text-blue-700"
                             title="Marcar como leída"
                           >
                             <Check className="w-4 h-4" />
@@ -179,12 +179,12 @@ export function NotificationBell() {
                         )}
                       </div>
                       
-                      <p className="text-sm text-gray-600 mt-1">
+                      <p className="text-sm text-ink-soft mt-1">
                         {notification.message}
                       </p>
                       
                       <div className="flex items-center gap-3 mt-2">
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-ink-soft">
                           {formatDistanceToNow(new Date(notification.createdAt), {
                             addSuffix: true,
                             locale: es,
@@ -198,7 +198,7 @@ export function NotificationBell() {
                               markAsRead(notification.id)
                               setIsOpen(false)
                             }}
-                            className="text-xs text-blue-600 hover:text-blue-700 font-medium"
+                            className="text-xs text-official hover:text-blue-700 font-medium"
                           >
                             Ver detalles →
                           </Link>
@@ -214,11 +214,11 @@ export function NotificationBell() {
 
         {/* Footer */}
         {notifications.length > 0 && (
-          <div className="p-3 border-t bg-gray-50 text-center">
+          <div className="p-3 border-t bg-paper-deep text-center">
             <Link
               href="/dashboard"
               onClick={() => setIsOpen(false)}
-              className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+              className="text-sm text-official hover:text-blue-700 font-medium"
             >
               Ver todas las notificaciones
             </Link>

@@ -86,14 +86,14 @@ export default async function ClubProfilePage({ params }: PageProps) {
   const canContact = club.planType === 'pro_semipro' || club.planType === 'destacado'
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Back button */}
         <Link 
           href="/clubes"
-          className="inline-flex items-center text-sm text-gray-500 hover:text-workhoops-accent transition-colors mb-6"
+          className="inline-flex items-center text-sm text-ink-soft hover:text-workhoops-accent transition-colors mb-6"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Volver a clubes
@@ -104,7 +104,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
           <CardContent className="p-8">
             <div className="flex flex-col md:flex-row gap-6 items-start">
               {/* Logo */}
-              <div className="w-24 h-24 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden flex-shrink-0">
+              <div className="w-24 h-24 bg-paper-deep flex items-center justify-center overflow-hidden flex-shrink-0">
                 {profile.logo ? (
                   <img 
                     src={profile.logo} 
@@ -112,7 +112,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <Building2 className="w-12 h-12 text-gray-400" />
+                  <Building2 className="w-12 h-12 text-ink-soft" />
                 )}
               </div>
 
@@ -126,7 +126,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
                     </Badge>
                   )}
                   {club.verified && (
-                    <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                    <Badge variant="outline" className="bg-paper-deep text-blue-700 border-official">
                       <CheckCircle className="w-3 h-3 mr-1" />
                       Verificado
                     </Badge>
@@ -136,11 +136,11 @@ export default async function ClubProfilePage({ params }: PageProps) {
                   </Badge>
                 </div>
 
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                <h1 className="text-3xl font-bold text-ink mb-2">
                   {profile.legalName}
                 </h1>
 
-                <div className="flex flex-wrap items-center gap-4 text-gray-600 mb-4">
+                <div className="flex flex-wrap items-center gap-4 text-ink-soft mb-4">
                   <div className="flex items-center">
                     <MapPin className="w-4 h-4 mr-2" />
                     {profile.city}
@@ -215,7 +215,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
                   <CardTitle>Sobre nosotros</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-700 whitespace-pre-wrap">{profile.description}</p>
+                  <p className="text-ink whitespace-pre-wrap">{profile.description}</p>
                 </CardContent>
               </Card>
             )}
@@ -237,13 +237,13 @@ export default async function ClubProfilePage({ params }: PageProps) {
                         href={`/oportunidades/${opportunity.slug}`}
                         className="block"
                       >
-                        <div className="border rounded-lg p-4 hover:border-workhoops-accent hover:shadow-md transition-all">
+                        <div className="border p-4 hover:border-workhoops-accent hover: transition-all">
                           <div className="flex items-start justify-between mb-2">
                             <div className="flex-1">
-                              <h4 className="font-semibold text-gray-900 mb-1">
+                              <h4 className="font-semibold text-ink mb-1">
                                 {opportunity.title}
                               </h4>
-                              <div className="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+                              <div className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
                                 <Badge variant="outline" className="text-xs">
                                   {getOpportunityTypeLabel(opportunity.type)}
                                 </Badge>
@@ -259,7 +259,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
                           </div>
                           
                           <div className="flex items-center justify-between mt-3">
-                            <span className="text-xs text-gray-500">
+                            <span className="text-xs text-ink-soft">
                               Publicada {new Date(opportunity.createdAt).toLocaleDateString('es-ES')}
                             </span>
                             <Button size="sm" variant="ghost" className="text-workhoops-accent">
@@ -279,7 +279,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
               <Card>
                 <CardContent className="p-8 text-center">
                   <Briefcase className="w-12 h-12 mx-auto mb-3 text-gray-300" />
-                  <p className="text-gray-600">
+                  <p className="text-ink-soft">
                     Este club no tiene ofertas activas en este momento
                   </p>
                 </CardContent>
@@ -297,9 +297,9 @@ export default async function ClubProfilePage({ params }: PageProps) {
               <CardContent className="space-y-3">
                 {profile.contactEmail && (
                   <div className="flex items-start">
-                    <Mail className="w-4 h-4 mr-3 mt-1 text-gray-400 flex-shrink-0" />
+                    <Mail className="w-4 h-4 mr-3 mt-1 text-ink-soft flex-shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm text-gray-600 mb-1">Email</p>
+                      <p className="text-sm text-ink-soft mb-1">Email</p>
                       <a 
                         href={`mailto:${profile.contactEmail}`}
                         className="text-sm font-medium text-workhoops-accent hover:underline break-all"
@@ -312,9 +312,9 @@ export default async function ClubProfilePage({ params }: PageProps) {
 
                 {profile.contactPhone && (
                   <div className="flex items-start">
-                    <Phone className="w-4 h-4 mr-3 mt-1 text-gray-400 flex-shrink-0" />
+                    <Phone className="w-4 h-4 mr-3 mt-1 text-ink-soft flex-shrink-0" />
                     <div className="flex-1">
-                      <p className="text-sm text-gray-600 mb-1">Teléfono</p>
+                      <p className="text-sm text-ink-soft mb-1">Teléfono</p>
                       <a 
                         href={`tel:${profile.contactPhone}`}
                         className="text-sm font-medium text-workhoops-accent hover:underline"
@@ -327,9 +327,9 @@ export default async function ClubProfilePage({ params }: PageProps) {
 
                 {profile.website && (
                   <div className="flex items-start">
-                    <Globe className="w-4 h-4 mr-3 mt-1 text-gray-400 flex-shrink-0" />
+                    <Globe className="w-4 h-4 mr-3 mt-1 text-ink-soft flex-shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm text-gray-600 mb-1">Sitio web</p>
+                      <p className="text-sm text-ink-soft mb-1">Sitio web</p>
                       <a 
                         href={profile.website}
                         target="_blank"
@@ -343,8 +343,8 @@ export default async function ClubProfilePage({ params }: PageProps) {
                 )}
 
                 {!canContact && (
-                  <div className="mt-4 p-3 bg-orange-50 rounded-lg border border-orange-200">
-                    <p className="text-xs text-gray-600">
+                  <div className="mt-4 p-3 bg-paper-deep border border-ink">
+                    <p className="text-xs text-ink-soft">
                       <CheckCircle className="w-4 h-4 inline mr-1 text-orange-500" />
                       Información de contacto visible solo para usuarios con plan Pro
                     </p>
@@ -360,7 +360,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
                   <CardTitle className="text-lg">Perfiles buscados</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-gray-700 whitespace-pre-wrap">
+                  <p className="text-sm text-ink whitespace-pre-wrap">
                     {profile.profilesNeeded}
                   </p>
                 </CardContent>

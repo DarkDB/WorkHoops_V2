@@ -126,7 +126,7 @@ export default function ClubRecruitmentActions({
   }
 
   return (
-    <div className={`${compact ? 'rounded-md border border-gray-200 bg-gray-50 px-2.5 py-2 space-y-2' : 'space-y-2 mt-3'}`}>
+    <div className={`${compact ? ' border border-ink bg-paper-deep px-2.5 py-2 space-y-2' : 'space-y-2 mt-3'}`}>
       <div className="flex items-center gap-2">
         <Button
           size={compact ? 'sm' : 'default'}
@@ -170,7 +170,7 @@ export default function ClubRecruitmentActions({
 
           <div className="space-y-4 py-2">
             <div>
-              <p className="text-sm font-medium text-gray-700 mb-2">Tipo de invitación</p>
+              <p className="text-sm font-medium text-ink mb-2">Tipo de invitación</p>
               <Select value={inviteType} onValueChange={(value: InviteType) => setInviteType(value)}>
                 <SelectTrigger>
                   <SelectValue />
@@ -183,7 +183,7 @@ export default function ClubRecruitmentActions({
             </div>
 
             <div>
-              <p className="text-sm font-medium text-gray-700 mb-2">Mensaje (opcional)</p>
+              <p className="text-sm font-medium text-ink mb-2">Mensaje (opcional)</p>
               <Textarea
                 value={inviteMessage}
                 onChange={(e) => setInviteMessage(e.target.value)}

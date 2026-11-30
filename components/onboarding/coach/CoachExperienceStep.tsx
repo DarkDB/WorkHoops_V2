@@ -30,14 +30,14 @@ export default function CoachExperienceStep({ formData, updateFormData }: CoachE
 
   return (
     <div className="space-y-6">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-800">
+      <div className="bg-paper-deep border border-official p-4">
+        <p className="text-sm text-official">
           <strong>Paso 2 de 6:</strong> Experiencia y trayectoria - Muestra tu credibilidad
         </p>
       </div>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Equipos</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Equipos</h3>
         <div className="space-y-4">
           <div>
             <Label htmlFor="currentClub">Club o equipo actual</Label>
@@ -58,7 +58,7 @@ export default function CoachExperienceStep({ formData, updateFormData }: CoachE
               placeholder="CB Estudiantes (2018-2020), CB Canarias (2015-2018)..."
               rows={3}
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-ink-soft mt-1">
               Lista tus experiencias anteriores con años
             </p>
           </div>
@@ -66,7 +66,7 @@ export default function CoachExperienceStep({ formData, updateFormData }: CoachE
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Categorías Entrenadas</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Categorías Entrenadas</h3>
         <div className="flex flex-wrap gap-2">
           {categories.map((cat) => (
             <Badge
@@ -85,7 +85,7 @@ export default function CoachExperienceStep({ formData, updateFormData }: CoachE
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Logros y Reconocimientos</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Logros y Reconocimientos</h3>
         <div>
           <Label htmlFor="achievements">Títulos o logros destacados</Label>
           <Textarea
@@ -95,14 +95,14 @@ export default function CoachExperienceStep({ formData, updateFormData }: CoachE
             placeholder="Ascenso a Segunda FEB (2020), Campeón territorial junior (2018)..."
             rows={4}
           />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-ink-soft mt-1">
             Campeonatos, ascensos, premios individuales, jugadores desarrollados, etc.
           </p>
         </div>
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Experiencia Adicional</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Experiencia Adicional</h3>
         <div className="space-y-4">
           <div>
             <Label htmlFor="roleExperience">Experiencia como</Label>

@@ -25,11 +25,11 @@ export function EmptyState({
   return (
     <Card className="border-dashed border-2">
       <CardContent className="flex flex-col items-center justify-center py-16 px-6 text-center">
-        <div className="mb-6 rounded-full bg-gray-100 p-6">
-          <Icon className="h-12 w-12 text-gray-400" />
+        <div className="mb-6 bg-paper-deep p-6">
+          <Icon className="h-12 w-12 text-ink-soft" />
         </div>
-        <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
-        <p className="text-gray-600 max-w-md mb-8">{description}</p>
+        <h3 className="text-xl font-semibold text-ink mb-2">{title}</h3>
+        <p className="text-ink-soft max-w-md mb-8">{description}</p>
         <div className="flex flex-col sm:flex-row gap-3">
           {actionLabel && actionHref && (
             <Link href={actionHref}>

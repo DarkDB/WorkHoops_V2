@@ -151,7 +151,7 @@ export default function EditClubProfilePage() {
 
   if (status === 'loading' || fetching) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-paper-deep">
         <Navbar />
         <div className="flex items-center justify-center min-h-[60vh]">
           <Loader2 className="w-8 h-8 animate-spin text-workhoops-accent" />
@@ -161,7 +161,7 @@ export default function EditClubProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -172,8 +172,8 @@ export default function EditClubProfilePage() {
           </Button>
         </Link>
 
-        <h1 className="text-3xl font-bold text-gray-900">{isAgency ? 'Editar perfil de agencia' : 'Editar perfil de club'}</h1>
-        <p className="text-gray-600 mt-2 mb-8">
+        <h1 className="text-3xl font-bold text-ink">{isAgency ? 'Editar perfil de agencia' : 'Editar perfil de club'}</h1>
+        <p className="text-ink-soft mt-2 mb-8">
           {isPublic ? `Esta información se mostrará en tu página pública ${isAgency ? 'de agencia' : 'del club'}.` : 'Tu perfil es privado hasta que decidas publicarlo.'}
         </p>
 
@@ -315,16 +315,16 @@ export default function EditClubProfilePage() {
             </CardContent>
           </Card>
 
-          <div className="flex items-start gap-3 rounded-xl border bg-white p-4">
+          <div className="flex items-start gap-3 border bg-paper p-4">
             <Checkbox id="isPublic" checked={isPublic === true} onCheckedChange={(checked) => setIsPublic(checked === true)} />
             <div>
               <Label htmlFor="isPublic">Publicar mi perfil</Label>
-              <p className="mt-1 text-sm text-gray-600">Desactívalo para ocultar tu página del directorio y del acceso público.</p>
+              <p className="mt-1 text-sm text-ink-soft">Desactívalo para ocultar tu página del directorio y del acceso público.</p>
             </div>
           </div>
 
           <div className="flex gap-3">
-            <Button type="submit" className="bg-workhoops-accent hover:bg-orange-600" disabled={loading}>
+            <Button type="submit" className="bg-workhoops-accent hover:bg-hot-deep" disabled={loading}>
               {loading ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />

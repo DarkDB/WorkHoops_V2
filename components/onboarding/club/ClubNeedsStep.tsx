@@ -35,14 +35,14 @@ export default function ClubNeedsStep({ formData, updateFormData }: ClubNeedsSte
 
   return (
     <div className="space-y-6">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-800">
+      <div className="bg-paper-deep border border-official p-4">
+        <p className="text-sm text-official">
           <strong>Paso 3 de 5:</strong> Necesidades y criterios de fichaje
         </p>
       </div>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+        <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
           <Search className="w-5 h-5 mr-2 text-workhoops-accent" />
           Perfiles Buscados
         </h3>
@@ -61,13 +61,13 @@ export default function ClubNeedsStep({ formData, updateFormData }: ClubNeedsSte
             </Badge>
           ))}
         </div>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-ink-soft">
           Selecciona los perfiles que tu organización busca habitualmente
         </p>
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Rango de Edad</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Rango de Edad</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <Label htmlFor="ageRangeMin">Edad mínima</Label>
@@ -98,7 +98,7 @@ export default function ClubNeedsStep({ formData, updateFormData }: ClubNeedsSte
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Experiencia Requerida</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Experiencia Requerida</h3>
         <Select
           value={formData.experienceRequired}
           onValueChange={(value) => updateFormData({ experienceRequired: value })}
@@ -117,7 +117,7 @@ export default function ClubNeedsStep({ formData, updateFormData }: ClubNeedsSte
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Habilidades Clave</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Habilidades Clave</h3>
         <div className="flex flex-wrap gap-2 mb-4">
           {skills.map((skill) => (
             <Badge
@@ -136,7 +136,7 @@ export default function ClubNeedsStep({ formData, updateFormData }: ClubNeedsSte
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Requisitos Competitivos</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Requisitos Competitivos</h3>
         <div>
           <Label htmlFor="competitiveReqs">Ligas previas, minutos, rol esperado</Label>
           <Textarea
@@ -150,7 +150,7 @@ export default function ClubNeedsStep({ formData, updateFormData }: ClubNeedsSte
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Disponibilidad Necesaria</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Disponibilidad Necesaria</h3>
         <Select
           value={formData.availabilityNeeded}
           onValueChange={(value) => updateFormData({ availabilityNeeded: value })}
@@ -169,7 +169,7 @@ export default function ClubNeedsStep({ formData, updateFormData }: ClubNeedsSte
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Notas de Scouting</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Notas de Scouting</h3>
         <div>
           <Label htmlFor="scoutingNotes">Estilo de juego, cultura, valores del club</Label>
           <Textarea

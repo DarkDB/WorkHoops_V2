@@ -29,11 +29,11 @@ export default function ConfirmAvailabilityButton({ confirmedAt }: ConfirmAvaila
   }
 
   return (
-    <div className="rounded-lg border border-green-200 bg-green-50 p-4">
+    <div className="border border-ink bg-paper-deep p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-medium text-green-900">Mantén tu disponibilidad al día</p>
-          <p className="text-sm text-green-800">
+          <p className="text-sm font-medium text-ink">Mantén tu disponibilidad al día</p>
+          <p className="text-sm text-ink">
             {lastConfirmedAt
               ? `Confirmada el ${new Date(lastConfirmedAt).toLocaleDateString('es-ES')}`
               : 'Confirma que sigues disponible para dar contexto actualizado a los clubes.'}

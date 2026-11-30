@@ -162,12 +162,12 @@ export default function TalentoPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       
       {/* Hero Section */}
       <section className="relative py-16 lg:py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-orange-50">
+        <div className="absolute inset-0 bg-paper-deep">
           <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
         </div>
         
@@ -175,7 +175,7 @@ export default function TalentoPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-8">
               <div className="space-y-4">
-                <div className="inline-flex items-center space-x-2 bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium">
+                <div className="inline-flex items-center space-x-2 bg-paper-deep text-hot-deep px-3 py-1 text-sm font-medium">
                   <Shield className="w-4 h-4" />
                   <span>100% gratuito para jugadores y entrenadores</span>
                 </div>
@@ -185,7 +185,7 @@ export default function TalentoPage() {
                   <span className="text-workhoops-accent">carrera en el baloncesto</span>
                 </h1>
                 
-                <p className="text-lg lg:text-xl text-gray-600 max-w-2xl leading-relaxed">
+                <p className="text-lg lg:text-xl text-ink-soft max-w-2xl leading-relaxed">
                   Crea tu perfil profesional y conecta con clubes, entrenadores y oportunidades 
                   que buscan exactamente tus habilidades y experiencia.
                 </p>
@@ -201,9 +201,9 @@ export default function TalentoPage() {
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-6 text-sm text-gray-500">
+              <div className="flex flex-wrap items-center gap-6 text-sm text-ink-soft">
                 <div className="flex items-center space-x-2">
-                  <CheckCircle className="w-4 h-4 text-green-500" />
+                  <CheckCircle className="w-4 h-4 text-ink" />
                   <span>Perfil siempre gratuito</span>
                 </div>
                 <div className="flex items-center space-x-2">
@@ -218,20 +218,20 @@ export default function TalentoPage() {
             </div>
 
             <div className="relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+              <div className="relative overflow-hidden">
                 <img 
                   src="https://images.unsplash.com/photo-1608245449230-4ac19066d2d0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwyfHxiYXNrZXRiYWxsJTIwcGxheWVyfGVufDB8fHx8MTc2MTIyOTI2Mnww&ixlib=rb-4.1.0&q=85"
                   alt="Jugador de baloncesto"
                   className="w-full h-[400px] lg:h-[500px] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                <div className="absolute inset-0"></div>
               </div>
               
-              <div className="absolute -bottom-6 -left-6 bg-white rounded-xl p-4 shadow-lg border">
+              <div className="absolute -bottom-6 -left-6 bg-paper p-4 border">
                 <div className="text-2xl font-bold text-workhoops-accent">
                   {profileCount !== null ? profileCount.toLocaleString('es-ES') : 'Perfil activo'}
                 </div>
-                <div className="text-sm text-gray-600">
+                <div className="text-sm text-ink-soft">
                   {profileCount !== null ? 'Perfiles de talento' : 'Visible para clubes'}
                 </div>
               </div>
@@ -241,13 +241,13 @@ export default function TalentoPage() {
       </section>
 
       {/* Beneficios */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl lg:text-4xl font-bold text-ink mb-4">
               ¿Por qué crear tu perfil de talento?
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-ink-soft max-w-2xl mx-auto">
               Tu perfil es tu carta de presentación ante el mundo del baloncesto profesional
             </p>
           </div>
@@ -255,11 +255,11 @@ export default function TalentoPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {benefits.map((benefit, index) => (
               <div key={index} className="text-center">
-                <div className="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-paper-deep flex items-center justify-center mx-auto mb-4">
                   {benefit.icon}
                 </div>
                 <h3 className="text-xl font-semibold mb-2">{benefit.title}</h3>
-                <p className="text-gray-600">
+                <p className="text-ink-soft">
                   {benefit.description}
                 </p>
               </div>
@@ -269,13 +269,13 @@ export default function TalentoPage() {
       </section>
 
       {/* Proceso de 3 pasos */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-paper-deep">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl lg:text-4xl font-bold text-ink mb-4">
               Cómo funciona
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-ink-soft max-w-2xl mx-auto">
               En solo 3 pasos, tu perfil estará listo para conectar con oportunidades
             </p>
           </div>
@@ -283,10 +283,10 @@ export default function TalentoPage() {
           <div className="grid md:grid-cols-3 gap-8">
             {processSteps.map((step, index) => (
               <div key={index} className="relative">
-                <Card className="h-full hover:shadow-lg transition-shadow">
+                <Card className="h-full hover: transition-shadow">
                   <CardHeader>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 bg-workhoops-accent text-white rounded-full flex items-center justify-center font-bold text-lg">
+                      <div className="w-12 h-12 bg-workhoops-accent text-paper flex items-center justify-center font-bold text-lg">
                         {step.number}
                       </div>
                       <div className="text-workhoops-accent">
@@ -296,7 +296,7 @@ export default function TalentoPage() {
                     <CardTitle className="text-xl">{step.title}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-gray-600">{step.description}</p>
+                    <p className="text-ink-soft">{step.description}</p>
                   </CardContent>
                 </Card>
                 
@@ -316,22 +316,22 @@ export default function TalentoPage() {
       </section>
 
       {/* Testimonios — pendientes de reales */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-paper">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl lg:text-4xl font-bold text-ink mb-4">
             Somos una comunidad nueva
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-10">
+          <p className="text-lg text-ink-soft max-w-2xl mx-auto mb-10">
             WorkHoops está creciendo. Si ya encontraste equipo o recibiste una oferta a través de la plataforma,
             nos encantaría contarlo.
           </p>
-          <div className="bg-orange-50 border border-orange-200 rounded-2xl p-8 inline-block max-w-xl mx-auto">
+          <div className="bg-paper-deep border border-ink p-8 inline-block max-w-xl mx-auto">
             <Quote className="w-10 h-10 text-workhoops-accent mx-auto mb-4 opacity-60" />
-            <p className="text-gray-700 text-lg mb-6 italic">
+            <p className="text-ink text-lg mb-6 italic">
               &quot;¿Conseguiste tu próximo club con WorkHoops? Cuéntanos tu historia.&quot;
             </p>
             <a href="mailto:hola@workhoops.com?subject=Mi historia en WorkHoops">
-              <Button variant="outline" className="border-workhoops-accent text-workhoops-accent hover:bg-orange-50">
+              <Button variant="outline" className="border-workhoops-accent text-workhoops-accent hover:bg-paper-deep">
                 Escribir a hola@workhoops.com →
               </Button>
             </a>
@@ -340,13 +340,13 @@ export default function TalentoPage() {
       </section>
 
       {/* FAQs */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-paper-deep">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl lg:text-4xl font-bold text-ink mb-4">
               Preguntas frecuentes
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-ink-soft">
               Todo lo que necesitas saber sobre tu perfil de talento
             </p>
           </div>
@@ -358,7 +358,7 @@ export default function TalentoPage() {
                   <CardTitle className="text-lg">{faq.question}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-600">{faq.answer}</p>
+                  <p className="text-ink-soft">{faq.answer}</p>
                 </CardContent>
               </Card>
             ))}
@@ -367,7 +367,7 @@ export default function TalentoPage() {
       </section>
 
       {/* CTA Final */}
-      <section className="py-16 bg-gradient-to-r from-workhoops-primary to-workhoops-accent text-white">
+      <section className="py-16 bg-ink text-paper">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4">
             ¿Listo para dar el siguiente paso en tu carrera?
@@ -382,16 +382,16 @@ export default function TalentoPage() {
       </section>
 
       {/* CTA para Clubes */}
-      <section className="py-12 bg-gray-50 border-t border-gray-200">
+      <section className="py-12 bg-paper-deep border-t border-ink">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <p className="text-sm font-semibold text-workhoops-accent uppercase tracking-wide mb-1">¿Eres un club o agencia?</p>
-              <h3 className="text-2xl font-bold text-gray-900">Accede a estos perfiles de jugadores</h3>
-              <p className="text-gray-600 mt-1">Publica tu primera oferta gratis y conecta directamente con el talento que buscas.</p>
+              <h3 className="text-2xl font-bold text-ink">Accede a estos perfiles de jugadores</h3>
+              <p className="text-ink-soft mt-1">Publica tu primera oferta gratis y conecta directamente con el talento que buscas.</p>
             </div>
             <Link href="/publicar" className="shrink-0">
-              <Button size="lg" variant="outline" className="border-2 border-workhoops-primary text-workhoops-primary hover:bg-gray-100 px-8">
+              <Button size="lg" variant="outline" className="border-2 border-workhoops-primary text-workhoops-primary hover:bg-paper-deep px-8">
                 Publicar oferta gratis →
               </Button>
             </Link>

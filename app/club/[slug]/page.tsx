@@ -30,9 +30,9 @@ interface PageProps {
 }
 
 function getAvailabilityLabel(status?: string | null) {
-  if (status === 'AVAILABLE') return { label: 'Disponible', className: 'bg-green-100 text-green-800' }
-  if (status === 'OPEN_TO_OFFERS') return { label: 'Abierto a ofertas', className: 'bg-blue-100 text-blue-800' }
-  return { label: 'No disponible', className: 'bg-gray-100 text-gray-700' }
+  if (status === 'AVAILABLE') return { label: 'Disponible', className: 'bg-paper-deep text-ink' }
+  if (status === 'OPEN_TO_OFFERS') return { label: 'Abierto a ofertas', className: 'bg-blue-100 text-official' }
+  return { label: 'No disponible', className: 'bg-paper-deep text-ink' }
 }
 
 async function getClubBySlug(slug: string) {
@@ -170,11 +170,11 @@ export default async function ClubPublicPage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {!isAgency && <Link href="/clubes" className="inline-flex items-center text-sm text-gray-500 hover:text-workhoops-accent mb-6">
+        {!isAgency && <Link href="/clubes" className="inline-flex items-center text-sm text-ink-soft hover:text-workhoops-accent mb-6">
           <ArrowLeft className="w-4 h-4 mr-2" />
           Volver a clubes
         </Link>}
@@ -182,18 +182,18 @@ export default async function ClubPublicPage({ params }: PageProps) {
         <Card className="mb-8">
           <CardContent className="p-8">
             <div className="flex flex-col md:flex-row gap-6 items-start">
-              <div className="w-24 h-24 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden shrink-0">
+              <div className="w-24 h-24 bg-paper-deep flex items-center justify-center overflow-hidden shrink-0">
                 {club.logo ? (
                   <img src={club.logo} alt={clubName} className="w-full h-full object-cover" />
                 ) : (
-                  <Building2 className="w-12 h-12 text-gray-400" />
+                  <Building2 className="w-12 h-12 text-ink-soft" />
                 )}
               </div>
 
               <div className="flex-1">
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">{clubName}</h1>
+                <h1 className="text-3xl font-bold text-ink mb-2">{clubName}</h1>
                 {isAgency && <Badge variant="outline" className="mb-3">{entityCopy.label}</Badge>}
-                <div className="flex flex-wrap items-center gap-4 text-gray-600 mb-4">
+                <div className="flex flex-wrap items-center gap-4 text-ink-soft mb-4">
                   <span className="inline-flex items-center">
                     <MapPin className="w-4 h-4 mr-2" />
                     {club.city}
@@ -206,7 +206,7 @@ export default async function ClubPublicPage({ params }: PageProps) {
 
                 <div className="flex flex-wrap gap-3">
                   <Link href="/talento/perfiles">
-                    <Button className="bg-workhoops-accent hover:bg-orange-600">
+                    <Button className="bg-workhoops-accent hover:bg-hot-deep">
                       <Users className="w-4 h-4 mr-2" />
                       {entityCopy.searchCta}
                     </Button>
@@ -228,7 +228,7 @@ export default async function ClubPublicPage({ params }: PageProps) {
                   <CardTitle>{entityCopy.about}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-700 whitespace-pre-wrap">{club.description}</p>
+                  <p className="text-ink whitespace-pre-wrap">{club.description}</p>
                 </CardContent>
               </Card>
             )}
@@ -239,16 +239,16 @@ export default async function ClubPublicPage({ params }: PageProps) {
               </CardHeader>
               <CardContent>
                 {opportunities.length === 0 ? (
-                  <p className="text-gray-600 text-sm">{entityCopy.emptyOpportunities}</p>
+                  <p className="text-ink-soft text-sm">{entityCopy.emptyOpportunities}</p>
                 ) : (
                   <div className="space-y-3">
                     {opportunities.map((opportunity) => (
-                      <Link key={opportunity.id} href={`/oportunidades/${opportunity.slug}`} className="block border rounded-lg p-4 hover:border-workhoops-accent hover:shadow-sm transition-all">
+                      <Link key={opportunity.id} href={`/oportunidades/${opportunity.slug}`} className="block border p-4 hover:border-workhoops-accent hover: transition-all">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3 className="font-semibold text-gray-900">{opportunity.title}</h3>
+                          <h3 className="font-semibold text-ink">{opportunity.title}</h3>
                           <Badge variant="outline">{opportunity.type}</Badge>
                         </div>
-                        <div className="text-sm text-gray-600 mt-2 flex items-center gap-2">
+                        <div className="text-sm text-ink-soft mt-2 flex items-center gap-2">
                           <MapPin className="w-4 h-4" />
                           {opportunity.city || club.city}
                           <span>• {opportunity.level}</span>
@@ -266,28 +266,28 @@ export default async function ClubPublicPage({ params }: PageProps) {
               </CardHeader>
               <CardContent>
                 {associatedPlayers.length === 0 ? (
-                  <p className="text-gray-600 text-sm">Todavía no hay jugadores asociados públicamente a este club.</p>
+                  <p className="text-ink-soft text-sm">Todavía no hay jugadores asociados públicamente a este club.</p>
                 ) : (
                   <div className="grid md:grid-cols-2 gap-4">
                     {associatedPlayers.map((player) => {
                       const availability = getAvailabilityLabel(player.availabilityStatus)
                       return (
-                        <Link key={player.id} href={`/talento/perfiles/${player.id}`} className="border rounded-lg p-4 hover:border-workhoops-accent transition-all block">
+                        <Link key={player.id} href={`/talento/perfiles/${player.id}`} className="border p-4 hover:border-workhoops-accent transition-all block">
                           <div className="flex items-center gap-3 mb-2">
                             {player.user.image ? (
-                              <img src={player.user.image} alt={player.fullName} className="w-10 h-10 rounded-full object-cover" />
+                              <img src={player.user.image} alt={player.fullName} className="w-10 h-10 object-cover" />
                             ) : (
-                              <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                                <Users className="w-5 h-5 text-gray-400" />
+                              <div className="w-10 h-10 bg-paper-deep flex items-center justify-center">
+                                <Users className="w-5 h-5 text-ink-soft" />
                               </div>
                             )}
                             <div>
-                              <p className="font-medium text-gray-900">{player.fullName}</p>
-                              <p className="text-sm text-gray-600">{player.position || 'Jugador'}</p>
+                              <p className="font-medium text-ink">{player.fullName}</p>
+                              <p className="text-sm text-ink-soft">{player.position || 'Jugador'}</p>
                             </div>
                           </div>
                           <div className="flex items-center justify-between">
-                            <p className="text-sm text-gray-600">{player.city}</p>
+                            <p className="text-sm text-ink-soft">{player.city}</p>
                             <Badge className={availability.className}>{availability.label}</Badge>
                           </div>
                         </Link>
@@ -351,7 +351,7 @@ export default async function ClubPublicPage({ params }: PageProps) {
                   </a>
                 )}
                 {!club.website && !club.instagramUrl && !club.twitterUrl && !club.linkedinUrl && !club.youtubeUrl && (
-                  <p className="text-sm text-gray-500">{isAgency ? 'La agencia aún no ha añadido enlaces públicos.' : 'El club aún no ha añadido enlaces públicos.'}</p>
+                  <p className="text-sm text-ink-soft">{isAgency ? 'La agencia aún no ha añadido enlaces públicos.' : 'El club aún no ha añadido enlaces públicos.'}</p>
                 )}
               </CardContent>
             </Card>
@@ -368,7 +368,7 @@ export default async function ClubPublicPage({ params }: PageProps) {
                   </Button>
                 </Link>
                 {entityCopy.interestCta && <a href="#quiero-jugar" className="block">
-                  <Button className="w-full bg-workhoops-accent hover:bg-orange-600">
+                  <Button className="w-full bg-workhoops-accent hover:bg-hot-deep">
                     {entityCopy.interestCta}
                   </Button>
                 </a>}

@@ -56,14 +56,14 @@ export default function CoachSkillsStep({ formData, updateFormData }: CoachSkill
 
   return (
     <div className="space-y-6">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-800">
+      <div className="bg-paper-deep border border-official p-4">
+        <p className="text-sm text-official">
           <strong>Paso 3 de 6:</strong> Skills técnicas y tácticas - Evalúa tus fortalezas (1-5)
         </p>
       </div>
 
-      <Card className="p-4 bg-gray-50">
-        <div className="flex items-center justify-between text-xs text-gray-600">
+      <Card className="p-4 bg-paper-deep">
+        <div className="flex items-center justify-between text-xs text-ink-soft">
           <span>1 - Principiante</span>
           <span>3 - Competente</span>
           <span>5 - Experto</span>
@@ -72,7 +72,7 @@ export default function CoachSkillsStep({ formData, updateFormData }: CoachSkill
 
       {skillCategories.map((category) => (
         <Card key={category.title} className="p-6">
-          <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+          <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
             {category.icon}
             <span className="ml-2">{category.title}</span>
           </h3>
@@ -83,7 +83,7 @@ export default function CoachSkillsStep({ formData, updateFormData }: CoachSkill
                 <div key={skill.key}>
                   <div className="flex items-center justify-between mb-2">
                     <Label className="text-sm">{skill.label}</Label>
-                    <span className="text-sm font-medium text-gray-900">{value}/5</span>
+                    <span className="text-sm font-medium text-ink">{value}/5</span>
                   </div>
                   <Slider
                     value={[value]}

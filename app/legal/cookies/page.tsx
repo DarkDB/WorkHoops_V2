@@ -7,7 +7,7 @@ import { SITE_CONTACT } from '@/lib/site-contact'
 
 export default function CookiesPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -15,7 +15,7 @@ export default function CookiesPage() {
         <div className="mb-8">
           <Link 
             href="/"
-            className="inline-flex items-center text-sm text-gray-500 hover:text-workhoops-accent transition-colors mb-4"
+            className="inline-flex items-center text-sm text-ink-soft hover:text-workhoops-accent transition-colors mb-4"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Volver al inicio
@@ -23,11 +23,11 @@ export default function CookiesPage() {
           
           <div className="flex items-center space-x-3 mb-4">
             <Cookie className="w-8 h-8 text-workhoops-accent" />
-            <h1 className="text-3xl lg:text-4xl font-bold text-gray-900">
+            <h1 className="text-3xl lg:text-4xl font-bold text-ink">
               Política de Cookies
             </h1>
           </div>
-          <p className="text-lg text-gray-600">
+          <p className="text-lg text-ink-soft">
             Última actualización: 7 de octubre de 2024
           </p>
         </div>
@@ -45,8 +45,8 @@ export default function CookiesPage() {
                 manera más eficiente, así como para proporcionar información a los propietarios del sitio.
               </p>
               
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                <h4 className="font-semibold text-blue-800 mb-2">En WorkHoops utilizamos cookies para:</h4>
+              <div className="bg-paper-deep border border-official p-4">
+                <h4 className="font-semibold text-official mb-2">En WorkHoops utilizamos cookies para:</h4>
                 <ul className="list-disc list-inside text-blue-700 space-y-1">
                   <li>Mantener tu sesión iniciada</li>
                   <li>Recordar tus preferencias</li>
@@ -68,22 +68,22 @@ export default function CookiesPage() {
               {/* Cookies técnicas */}
               <div className="border-l-4 border-green-500 pl-4">
                 <div className="flex items-center space-x-2 mb-2">
-                  <Settings className="w-5 h-5 text-green-500" />
-                  <h4 className="font-semibold text-green-700">Cookies Técnicas (Necesarias)</h4>
+                  <Settings className="w-5 h-5 text-ink" />
+                  <h4 className="font-semibold text-ink">Cookies Técnicas (Necesarias)</h4>
                 </div>
-                <p className="text-gray-600 text-sm mb-2">
+                <p className="text-ink-soft text-sm mb-2">
                   Estas cookies son esenciales para el funcionamiento básico del sitio web y no se pueden desactivar.
                 </p>
                 <div className="overflow-x-auto">
                   <table className="min-w-full text-sm">
-                    <thead className="bg-gray-50">
+                    <thead className="bg-paper-deep">
                       <tr>
                         <th className="text-left p-2 font-medium">Cookie</th>
                         <th className="text-left p-2 font-medium">Propósito</th>
                         <th className="text-left p-2 font-medium">Duración</th>
                       </tr>
                     </thead>
-                    <tbody className="text-gray-600">
+                    <tbody className="text-ink-soft">
                       <tr className="border-t">
                         <td className="p-2 font-mono">next-auth.session</td>
                         <td className="p-2">Mantener tu sesión iniciada</td>
@@ -110,12 +110,12 @@ export default function CookiesPage() {
                   <BarChart className="w-5 h-5 text-blue-500" />
                   <h4 className="font-semibold text-blue-700">Cookies Analíticas</h4>
                 </div>
-                <p className="text-gray-600 text-sm mb-2">
+                <p className="text-ink-soft text-sm mb-2">
                   Nos ayudan a entender cómo los visitantes interactúan con nuestro sitio web.
                 </p>
                 <div className="overflow-x-auto">
                   <table className="min-w-full text-sm">
-                    <thead className="bg-gray-50">
+                    <thead className="bg-paper-deep">
                       <tr>
                         <th className="text-left p-2 font-medium">Cookie</th>
                         <th className="text-left p-2 font-medium">Proveedor</th>
@@ -123,7 +123,7 @@ export default function CookiesPage() {
                         <th className="text-left p-2 font-medium">Duración</th>
                       </tr>
                     </thead>
-                    <tbody className="text-gray-600">
+                    <tbody className="text-ink-soft">
                       <tr className="border-t">
                         <td className="p-2 font-mono">_ga</td>
                         <td className="p-2">Google Analytics</td>
@@ -153,19 +153,19 @@ export default function CookiesPage() {
                   <Target className="w-5 h-5 text-purple-500" />
                   <h4 className="font-semibold text-purple-700">Cookies de Funcionalidad</h4>
                 </div>
-                <p className="text-gray-600 text-sm mb-2">
+                <p className="text-ink-soft text-sm mb-2">
                   Permiten recordar las elecciones que haces para proporcionarte funciones mejoradas y personales.
                 </p>
                 <div className="overflow-x-auto">
                   <table className="min-w-full text-sm">
-                    <thead className="bg-gray-50">
+                    <thead className="bg-paper-deep">
                       <tr>
                         <th className="text-left p-2 font-medium">Cookie</th>
                         <th className="text-left p-2 font-medium">Propósito</th>
                         <th className="text-left p-2 font-medium">Duración</th>
                       </tr>
                     </thead>
-                    <tbody className="text-gray-600">
+                    <tbody className="text-ink-soft">
                       <tr className="border-t">
                         <td className="p-2 font-mono">workhoops-filters</td>
                         <td className="p-2">Recordar filtros de búsqueda</td>
@@ -197,14 +197,14 @@ export default function CookiesPage() {
             <CardContent className="space-y-4">
               <div>
                 <h4 className="font-semibold mb-2">Cookies técnicas:</h4>
-                <p className="text-gray-600">
+                <p className="text-ink-soft">
                   Se basan en el interés legítimo para el funcionamiento del sitio web (Art. 6.1.f RGPD).
                 </p>
               </div>
               
               <div>
                 <h4 className="font-semibold mb-2">Cookies analíticas y de funcionalidad:</h4>
-                <p className="text-gray-600">
+                <p className="text-ink-soft">
                   Requieren tu consentimiento explícito según la Ley de Servicios de la Sociedad 
                   de la Información (LSSI) española.
                 </p>
@@ -221,7 +221,7 @@ export default function CookiesPage() {
               
               <div>
                 <h4 className="font-semibold mb-3">4.1 Panel de preferencias de WorkHoops</h4>
-                <p className="text-gray-600 mb-4">
+                <p className="text-ink-soft mb-4">
                   Puedes gestionar tus preferencias de cookies en cualquier momento:
                 </p>
                 <Button className="mb-4" asChild>
@@ -234,42 +234,42 @@ export default function CookiesPage() {
 
               <div>
                 <h4 className="font-semibold mb-3">4.2 Configuración del navegador</h4>
-                <p className="text-gray-600 mb-3">
+                <p className="text-ink-soft mb-3">
                   También puedes controlar las cookies a través de la configuración de tu navegador:
                 </p>
                 
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="bg-paper-deep p-4">
                     <h5 className="font-medium mb-2">Google Chrome</h5>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-ink-soft">
                       Configuración → Privacidad y seguridad → Cookies y otros datos de sitios
                     </p>
                   </div>
                   
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="bg-paper-deep p-4">
                     <h5 className="font-medium mb-2">Mozilla Firefox</h5>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-ink-soft">
                       Opciones → Privacidad y seguridad → Cookies y datos del sitio
                     </p>
                   </div>
                   
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="bg-paper-deep p-4">
                     <h5 className="font-medium mb-2">Safari</h5>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-ink-soft">
                       Preferencias → Privacidad → Gestionar datos de sitios web
                     </p>
                   </div>
                   
-                  <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="bg-paper-deep p-4">
                     <h5 className="font-medium mb-2">Microsoft Edge</h5>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-ink-soft">
                       Configuración → Privacidad, búsqueda y servicios → Cookies
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+              <div className="bg-yellow-50 border border-yellow-200 p-4">
                 <p className="text-yellow-800 text-sm">
                   <strong>Nota importante:</strong> Deshabilitar ciertas cookies puede afectar 
                   la funcionalidad de WorkHoops. Las cookies técnicas no se pueden desactivar 
@@ -290,9 +290,9 @@ export default function CookiesPage() {
               </p>
               
               <div className="space-y-4">
-                <div className="border rounded-lg p-4">
+                <div className="border p-4">
                   <h4 className="font-semibold mb-2">Google Analytics</h4>
-                  <p className="text-sm text-gray-600 mb-2">
+                  <p className="text-sm text-ink-soft mb-2">
                     Nos ayuda a analizar el tráfico y el comportamiento de los usuarios.
                   </p>
                   <Link 
@@ -304,9 +304,9 @@ export default function CookiesPage() {
                   </Link>
                 </div>
                 
-                <div className="border rounded-lg p-4">
+                <div className="border p-4">
                   <h4 className="font-semibold mb-2">Stripe</h4>
-                  <p className="text-sm text-gray-600 mb-2">
+                  <p className="text-sm text-ink-soft mb-2">
                     Para el procesamiento seguro de pagos.
                   </p>
                   <Link 
@@ -327,7 +327,7 @@ export default function CookiesPage() {
               <CardTitle>6. Actualizaciones de esta Política</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-600">
+              <p className="text-ink-soft">
                 Podemos actualizar esta política de cookies ocasionalmente. Te notificaremos 
                 cualquier cambio significativo mediante un aviso en nuestro sitio web o por email.
               </p>
@@ -343,7 +343,7 @@ export default function CookiesPage() {
               <p className="mb-4">
                 Si tienes preguntas sobre esta política de cookies:
               </p>
-              <div className="bg-gray-50 rounded-lg p-4">
+              <div className="bg-paper-deep p-4">
                 <p><strong>Titular/editor:</strong> {SITE_CONTACT.legalOwner}, {SITE_CONTACT.legalStatus}, bajo el nombre comercial {SITE_CONTACT.tradeName}</p>
                 <p><strong>NIF:</strong> {SITE_CONTACT.legalTaxId}</p>
                 <p><strong>Domicilio:</strong> {SITE_CONTACT.legalAddress}</p>

@@ -15,14 +15,14 @@ interface ClubContactStepProps {
 export default function ClubContactStep({ formData, updateFormData }: ClubContactStepProps) {
   return (
     <div className="space-y-6">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-800">
+      <div className="bg-paper-deep border border-official p-4">
+        <p className="text-sm text-official">
           <strong>Paso 2 de 5:</strong> Información de contacto
         </p>
       </div>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Persona de Contacto</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Persona de Contacto</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <Label htmlFor="contactPerson">Nombre completo</Label>
@@ -47,7 +47,7 @@ export default function ClubContactStep({ formData, updateFormData }: ClubContac
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+        <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
           <Mail className="w-5 h-5 mr-2 text-workhoops-accent" />
           Datos de Contacto
         </h3>
@@ -95,7 +95,7 @@ export default function ClubContactStep({ formData, updateFormData }: ClubContac
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900 flex items-center">
+        <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
           <Globe className="w-5 h-5 mr-2 text-workhoops-accent" />
           Redes y Web
         </h3>
@@ -160,7 +160,7 @@ export default function ClubContactStep({ formData, updateFormData }: ClubContac
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Privacidad del Contacto</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Privacidad del Contacto</h3>
         <div className="space-y-3">
           <div className="flex items-center space-x-2">
             <Checkbox
@@ -198,7 +198,7 @@ export default function ClubContactStep({ formData, updateFormData }: ClubContac
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Documento Fiscal (Opcional)</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Documento Fiscal (Opcional)</h3>
         <div>
           <Label htmlFor="fiscalDocument">CIF / NIF / VAT</Label>
           <Input
@@ -207,7 +207,7 @@ export default function ClubContactStep({ formData, updateFormData }: ClubContac
             onChange={(e) => updateFormData({ fiscalDocument: e.target.value })}
             placeholder="A12345678"
           />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-ink-soft mt-1">
             Para verificación administrativa (no se mostrará públicamente)
           </p>
         </div>

@@ -29,14 +29,14 @@ export default function CoachPhilosophyStep({ formData, updateFormData }: CoachP
 
   return (
     <div className="space-y-6">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-800">
+      <div className="bg-paper-deep border border-official p-4">
+        <p className="text-sm text-official">
           <strong>Paso 4 de 6:</strong> Filosofía y estilo - Define tu enfoque como entrenador
         </p>
       </div>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Estilo de Juego Preferido</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Estilo de Juego Preferido</h3>
         <div className="flex flex-wrap gap-2 mb-4">
           {playingStyles.map((style) => (
             <Badge
@@ -52,13 +52,13 @@ export default function CoachPhilosophyStep({ formData, updateFormData }: CoachP
             </Badge>
           ))}
         </div>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-ink-soft">
           Selecciona los estilos que mejor te definen
         </p>
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Prioridad de Trabajo</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Prioridad de Trabajo</h3>
         <Select
           value={formData.workPriority}
           onValueChange={(value) => updateFormData({ workPriority: value })}
@@ -76,7 +76,7 @@ export default function CoachPhilosophyStep({ formData, updateFormData }: CoachP
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Tipo de Jugador</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Tipo de Jugador</h3>
         <div>
           <Label htmlFor="playerTypePreference">Tipo de jugador que más te gusta potenciar</Label>
           <Textarea
@@ -90,7 +90,7 @@ export default function CoachPhilosophyStep({ formData, updateFormData }: CoachP
       </Card>
 
       <Card className="p-6">
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Inspiraciones o Referentes</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Inspiraciones o Referentes</h3>
         <div>
           <Label htmlFor="inspirations">Entrenadores que te inspiran (opcional)</Label>
           <Textarea

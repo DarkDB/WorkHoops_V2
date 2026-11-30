@@ -42,15 +42,15 @@ export default function TechnicalDataStep({ formData, updateFormData, errors }: 
 
   return (
     <div className="space-y-6">
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-        <p className="text-sm text-blue-800">
+      <div className="bg-paper-deep border border-official p-4 mb-6">
+        <p className="text-sm text-official">
           <strong>Perfil mínimo visible:</strong> Nombre, posición, ciudad y altura. Puedes completar el resto después.
         </p>
       </div>
 
       {/* Información Personal */}
       <div>
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Información Personal</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Información Personal</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <Label htmlFor="fullName">Nombre completo *</Label>
@@ -63,7 +63,7 @@ export default function TechnicalDataStep({ formData, updateFormData, errors }: 
               aria-invalid={Boolean(errors.fullName)}
               aria-describedby={errors.fullName ? 'fullName-error' : undefined}
             />
-            {errors.fullName && <p id="fullName-error" role="alert" className="mt-1 text-sm text-red-600">{errors.fullName}</p>}
+            {errors.fullName && <p id="fullName-error" role="alert" className="mt-1 text-sm text-hot-deep">{errors.fullName}</p>}
           </div>
           
           <div>
@@ -87,7 +87,7 @@ export default function TechnicalDataStep({ formData, updateFormData, errors }: 
               aria-invalid={Boolean(errors.city)}
               aria-describedby={errors.city ? 'city-error' : undefined}
             />
-            {errors.city && <p id="city-error" role="alert" className="mt-1 text-sm text-red-600">{errors.city}</p>}
+            {errors.city && <p id="city-error" role="alert" className="mt-1 text-sm text-hot-deep">{errors.city}</p>}
           </div>
 
           <div>
@@ -131,7 +131,7 @@ export default function TechnicalDataStep({ formData, updateFormData, errors }: 
 
       {/* Posición y Características */}
       <div>
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Posición y Características Físicas</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Posición y Características Físicas</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <Label htmlFor="position">Posición principal *</Label>
@@ -150,7 +150,7 @@ export default function TechnicalDataStep({ formData, updateFormData, errors }: 
                 ))}
               </SelectContent>
             </Select>
-            {errors.position && <p id="position-error" role="alert" className="mt-1 text-sm text-red-600">{errors.position}</p>}
+            {errors.position && <p id="position-error" role="alert" className="mt-1 text-sm text-hot-deep">{errors.position}</p>}
           </div>
 
           <div>
@@ -187,7 +187,7 @@ export default function TechnicalDataStep({ formData, updateFormData, errors }: 
               aria-invalid={Boolean(errors.height)}
               aria-describedby={errors.height ? 'height-error' : undefined}
             />
-            {errors.height && <p id="height-error" role="alert" className="mt-1 text-sm text-red-600">{errors.height}</p>}
+            {errors.height && <p id="height-error" role="alert" className="mt-1 text-sm text-hot-deep">{errors.height}</p>}
           </div>
 
           <div>
@@ -203,7 +203,7 @@ export default function TechnicalDataStep({ formData, updateFormData, errors }: 
               aria-invalid={Boolean(errors.weight)}
               aria-describedby={errors.weight ? 'weight-error' : undefined}
             />
-            {errors.weight && <p id="weight-error" role="alert" className="mt-1 text-sm text-red-600">{errors.weight}</p>}
+            {errors.weight && <p id="weight-error" role="alert" className="mt-1 text-sm text-hot-deep">{errors.weight}</p>}
           </div>
 
           <div>
@@ -218,8 +218,8 @@ export default function TechnicalDataStep({ formData, updateFormData, errors }: 
               aria-invalid={Boolean(errors.wingspan)}
               aria-describedby={errors.wingspan ? 'wingspan-error' : 'wingspan-hint'}
             />
-            <p id="wingspan-hint" className="mt-1 text-xs text-gray-600">Introduce centímetros, sin comas ni apóstrofes (ej.: 190).</p>
-            {errors.wingspan && <p id="wingspan-error" role="alert" className="mt-1 text-sm text-red-600">{errors.wingspan}</p>}
+            <p id="wingspan-hint" className="mt-1 text-xs text-ink-soft">Introduce centímetros, sin comas ni apóstrofes (ej.: 190).</p>
+            {errors.wingspan && <p id="wingspan-error" role="alert" className="mt-1 text-sm text-hot-deep">{errors.wingspan}</p>}
           </div>
 
           <div>
@@ -243,7 +243,7 @@ export default function TechnicalDataStep({ formData, updateFormData, errors }: 
 
       {/* Información Deportiva */}
       <div>
-        <h3 className="text-lg font-semibold mb-4 text-gray-900">Trayectoria Deportiva</h3>
+        <h3 className="text-lg font-semibold mb-4 text-ink">Trayectoria Deportiva</h3>
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <Label htmlFor="currentLevel">Nivel actual</Label>

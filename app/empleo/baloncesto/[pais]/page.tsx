@@ -211,11 +211,11 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
 
   if (!data) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-paper-deep">
         <Navbar />
         <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">País no encontrado</h1>
-          <p className="text-gray-600 mb-8">No tenemos información sobre empleo de baloncesto en este país todavía.</p>
+          <h1 className="text-2xl font-bold text-ink mb-4">País no encontrado</h1>
+          <p className="text-ink-soft mb-8">No tenemos información sobre empleo de baloncesto en este país todavía.</p>
           <Link href="/oportunidades">
             <Button>Ver todas las oportunidades</Button>
           </Link>
@@ -225,24 +225,24 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       {/* Hero */}
-      <div className="bg-white border-b">
+      <div className="bg-paper border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-4">
-            <Link href="/" className="hover:text-gray-700">Inicio</Link>
+          <div className="flex items-center gap-2 text-sm text-ink-soft mb-4">
+            <Link href="/" className="hover:text-ink">Inicio</Link>
             <span>/</span>
-            <Link href="/oportunidades" className="hover:text-gray-700">Oportunidades</Link>
+            <Link href="/oportunidades" className="hover:text-ink">Oportunidades</Link>
             <span>/</span>
             <span>Baloncesto en {data.nombre}</span>
           </div>
 
-          <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl lg:text-4xl font-bold text-ink mb-4">
             Ofertas de empleo en baloncesto en {data.nombre}
           </h1>
-          <p className="text-lg text-gray-600 max-w-3xl">
+          <p className="text-lg text-ink-soft max-w-3xl">
             {data.descripcion}
           </p>
         </div>
@@ -254,21 +254,21 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
           <div className="lg:col-span-2 space-y-10">
             {/* Intro */}
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              <h2 className="text-2xl font-bold text-ink mb-4">
                 El mercado de baloncesto en {data.nombre}
               </h2>
-              <p className="text-gray-600 leading-relaxed">{data.mercado}</p>
+              <p className="text-ink-soft leading-relaxed">{data.mercado}</p>
             </section>
 
             {/* Ligas */}
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              <h2 className="text-2xl font-bold text-ink mb-4">
                 Principales ligas y competiciones
               </h2>
               <ul className="space-y-2">
                 {data.ligas.map((liga) => (
-                  <li key={liga} className="flex items-center gap-3 text-gray-700">
-                    <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
+                  <li key={liga} className="flex items-center gap-3 text-ink">
+                    <CheckCircle className="w-4 h-4 text-ink flex-shrink-0" />
                     {liga}
                   </li>
                 ))}
@@ -277,18 +277,18 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
 
             {/* Sample opportunities */}
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              <h2 className="text-2xl font-bold text-ink mb-6">
                 Tipos de oportunidades destacadas en {data.nombre}
               </h2>
               <div className="space-y-4">
                 {data.oportunidades.map((op, i) => (
-                  <Card key={i} className="hover:shadow-md transition-shadow">
+                  <Card key={i} className="hover: transition-shadow">
                     <CardHeader className="pb-2">
                       <div className="flex items-start justify-between gap-4">
                         <CardTitle className="text-lg">{op.title}</CardTitle>
                         <Badge variant="outline">{op.nivel}</Badge>
                       </div>
-                      <div className="flex items-center gap-4 text-sm text-gray-500 mt-1">
+                      <div className="flex items-center gap-4 text-sm text-ink-soft mt-1">
                         <span className="flex items-center gap-1">
                           <MapPin className="w-3 h-3" />
                           {op.ciudad}
@@ -300,7 +300,7 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-gray-600 text-sm">{op.descripcion}</p>
+                      <p className="text-ink-soft text-sm">{op.descripcion}</p>
                     </CardContent>
                   </Card>
                 ))}
@@ -318,7 +318,7 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
 
             {/* Ciudades */}
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              <h2 className="text-2xl font-bold text-ink mb-4">
                 Ciudades con mayor actividad en {data.nombre}
               </h2>
               <div className="flex flex-wrap gap-2">
@@ -334,18 +334,18 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
 
           {/* Sidebar CTA */}
           <div className="space-y-6">
-            <Card className="border-2 border-orange-200 bg-orange-50">
+            <Card className="border-2 border-ink bg-paper-deep">
               <CardHeader>
-                <CardTitle className="text-lg text-orange-800">
+                <CardTitle className="text-lg text-hot-deep">
                   ¿Buscas trabajo en el baloncesto?
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm text-orange-700">
+                <p className="text-sm text-hot">
                   Crea tu perfil gratuito en WorkHoops y accede a cientos de oportunidades
                   en {data.nombre} y toda Latinoamérica.
                 </p>
-                <ul className="space-y-2 text-sm text-orange-700">
+                <ul className="space-y-2 text-sm text-hot">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-orange-500" />
                     Perfil visible para clubes
@@ -360,7 +360,7 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
                   </li>
                 </ul>
                 <Link href="/registro">
-                  <Button className="w-full bg-orange-600 hover:bg-orange-700">
+                  <Button className="w-full bg-hot-deep hover:bg-hot-deep">
                     Crear perfil gratis
                   </Button>
                 </Link>
@@ -372,7 +372,7 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
                 <CardTitle className="text-lg">¿Eres un club o agencia?</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-ink-soft">
                   Publica tus ofertas y llega a los jugadores y entrenadores registrados en {data.nombre}.
                 </p>
                 <Link href="/publicar">
@@ -408,7 +408,7 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
       </div>
 
       {/* Bottom CTA */}
-      <div className="bg-gray-900 text-white">
+      <div className="bg-gray-900 text-paper">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
           <h2 className="text-2xl font-bold mb-4">
             La plataforma de empleo de baloncesto en {data.nombre}
@@ -419,12 +419,12 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/registro">
-              <Button size="lg" className="bg-orange-500 hover:bg-orange-600">
+              <Button size="lg" className="bg-orange-500 hover:bg-hot-deep">
                 Registrarse gratis
               </Button>
             </Link>
             <Link href="/oportunidades">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-gray-900">
+              <Button size="lg" variant="outline" className="border-white text-paper hover:bg-paper hover:text-ink">
                 Ver oportunidades
               </Button>
             </Link>

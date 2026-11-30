@@ -35,7 +35,7 @@ export default async function EditOpportunityPage({ params }: EditOpportunityPag
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       <EditOpportunityForm opportunity={opportunity} />
     </div>

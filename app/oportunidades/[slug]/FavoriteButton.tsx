@@ -64,7 +64,7 @@ export default function FavoriteButton({ opportunityId, isFavorited, isLoggedIn 
       size="sm"
       onClick={handleToggleFavorite}
       disabled={loading}
-      className={favorited ? 'text-red-500 border-red-500' : ''}
+      className={favorited ? 'text-hot-deep border-red-500' : ''}
     >
       <Heart className={`w-4 h-4 ${favorited ? 'fill-current' : ''}`} />
     </Button>

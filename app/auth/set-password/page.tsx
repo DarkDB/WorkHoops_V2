@@ -59,18 +59,18 @@ export default function SetPasswordPage() {
   }
 
   const ValidationItem = ({ valid, text }: { valid: boolean; text: string }) => (
-    <div className={`flex items-center gap-2 text-sm ${valid ? 'text-green-600' : 'text-gray-400'}`}>
+    <div className={`flex items-center gap-2 text-sm ${valid ? 'text-ink' : 'text-ink-soft'}`}>
       {valid ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
       {text}
     </div>
   )
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-50 to-white p-4">
+    <div className="min-h-screen flex items-center justify-center bg-paper-deep p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <div className="mx-auto w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mb-4">
-            <Lock className="w-6 h-6 text-orange-600" />
+          <div className="mx-auto w-12 h-12 bg-paper-deep flex items-center justify-center mb-4">
+            <Lock className="w-6 h-6 text-hot" />
           </div>
           <CardTitle className="text-2xl">Crea tu contraseña</CardTitle>
           <CardDescription>
@@ -87,7 +87,7 @@ export default function SetPasswordPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="password" className="block text-sm font-medium text-ink mb-1">
                 Nueva contraseña
               </label>
               <Input
@@ -103,7 +103,7 @@ export default function SetPasswordPage() {
             </div>
 
             <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-ink mb-1">
                 Confirmar contraseña
               </label>
               <Input
@@ -118,8 +118,8 @@ export default function SetPasswordPage() {
               />
             </div>
 
-            <div className="bg-gray-50 rounded-lg p-4 space-y-2">
-              <p className="text-sm font-medium text-gray-700 mb-2">Requisitos:</p>
+            <div className="bg-paper-deep p-4 space-y-2">
+              <p className="text-sm font-medium text-ink mb-2">Requisitos:</p>
               <ValidationItem valid={hasMinLength} text="Mínimo 8 caracteres" />
               <ValidationItem valid={hasUppercase} text="Al menos una mayúscula" />
               <ValidationItem valid={hasLowercase} text="Al menos una minúscula" />
@@ -129,7 +129,7 @@ export default function SetPasswordPage() {
 
             <Button 
               type="submit" 
-              className="w-full bg-orange-600 hover:bg-orange-700"
+              className="w-full bg-hot-deep hover:bg-hot-deep"
               disabled={loading || !isValid}
               data-testid="set-password-submit-btn"
             >

@@ -80,10 +80,10 @@ export default async function JugadorPublicPage({ params }: PageProps) {
   const firstName = profile.fullName.split(' ')[0]
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <ProfileViewTracker profileUserId={profile.user.id} profileType="jugador" />
       {/* Hero Section */}
-      <div className="bg-[#0f0f1a] text-white relative overflow-hidden">
+      <div className="bg-[#0f0f1a] text-paper relative overflow-hidden">
         {/* Background texture */}
         <div className="absolute inset-0 opacity-5">
           <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, #FF6B1A 0%, transparent 50%), radial-gradient(circle at 80% 20%, #FF6B1A 0%, transparent 40%)' }} />
@@ -97,7 +97,7 @@ export default async function JugadorPublicPage({ params }: PageProps) {
 
           <div className="flex flex-col items-center text-center">
             {/* Avatar */}
-            <div className="w-24 h-24 sm:w-28 sm:h-28 bg-gradient-to-br from-[#FF6B1A] to-orange-600 rounded-full flex items-center justify-center text-white text-4xl font-bold shadow-xl mb-4 flex-shrink-0">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 bg-hot flex items-center justify-center text-paper text-4xl font-bold mb-4 flex-shrink-0">
               {profile.fullName.charAt(0).toUpperCase()}
             </div>
 
@@ -107,22 +107,22 @@ export default async function JugadorPublicPage({ params }: PageProps) {
             {/* Badges row */}
             <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
               {profile.position && (
-                <span className="bg-[#FF6B1A] text-white text-sm font-semibold px-3 py-1 rounded-full">
+                <span className="bg-[#FF6B1A] text-paper text-sm font-semibold px-3 py-1">
                   {POSITION_LABELS[profile.position] || profile.position}
                 </span>
               )}
               {profile.availabilityStatus === 'AVAILABLE' && (
-                <span className="bg-green-600 text-white text-sm font-semibold px-3 py-1 rounded-full">
+                <span className="bg-ink text-paper text-sm font-semibold px-3 py-1">
                   Disponible
                 </span>
               )}
               {profile.availabilityStatus === 'OPEN_TO_OFFERS' && (
-                <span className="bg-yellow-500 text-white text-sm font-semibold px-3 py-1 rounded-full">
+                <span className="bg-yellow-500 text-paper text-sm font-semibold px-3 py-1">
                   Abierto a ofertas
                 </span>
               )}
               {isPro && (
-                <span className="bg-yellow-400 text-yellow-900 text-sm font-bold px-3 py-1 rounded-full">
+                <span className="bg-yellow-400 text-yellow-900 text-sm font-bold px-3 py-1">
                   ★ Pro
                 </span>
               )}
@@ -140,22 +140,22 @@ export default async function JugadorPublicPage({ params }: PageProps) {
           {/* Stats chips */}
           <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
             {profile.height && (
-              <span className="bg-white/10 text-white text-sm px-3 py-1.5 rounded-full">
+              <span className="bg-paper/10 text-paper text-sm px-3 py-1.5">
                 📏 {(profile.height / 100).toFixed(2).replace('.', '.')}m
               </span>
             )}
             {profile.currentLevel && (
-              <span className="bg-white/10 text-white text-sm px-3 py-1.5 rounded-full">
+              <span className="bg-paper/10 text-paper text-sm px-3 py-1.5">
                 🏆 {profile.currentLevel}
               </span>
             )}
             {profile.lastTeam && (
-              <span className="bg-white/10 text-white text-sm px-3 py-1.5 rounded-full">
+              <span className="bg-paper/10 text-paper text-sm px-3 py-1.5">
                 🏀 {profile.lastTeam}
               </span>
             )}
             {profile.internationalExperience && (
-              <span className="bg-white/10 text-white text-sm px-3 py-1.5 rounded-full">
+              <span className="bg-paper/10 text-paper text-sm px-3 py-1.5">
                 🌍 Exp. Internacional
               </span>
             )}
@@ -168,24 +168,24 @@ export default async function JugadorPublicPage({ params }: PageProps) {
 
         {/* Bio */}
         {profile.bio && (
-          <div className="bg-white rounded-xl p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-gray-900 mb-3">Sobre mí</h2>
-            <p className="text-gray-600 leading-relaxed whitespace-pre-wrap">{profile.bio}</p>
+          <div className="bg-paper p-6">
+            <h2 className="text-lg font-bold text-ink mb-3">Sobre mí</h2>
+            <p className="text-ink-soft leading-relaxed whitespace-pre-wrap">{profile.bio}</p>
           </div>
         )}
 
         {/* Position info */}
         {(profile.position || profile.secondaryPosition) && (
-          <div className="bg-white rounded-xl p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-gray-900 mb-3">Posición</h2>
+          <div className="bg-paper p-6">
+            <h2 className="text-lg font-bold text-ink mb-3">Posición</h2>
             <div className="flex flex-wrap gap-2">
               {profile.position && (
-                <span className="bg-orange-100 text-orange-800 font-semibold px-3 py-1 rounded-full text-sm">
+                <span className="bg-paper-deep text-hot-deep font-semibold px-3 py-1 text-sm">
                   {POSITION_LABELS[profile.position] || profile.position} (Principal)
                 </span>
               )}
               {profile.secondaryPosition && profile.secondaryPosition !== 'none' && (
-                <span className="bg-orange-50 text-orange-700 px-3 py-1 rounded-full text-sm border border-orange-200">
+                <span className="bg-paper-deep text-hot px-3 py-1 text-sm border border-ink">
                   {POSITION_LABELS[profile.secondaryPosition] || profile.secondaryPosition} (Secundaria)
                 </span>
               )}
@@ -207,14 +207,14 @@ export default async function JugadorPublicPage({ params }: PageProps) {
           if (!hasPreferences) return null
 
           return (
-            <div className="bg-white rounded-xl p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-gray-900 mb-3">Preferencias para encontrar equipo</h2>
-              <div className="space-y-2 text-sm text-gray-600">
-                {profile.nationality && <p><span className="font-medium text-gray-900">Nacionalidad:</span> {profile.nationality}</p>}
-                {passport && profile.euPassportStatus !== 'NOT_PROVIDED' && <p><span className="font-medium text-gray-900">Pasaporte UE:</span> {passport}</p>}
-                {profile.targetCountries.length > 0 && <p><span className="font-medium text-gray-900">Países de interés:</span> {profile.targetCountries.join(', ')}</p>}
-                {relocation && profile.relocationPreference !== 'NOT_PROVIDED' && <p><span className="font-medium text-gray-900">Movilidad:</span> {relocation}</p>}
-                {profile.isStudent !== null && <p><span className="font-medium text-gray-900">Estudia actualmente:</span> {profile.isStudent ? 'Sí' : 'No'}</p>}
+            <div className="bg-paper p-6">
+              <h2 className="text-lg font-bold text-ink mb-3">Preferencias para encontrar equipo</h2>
+              <div className="space-y-2 text-sm text-ink-soft">
+                {profile.nationality && <p><span className="font-medium text-ink">Nacionalidad:</span> {profile.nationality}</p>}
+                {passport && profile.euPassportStatus !== 'NOT_PROVIDED' && <p><span className="font-medium text-ink">Pasaporte UE:</span> {passport}</p>}
+                {profile.targetCountries.length > 0 && <p><span className="font-medium text-ink">Países de interés:</span> {profile.targetCountries.join(', ')}</p>}
+                {relocation && profile.relocationPreference !== 'NOT_PROVIDED' && <p><span className="font-medium text-ink">Movilidad:</span> {relocation}</p>}
+                {profile.isStudent !== null && <p><span className="font-medium text-ink">Estudia actualmente:</span> {profile.isStudent ? 'Sí' : 'No'}</p>}
               </div>
             </div>
           )
@@ -222,13 +222,13 @@ export default async function JugadorPublicPage({ params }: PageProps) {
 
         {/* Playing style */}
         {playingStyles.length > 0 && (
-          <div className="bg-white rounded-xl p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-gray-900 mb-3">Estilo de juego</h2>
+          <div className="bg-paper p-6">
+            <h2 className="text-lg font-bold text-ink mb-3">Estilo de juego</h2>
             <div className="flex flex-wrap gap-2">
               {playingStyles.map((style) => (
                 <span
                   key={style}
-                  className="bg-[#FF6B1A] text-white text-sm font-medium px-3 py-1.5 rounded-full"
+                  className="bg-[#FF6B1A] text-paper text-sm font-medium px-3 py-1.5"
                 >
                   {style}
                 </span>
@@ -239,13 +239,13 @@ export default async function JugadorPublicPage({ params }: PageProps) {
 
         {/* Video */}
         {profile.videoUrl && (
-          <div className="bg-white rounded-xl p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-gray-900 mb-3">Video de highlights</h2>
+          <div className="bg-paper p-6">
+            <h2 className="text-lg font-bold text-ink mb-3">Video de highlights</h2>
             <a
               href={profile.videoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-paper font-medium px-4 py-2 transition-colors"
             >
               ▶ Ver highlights
             </a>
@@ -253,26 +253,26 @@ export default async function JugadorPublicPage({ params }: PageProps) {
         )}
 
         {/* CTA for clubs */}
-        <div className="bg-orange-50 border border-orange-200 rounded-xl p-6 sm:p-8 text-center">
+        <div className="bg-paper-deep border border-ink p-6 sm:p-8 text-center">
           <Trophy className="w-8 h-8 text-[#FF6B1A] mx-auto mb-3" />
-          <h2 className="text-xl font-bold text-gray-900 mb-2">
+          <h2 className="text-xl font-bold text-ink mb-2">
             ¿Eres un club interesado en {firstName}?
           </h2>
-          <p className="text-gray-600 text-sm mb-5">
+          <p className="text-ink-soft text-sm mb-5">
             Regístrate gratis para enviar un mensaje directo a este jugador
           </p>
           <Link
             href={`/auth/register?redirect=/jugador/${params.slug}`}
-            className="inline-block bg-[#FF6B1A] hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors shadow-md"
+            className="inline-block bg-[#FF6B1A] hover:bg-hot-deep text-paper font-semibold px-6 py-3 transition-colors"
           >
             Contactar con este jugador →
           </Link>
-          <p className="text-xs text-gray-400 mt-3">Sin compromisos. Gratis para clubes.</p>
+          <p className="text-xs text-ink-soft mt-3">Sin compromisos. Gratis para clubes.</p>
         </div>
 
         {/* Footer link */}
         <div className="text-center pb-6">
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-ink-soft">
             Perfil creado en{' '}
             <Link href="/" className="text-[#FF6B1A] font-semibold hover:underline">
               WorkHoops
