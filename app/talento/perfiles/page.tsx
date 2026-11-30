@@ -171,7 +171,7 @@ export default function PerfilesPage() {
       return <Badge className="bg-paper-deep text-ink">Disponible</Badge>
     }
     if (status === 'OPEN_TO_OFFERS') {
-      return <Badge className="bg-blue-100 text-official">Abierto a ofertas</Badge>
+      return <Badge className="bg-paper-deep text-official">Abierto a ofertas</Badge>
     }
     if (status === 'NOT_AVAILABLE') {
       return <Badge className="bg-paper-deep text-ink">No disponible</Badge>

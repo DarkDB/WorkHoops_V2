@@ -137,7 +137,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
       return <Badge className="bg-paper-deep text-ink">Disponible</Badge>
     }
     if (status === 'OPEN_TO_OFFERS') {
-      return <Badge className="bg-blue-100 text-official">Abierto a ofertas</Badge>
+      return <Badge className="bg-paper-deep text-official">Abierto a ofertas</Badge>
     }
     if (status === 'NOT_AVAILABLE') {
       return <Badge className="bg-paper-deep text-ink">No disponible</Badge>
@@ -190,7 +190,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
 
   const getSkillColor = (value: number) => {
     if (value >= 4) return 'bg-ink'
-    if (value >= 3) return 'bg-blue-500'
+    if (value >= 3) return 'bg-official'
     return 'bg-ink-soft'
   }
 
@@ -276,7 +276,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                         {profile.fullName}
                       </h1>
                       {profile.verified && (
-                        <Badge className="bg-blue-100 text-official">
+                        <Badge className="bg-paper-deep text-official">
                           <CheckCircle className="w-3 h-3 mr-1" />
                           Verificado
                         </Badge>
@@ -629,7 +629,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {isCoach && (profile as any).nationalTeamExp && (
                     <div>
-                      <Badge className="bg-blue-100 text-official">
+                      <Badge className="bg-paper-deep text-official">
                         <Award className="w-3 h-3 mr-1" />
                         Experiencia en selecciones nacionales
                       </Badge>
@@ -637,7 +637,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {!isCoach && (profile as any).hasLicense && (
                     <div>
-                      <Badge className="bg-blue-100 text-official">
+                      <Badge className="bg-paper-deep text-official">
                         <CheckCircle className="w-3 h-3 mr-1" />
                         Licencia federativa
                       </Badge>

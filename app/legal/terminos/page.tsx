@@ -265,7 +265,7 @@ export default function TerminosPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="bg-paper-deep border border-hot-deep p-4">
-                <h4 className="font-semibold text-red-800 mb-2">Exclusiones importantes:</h4>
+                <h4 className="font-semibold text-hot-deep mb-2">Exclusiones importantes:</h4>
                 <ul className="list-disc list-inside text-hot-deep space-y-1 text-sm">
                   <li>No somos responsables del contenido publicado por terceros</li>
                   <li>No garantizamos que obtendrás empleo o oportunidades</li>

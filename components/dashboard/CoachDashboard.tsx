@@ -56,9 +56,9 @@ const getStatusColor = (status: string) => {
     case 'aceptada':
       return 'bg-paper-deep text-ink'
     case 'en_revision':
-      return 'bg-blue-100 text-official'
+      return 'bg-paper-deep text-official'
     case 'rechazada':
-      return 'bg-red-100 text-red-800'
+      return 'bg-paper-deep text-hot-deep'
     default:
       return 'bg-paper-deep text-ink'
   }
@@ -161,26 +161,26 @@ export default function CoachDashboard({ applications, recommendations, coachPro
       <div className="space-y-6">
         <Card className="bg-paper-deep border-official">
           <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2 text-blue-900">
+            <CardTitle className="text-base flex items-center gap-2 text-official">
               <GraduationCap className="w-5 h-5" />
               Tu perfil profesional
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             <div>
-              <p className="text-blue-700 font-medium">Nivel actual</p>
-              <p className="text-blue-900">{coachProfile?.currentLevel || 'No definido'}</p>
+              <p className="text-official font-medium">Nivel actual</p>
+              <p className="text-official">{coachProfile?.currentLevel || 'No definido'}</p>
             </div>
             <div>
-              <p className="text-blue-700 font-medium">Disponibilidad</p>
-              <p className="text-blue-900">{coachProfile?.availability || 'No definida'}</p>
+              <p className="text-official font-medium">Disponibilidad</p>
+              <p className="text-official">{coachProfile?.availability || 'No definida'}</p>
             </div>
             <div>
-              <p className="text-blue-700 font-medium">Objetivo</p>
-              <p className="text-blue-900">{coachProfile?.currentGoal || 'Sin objetivo configurado'}</p>
+              <p className="text-official font-medium">Objetivo</p>
+              <p className="text-official">{coachProfile?.currentGoal || 'Sin objetivo configurado'}</p>
             </div>
             <Link href="/profile/complete">
-              <Button variant="outline" className="w-full mt-2 border-blue-300 text-blue-900 hover:bg-blue-100">
+              <Button variant="outline" className="w-full mt-2 border-official text-official hover:bg-paper-deep">
                 <CheckCircle2 className="w-4 h-4 mr-2" />
                 Actualizar perfil de entrenador
               </Button>

@@ -118,7 +118,7 @@ export function NotificationBell() {
         <Button variant="ghost" size="sm" className="relative">
           <Bell className="w-5 h-5 text-ink-soft" />
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 bg-red-500 text-paper text-xs w-5 h-5 flex items-center justify-center font-semibold animate-pulse">
+            <span className="absolute -top-1 -right-1 bg-hot text-paper text-xs w-5 h-5 flex items-center justify-center font-semibold animate-pulse">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}
@@ -171,7 +171,7 @@ export function NotificationBell() {
                         {!notification.read && (
                           <button
                             onClick={() => markAsRead(notification.id)}
-                            className="flex-shrink-0 text-official hover:text-blue-700"
+                            className="flex-shrink-0 text-official hover:text-official"
                             title="Marcar como leída"
                           >
                             <Check className="w-4 h-4" />
@@ -198,7 +198,7 @@ export function NotificationBell() {
                               markAsRead(notification.id)
                               setIsOpen(false)
                             }}
-                            className="text-xs text-official hover:text-blue-700 font-medium"
+                            className="text-xs text-official hover:text-official font-medium"
                           >
                             Ver detalles →
                           </Link>
@@ -218,7 +218,7 @@ export function NotificationBell() {
             <Link
               href="/dashboard"
               onClick={() => setIsOpen(false)}
-              className="text-sm text-official hover:text-blue-700 font-medium"
+              className="text-sm text-official hover:text-official font-medium"
             >
               Ver todas las notificaciones
             </Link>

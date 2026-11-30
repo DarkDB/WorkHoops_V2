@@ -69,7 +69,7 @@ export default function AdminUsersManager({ users }: AdminUsersManagerProps) {
       case 'admin':
         return 'bg-paper-deep text-official'
       case 'club':
-        return 'bg-blue-100 text-official'
+        return 'bg-paper-deep text-official'
       case 'agencia':
         return 'bg-paper-deep text-ink'
       case 'jugador':
@@ -291,7 +291,7 @@ export default function AdminUsersManager({ users }: AdminUsersManagerProps) {
                           </div>
                         )}
                         {user.clubAgencyProfile && (
-                          <div className="mt-2 text-xs bg-paper-deep text-blue-700 px-2 py-1 rounded inline-block">
+                          <div className="mt-2 text-xs bg-paper-deep text-official px-2 py-1 rounded inline-block">
                             Perfil de club: {user.clubAgencyProfile.organizationType}
                           </div>
                         )}

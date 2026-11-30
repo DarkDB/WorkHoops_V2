@@ -321,7 +321,7 @@ export default function PlanesPage() {
           
           <div className="grid md:grid-cols-3 gap-8">
             <div className="space-y-4">
-              <div className="w-12 h-12 bg-blue-100 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 bg-paper-deep flex items-center justify-center mx-auto">
                 <Users className="w-6 h-6 text-official" />
               </div>
               <h3 className="text-lg font-semibold">Volumen</h3>

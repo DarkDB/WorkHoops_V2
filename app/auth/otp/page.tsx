@@ -134,7 +134,7 @@ function OtpForm() {
           {step === 'email' && (
             <div className="bg-paper-deep border border-official p-4 mb-6">
               <h4 className="font-medium text-official mb-2">¿Cómo funciona?</h4>
-              <ol className="text-sm text-blue-700 space-y-1 list-decimal list-inside">
+              <ol className="text-sm text-official space-y-1 list-decimal list-inside">
                 <li>Escribe tu email registrado</li>
                 <li>Recibirás un código de 6 dígitos</li>
                 <li>Introduce el código y crea tu nueva contraseña</li>

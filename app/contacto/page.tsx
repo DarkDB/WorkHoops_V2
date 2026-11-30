@@ -82,7 +82,7 @@ export default function ContactoPage() {
                 <span>Respuesta en 24h</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Users className="w-4 h-4 text-blue-500" />
+                <Users className="w-4 h-4 text-official" />
                 <span>Soporte humano</span>
               </div>
               <div className="flex items-center space-x-2">

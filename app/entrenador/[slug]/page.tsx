@@ -171,7 +171,7 @@ export default async function EntrenadorPublicPage({ params }: PageProps) {
               {categoriesCoached.map((cat) => (
                 <span
                   key={cat}
-                  className="bg-blue-100 text-official text-sm font-medium px-3 py-1.5"
+                  className="bg-paper-deep text-official text-sm font-medium px-3 py-1.5"
                 >
                   {cat}
                 </span>
@@ -220,7 +220,7 @@ export default async function EntrenadorPublicPage({ params }: PageProps) {
               href={profile.videoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-paper font-medium px-4 py-2 transition-colors"
+              className="inline-flex items-center gap-2 bg-hot hover:bg-hot text-paper font-medium px-4 py-2 transition-colors"
             >
               ▶ Ver presentación
             </a>

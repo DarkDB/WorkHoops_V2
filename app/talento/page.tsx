@@ -207,7 +207,7 @@ export default function TalentoPage() {
                   <span>Perfil siempre gratuito</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Shield className="w-4 h-4 text-blue-500" />
+                  <Shield className="w-4 h-4 text-official" />
                   <span>Verificación disponible</span>
                 </div>
                 <div className="flex items-center space-x-2">

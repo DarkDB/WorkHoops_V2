@@ -129,7 +129,7 @@ export default function SkillsStep({ formData, updateFormData }: SkillsStepProps
       {/* Habilidades Defensivas */}
       <Card className="p-6">
         <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
-          <span className="w-2 h-8 bg-red-500 rounded mr-3"></span>
+          <span className="w-2 h-8 bg-hot rounded mr-3"></span>
           Habilidades Defensivas
         </h3>
         <div className="space-y-6">

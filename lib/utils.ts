@@ -108,23 +108,23 @@ export function getApplicationStateLabel(state: string): string {
 
 export function getApplicationStateColor(state: string): string {
   const colors: Record<string, string> = {
-    pendiente: 'bg-blue-100 text-blue-800',
-    en_revision: 'bg-yellow-100 text-yellow-800',
-    vista: 'bg-purple-100 text-purple-800',
-    rechazada: 'bg-red-100 text-red-800',
-    aceptada: 'bg-green-100 text-green-800',
+    pendiente: 'bg-paper-deep text-ink border-ink',
+    en_revision: 'bg-paper-deep text-ink border-ink',
+    vista: 'bg-paper-deep text-ink-soft border-ink',
+    rechazada: 'bg-paper-deep text-ink-soft border-ink-soft',
+    aceptada: 'bg-ink text-paper border-ink',
   }
-  return colors[state] || 'bg-gray-100 text-gray-800'
+  return colors[state] || 'bg-paper-deep text-ink border-ink'
 }
 
 export function getOpportunityTypeColor(type: string): string {
   const colors: Record<string, string> = {
-    empleo: 'bg-green-100 text-green-800',
-    prueba: 'bg-blue-100 text-blue-800',
-    torneo: 'bg-purple-100 text-purple-800',
-    clinica: 'bg-indigo-100 text-indigo-800',
-    beca: 'bg-orange-100 text-orange-800',
-    patrocinio: 'bg-pink-100 text-pink-800',
+    empleo: 'bg-ink text-paper border-ink',
+    prueba: 'bg-official text-paper border-official',
+    torneo: 'bg-paper text-ink border-ink',
+    clinica: 'bg-paper text-ink border-ink',
+    beca: 'bg-paper text-ink border-ink',
+    patrocinio: 'bg-paper text-ink border-ink',
   }
-  return colors[type] || 'bg-gray-100 text-gray-800'
+  return colors[type] || 'bg-paper-deep text-ink border-ink'
 }

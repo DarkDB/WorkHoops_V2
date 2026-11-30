@@ -255,7 +255,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
                   </Badge>
                 )}
                 {isExpired ? (
-                  <Badge className="border-hot-deep bg-paper-deep text-red-800 hover:bg-paper-deep">
+                  <Badge className="border-hot-deep bg-paper-deep text-hot-deep hover:bg-paper-deep">
                     <Clock className="mr-1 h-3.5 w-3.5" />
                     Plazo cerrado
                   </Badge>

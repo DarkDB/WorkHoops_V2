@@ -94,7 +94,7 @@ const leadStatusLabel: Record<LeadStatus, string> = {
 }
 
 const leadStatusClass: Record<LeadStatus, string> = {
-  NEW: 'bg-blue-100 text-official',
+  NEW: 'bg-paper-deep text-official',
   REVIEWED: 'bg-paper-deep text-hot-deep',
   CONTACTED: 'bg-paper-deep text-ink',
   REJECTED: 'bg-paper-deep text-ink'
@@ -255,7 +255,7 @@ export default function DashboardClubAgency({
       case 'borrador':
         return 'bg-paper-deep text-ink'
       case 'cerrada':
-        return 'bg-red-100 text-red-800'
+        return 'bg-paper-deep text-hot-deep'
       default:
         return 'bg-paper-deep text-ink'
     }
@@ -328,7 +328,7 @@ export default function DashboardClubAgency({
                 <p className="text-sm font-medium text-ink-soft">Candidaturas</p>
                 <p className="text-3xl font-bold text-ink">{totalApplications}</p>
               </div>
-              <div className="w-12 h-12 bg-blue-100 flex items-center justify-center">
+              <div className="w-12 h-12 bg-paper-deep flex items-center justify-center">
                 <Users className="w-6 h-6 text-official" />
               </div>
             </div>
@@ -479,7 +479,7 @@ export default function DashboardClubAgency({
                             <Button variant="ghost" size="sm">Ver</Button>
                           </Link>
                           <Link href={`/oportunidades/${opportunity.slug}/edit`}>
-                            <Button variant="ghost" size="sm" className="text-official hover:text-blue-700">
+                            <Button variant="ghost" size="sm" className="text-official hover:text-official">
                               Editar
                             </Button>
                           </Link>

@@ -496,7 +496,7 @@ export default async function DashboardPage() {
               {publicProfileUrl && (
                 <>
                   <Link href={publicProfileUrl} target="_blank">
-                    <Button variant="outline" className="border-green-400 text-ink hover:bg-paper-deep">
+                    <Button variant="outline" className="border-ink text-ink hover:bg-paper-deep">
                       <ExternalLink className="w-4 h-4 mr-2" />
                       Ver mi perfil público
                     </Button>

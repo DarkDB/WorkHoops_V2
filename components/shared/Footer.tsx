@@ -118,7 +118,7 @@ export function Footer() {
 
             <div className="flex items-center space-x-3 p-4 bg-ink/50">
               <div className="flex-shrink-0">
-                <Lock className="w-6 h-6 text-blue-500" />
+                <Lock className="w-6 h-6 text-official" />
               </div>
               <div>
                 <p className="text-xs font-semibold text-paper">Datos Seguros</p>

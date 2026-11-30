@@ -126,7 +126,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
                     </Badge>
                   )}
                   {club.verified && (
-                    <Badge variant="outline" className="bg-paper-deep text-blue-700 border-official">
+                    <Badge variant="outline" className="bg-paper-deep text-official border-official">
                       <CheckCircle className="w-3 h-3 mr-1" />
                       Verificado
                     </Badge>

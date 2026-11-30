@@ -177,7 +177,7 @@ export function DashboardAnalytics() {
 
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Eye className="w-4 h-4 text-blue-500" />
+                  <Eye className="w-4 h-4 text-official" />
                   <span className="text-sm">Vistas</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -338,7 +338,7 @@ export function DashboardAnalytics() {
             <div className="bg-paper-deep p-4">
               <div className="flex items-center gap-2 mb-2">
                 <Eye className="w-5 h-5 text-official" />
-                <span className="text-sm font-medium text-blue-900">Vistas</span>
+                <span className="text-sm font-medium text-official">Vistas</span>
               </div>
               <div className="text-3xl font-bold text-official">
                 {analytics.viewedApplications || 0}
@@ -358,7 +358,7 @@ export function DashboardAnalytics() {
             <div className="bg-paper-deep p-4">
               <div className="flex items-center gap-2 mb-2">
                 <XCircle className="w-5 h-5 text-hot-deep" />
-                <span className="text-sm font-medium text-red-900">Rechazadas</span>
+                <span className="text-sm font-medium text-hot-deep">Rechazadas</span>
               </div>
               <div className="text-3xl font-bold text-hot-deep">
                 {analytics.rejectedApplications || 0}

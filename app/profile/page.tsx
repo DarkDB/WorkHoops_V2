@@ -89,7 +89,7 @@ export default async function ProfilePage() {
                     <div className="flex items-center space-x-2">
                       <h2 className="text-2xl font-bold text-ink">{user.name || 'Usuario'}</h2>
                       {user.verified && (
-                        <Badge className="bg-blue-100 text-official">
+                        <Badge className="bg-paper-deep text-official">
                           <CheckCircle className="w-3 h-3 mr-1" />
                           Verificado
                         </Badge>

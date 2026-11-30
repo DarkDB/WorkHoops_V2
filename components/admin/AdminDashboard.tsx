@@ -46,7 +46,7 @@ export default function AdminDashboard({
                 <p className="text-sm font-medium text-ink-soft">Total Usuarios</p>
                 <p className="text-3xl font-bold text-ink">{totalUsers}</p>
               </div>
-              <div className="w-12 h-12 bg-blue-100 flex items-center justify-center">
+              <div className="w-12 h-12 bg-paper-deep flex items-center justify-center">
                 <Users className="w-6 h-6 text-official" />
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function AdminDashboard({
               Administra usuarios, suscripciones y pagos en el sistema.
             </p>
             <Link href="/admin/users">
-              <Button className="w-full bg-official hover:bg-blue-700">
+              <Button className="w-full bg-official hover:bg-official">
                 Ver usuarios
               </Button>
             </Link>

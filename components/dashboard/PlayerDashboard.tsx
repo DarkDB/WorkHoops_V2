@@ -65,9 +65,9 @@ const getStatusColor = (status: string) => {
     case 'aceptada':
       return 'bg-paper-deep text-ink'
     case 'en_revision':
-      return 'bg-blue-100 text-official'
+      return 'bg-paper-deep text-official'
     case 'rechazada':
-      return 'bg-red-100 text-red-800'
+      return 'bg-paper-deep text-hot-deep'
     default:
       return 'bg-paper-deep text-ink'
   }
@@ -146,7 +146,7 @@ export default function PlayerDashboard({ applications, recommendations, interes
                       <Badge className="bg-paper-deep text-hot-deep border-ink">Nuevo</Badge>
                     )}
                   </div>
-                  <div className="flex items-center space-x-2 mt-3 pt-3 border-t border-orange-100">
+                  <div className="flex items-center space-x-2 mt-3 pt-3 border-t border-hot">
                     <Link href="/oportunidades" className="flex-1">
                       <Button size="sm" className="w-full bg-hot-deep hover:bg-hot-deep text-paper">
                         <Star className="w-3 h-3 mr-2" />
