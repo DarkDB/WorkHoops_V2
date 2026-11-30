@@ -17,7 +17,7 @@ export default async function AdminResourcesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       <AdminResourcesManager />
     </div>

@@ -246,7 +246,7 @@ export default function AdminResourcesManager() {
       <div className="flex justify-between items-center">
         <div>
           <h2 className="text-2xl font-bold">Gestión de Recursos</h2>
-          <p className="text-gray-600">Administra el contenido del blog</p>
+          <p className="text-ink-soft">Administra el contenido del blog</p>
         </div>
         <Button onClick={handleCreate}>
           <Plus className="w-4 h-4 mr-2" />
@@ -259,7 +259,7 @@ export default function AdminResourcesManager() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="md:col-span-2">
               <div className="relative">
-                <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                <Search className="absolute left-3 top-3 h-4 w-4 text-ink-soft" />
                 <Input
                   placeholder="Buscar..."
                   value={searchTerm}
@@ -330,8 +330,8 @@ export default function AdminResourcesManager() {
                             {resource.status === 'published' ? <><Eye className="w-3 h-3 mr-1" />Publicado</> : <><EyeOff className="w-3 h-3 mr-1" />Borrador</>}
                           </Badge>
                         </div>
-                        <p className="text-sm text-gray-600 mb-2">{resource.excerpt}</p>
-                        <div className="flex items-center gap-4 text-xs text-gray-500">
+                        <p className="text-sm text-ink-soft mb-2">{resource.excerpt}</p>
+                        <div className="flex items-center gap-4 text-xs text-ink-soft">
                           <span>{resource.author}</span>
                           <span>•</span>
                           <span>{resource.readTime} min</span>

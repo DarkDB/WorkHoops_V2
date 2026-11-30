@@ -26,7 +26,7 @@ export default async function AdminPage() {
   ])
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       <AdminDashboard 
         totalUsers={totalUsers}

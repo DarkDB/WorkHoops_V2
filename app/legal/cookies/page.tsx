@@ -148,10 +148,10 @@ export default function CookiesPage() {
               </div>
 
               {/* Cookies de funcionalidad */}
-              <div className="border-l-4 border-purple-500 pl-4">
+              <div className="border-l-4 border-ink pl-4">
                 <div className="flex items-center space-x-2 mb-2">
-                  <Target className="w-5 h-5 text-purple-500" />
-                  <h4 className="font-semibold text-purple-700">Cookies de Funcionalidad</h4>
+                  <Target className="w-5 h-5 text-official" />
+                  <h4 className="font-semibold text-official">Cookies de Funcionalidad</h4>
                 </div>
                 <p className="text-ink-soft text-sm mb-2">
                   Permiten recordar las elecciones que haces para proporcionarte funciones mejoradas y personales.
@@ -269,8 +269,8 @@ export default function CookiesPage() {
                 </div>
               </div>
 
-              <div className="bg-yellow-50 border border-yellow-200 p-4">
-                <p className="text-yellow-800 text-sm">
+              <div className="bg-paper-deep border border-ink p-4">
+                <p className="text-hot-deep text-sm">
                   <strong>Nota importante:</strong> Deshabilitar ciertas cookies puede afectar 
                   la funcionalidad de WorkHoops. Las cookies técnicas no se pueden desactivar 
                   ya que son necesarias para el funcionamiento básico del sitio.

@@ -364,7 +364,7 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
               <div className="grid sm:grid-cols-2 gap-3">
                 {data.habilidades.map((skill) => (
                   <div key={skill} className="flex items-center gap-3 p-3 bg-paper border">
-                    <Star className="w-4 h-4 text-orange-500 flex-shrink-0" />
+                    <Star className="w-4 h-4 text-hot flex-shrink-0" />
                     <span className="text-ink text-sm">{skill}</span>
                   </div>
                 ))}
@@ -455,15 +455,15 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
                 </p>
                 <ul className="space-y-2 text-sm text-hot">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-orange-500" />
+                    <CheckCircle className="w-4 h-4 text-hot" />
                     Perfil con stats y vídeos
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-orange-500" />
+                    <CheckCircle className="w-4 h-4 text-hot" />
                     Visible para scouts y clubes
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-orange-500" />
+                    <CheckCircle className="w-4 h-4 text-hot" />
                     Notificaciones de ofertas
                   </li>
                 </ul>
@@ -533,18 +533,18 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
       </div>
 
       {/* Bottom CTA */}
-      <div className="bg-gray-900 text-paper">
+      <div className="bg-ink text-paper">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
           <h2 className="text-2xl font-bold mb-4">
             Encuentra tu próximo equipo como {data.nombreFormal}
           </h2>
-          <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
+          <p className="text-ink-soft mb-8 max-w-2xl mx-auto">
             WorkHoops es la plataforma de referencia para jugadores de baloncesto hispanohablantes.
             Regístrate gratis y accede a ofertas de clubs de España, México, Argentina y más.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/registro">
-              <Button size="lg" className="bg-orange-500 hover:bg-hot-deep">
+              <Button size="lg" className="bg-hot hover:bg-hot-deep">
                 Crear mi perfil
               </Button>
             </Link>

@@ -113,7 +113,7 @@ export default async function ProfilePage() {
 
                   {user.role === 'admin' && (
                     <div className="flex items-center text-ink">
-                      <Shield className="w-5 h-5 mr-3 text-orange-500" />
+                      <Shield className="w-5 h-5 mr-3 text-hot" />
                       <span className="text-hot font-medium">Administrador del sistema</span>
                     </div>
                   )}
@@ -270,7 +270,7 @@ export default async function ProfilePage() {
             )}
 
             {((isPlayer && !user.talentProfile) || (isCoach && !user.coachProfile)) && (
-              <Card className="mt-6 bg-yellow-50 border-yellow-200">
+              <Card className="mt-6 bg-paper-deep border-ink">
                 <CardContent className="p-6">
                   <h3 className="font-semibold text-ink mb-2">
                     {isCoach ? 'Completa tu perfil de entrenador' : 'Completa tu perfil de jugador'}

@@ -278,7 +278,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
             {club.opportunities.length === 0 && (
               <Card>
                 <CardContent className="p-8 text-center">
-                  <Briefcase className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+                  <Briefcase className="w-12 h-12 mx-auto mb-3 text-ink-soft" />
                   <p className="text-ink-soft">
                     Este club no tiene ofertas activas en este momento
                   </p>
@@ -345,7 +345,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
                 {!canContact && (
                   <div className="mt-4 p-3 bg-paper-deep border border-ink">
                     <p className="text-xs text-ink-soft">
-                      <CheckCircle className="w-4 h-4 inline mr-1 text-orange-500" />
+                      <CheckCircle className="w-4 h-4 inline mr-1 text-hot" />
                       Información de contacto visible solo para usuarios con plan Pro
                     </p>
                   </div>

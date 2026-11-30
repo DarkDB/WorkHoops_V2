@@ -105,17 +105,17 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'publicada':
-        return 'bg-green-100 text-green-800'
+        return 'bg-paper-deep text-ink'
       case 'borrador':
-        return 'bg-yellow-100 text-yellow-800'
+        return 'bg-paper-deep text-hot-deep'
       case 'cerrada':
         return 'bg-red-100 text-red-800'
       case 'pendiente':
-        return 'bg-blue-100 text-blue-800'
+        return 'bg-blue-100 text-official'
       case 'suspendida':
-        return 'bg-orange-100 text-orange-800'
+        return 'bg-paper-deep text-hot-deep'
       default:
-        return 'bg-gray-100 text-gray-800'
+        return 'bg-paper-deep text-ink'
     }
   }
 
@@ -146,37 +146,37 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
             Volver al panel
           </Button>
         </Link>
-        <h1 className="text-3xl font-bold text-gray-900 flex items-center">
+        <h1 className="text-3xl font-bold text-ink flex items-center">
           <Briefcase className="w-8 h-8 mr-3 text-workhoops-accent" />
           Gestión de Ofertas
         </h1>
-        <p className="text-gray-600 mt-2">Revisa y administra todas las oportunidades publicadas</p>
+        <p className="text-ink-soft mt-2">Revisa y administra todas las oportunidades publicadas</p>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Total</p>
+            <p className="text-sm text-ink-soft">Total</p>
             <p className="text-2xl font-bold">{stats.total}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Publicadas</p>
-            <p className="text-2xl font-bold text-green-600">{stats.publicada}</p>
+            <p className="text-sm text-ink-soft">Publicadas</p>
+            <p className="text-2xl font-bold text-ink">{stats.publicada}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Borradores</p>
-            <p className="text-2xl font-bold text-yellow-600">{stats.borrador}</p>
+            <p className="text-sm text-ink-soft">Borradores</p>
+            <p className="text-2xl font-bold text-hot-deep">{stats.borrador}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Cerradas</p>
-            <p className="text-2xl font-bold text-red-600">{stats.cerrada}</p>
+            <p className="text-sm text-ink-soft">Cerradas</p>
+            <p className="text-2xl font-bold text-hot-deep">{stats.cerrada}</p>
           </CardContent>
         </Card>
       </div>
@@ -187,7 +187,7 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-soft w-4 h-4" />
                 <Input
                   placeholder="Buscar por título, ciudad o autor..."
                   value={searchTerm}
@@ -223,23 +223,23 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
         </CardHeader>
         <CardContent>
           {filteredOpportunities.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
-              <Briefcase className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+            <div className="text-center py-8 text-ink-soft">
+              <Briefcase className="w-12 h-12 mx-auto mb-3 text-ink-soft" />
               <p>No se encontraron ofertas</p>
             </div>
           ) : (
             <div className="space-y-4">
               {filteredOpportunities.map((opportunity) => (
-                <div key={opportunity.id} className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                <div key={opportunity.id} className="border border-ink p-4 hover:bg-paper-deep transition-colors">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1">
                       <div className="flex items-center space-x-2 mb-2">
-                        <h3 className="font-semibold text-gray-900">{opportunity.title}</h3>
+                        <h3 className="font-semibold text-ink">{opportunity.title}</h3>
                         <Badge className={getStatusColor(opportunity.status)}>
                           {getStatusLabel(opportunity.status)}
                         </Badge>
                       </div>
-                      <div className="flex flex-wrap gap-3 text-sm text-gray-600">
+                      <div className="flex flex-wrap gap-3 text-sm text-ink-soft">
                         <div className="flex items-center">
                           <MapPin className="w-4 h-4 mr-1" />
                           {opportunity.city}
@@ -254,15 +254,15 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
                         </div>
                       </div>
                       {opportunity.organization && (
-                        <div className="mt-2 text-sm text-gray-500">
+                        <div className="mt-2 text-sm text-ink-soft">
                           Organización: {opportunity.organization.name}
                         </div>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-                    <div className="text-sm text-gray-600">
+                  <div className="flex items-center justify-between pt-3 border-t border-ink/15">
+                    <div className="text-sm text-ink-soft">
                       {opportunity._count.applications} candidato{opportunity._count.applications !== 1 ? 's' : ''}
                     </div>
                     <div className="flex items-center space-x-2">
@@ -276,7 +276,7 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
                         <>
                           <Button
                             size="sm"
-                            className="bg-green-600 hover:bg-green-700"
+                            className="bg-ink hover:bg-ink"
                             onClick={() => handleUpdateStatus(opportunity.id, opportunity.slug, 'publicada')}
                             disabled={loading === opportunity.id}
                           >
@@ -299,7 +299,7 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
                           <Button
                             size="sm"
                             variant="outline"
-                            className="text-yellow-600 hover:text-yellow-700 border-yellow-600"
+                            className="text-hot-deep hover:text-hot-deep border-ink"
                             onClick={() => handleUpdateStatus(opportunity.id, opportunity.slug, 'borrador')}
                             disabled={loading === opportunity.id}
                           >
@@ -308,7 +308,7 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
                           <Button
                             size="sm"
                             variant="outline"
-                            className="text-red-600 hover:text-red-700 border-red-600"
+                            className="text-hot-deep hover:text-hot-deep border-red-600"
                             onClick={() => handleUpdateStatus(opportunity.id, opportunity.slug, 'cerrada')}
                             disabled={loading === opportunity.id}
                           >
@@ -318,7 +318,7 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
                           <Button
                             size="sm"
                             variant="outline"
-                            className="text-orange-600 hover:text-orange-700 border-orange-600"
+                            className="text-hot hover:text-hot border-orange-600"
                             onClick={() => handleUpdateStatus(opportunity.id, opportunity.slug, 'suspendida')}
                             disabled={loading === opportunity.id}
                           >
@@ -329,7 +329,7 @@ export default function AdminOpportunitiesManager({ opportunities: initialOpport
                       {(opportunity.status === 'cerrada' || opportunity.status === 'suspendida') && (
                         <Button
                           size="sm"
-                          className="bg-blue-600 hover:bg-blue-700"
+                          className="bg-official hover:bg-blue-700"
                           onClick={() => handleUpdateStatus(opportunity.id, opportunity.slug, 'publicada')}
                           disabled={loading === opportunity.id}
                         >

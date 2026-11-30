@@ -466,15 +466,15 @@ export default async function DashboardPage() {
     profileCompletion.percentage > 0
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">¡Hola, {user.name || 'Usuario'}! 👋</h1>
-              <p className="text-gray-600 mt-1">
+              <h1 className="text-3xl font-bold text-ink">¡Hola, {user.name || 'Usuario'}! 👋</h1>
+              <p className="text-ink-soft mt-1">
                 {isPlayer && 'Tu centro de control como jugador en WorkHoops'}
                 {isCoach && 'Tu centro de control profesional como entrenador en WorkHoops'}
                 {isClubOrAgency && 'Aquí tienes un resumen de tu actividad en WorkHoops'}
@@ -482,12 +482,12 @@ export default async function DashboardPage() {
             </div>
 
             <div className="flex items-center space-x-3">
-              <Badge variant="outline" className="bg-orange-50 text-workhoops-accent border-workhoops-accent">
+              <Badge variant="outline" className="bg-paper-deep text-workhoops-accent border-workhoops-accent">
                 {getPlanLabel(user.planType, user.role)}
               </Badge>
               {(isPlayer || isCoach) && (
                 <Link href={profileCtaHref}>
-                  <Button variant="outline" className="border-workhoops-accent text-workhoops-accent hover:bg-orange-50">
+                  <Button variant="outline" className="border-workhoops-accent text-workhoops-accent hover:bg-paper-deep">
                     <User className="w-4 h-4 mr-2" />
                     {profileCtaLabel}
                   </Button>
@@ -496,7 +496,7 @@ export default async function DashboardPage() {
               {publicProfileUrl && (
                 <>
                   <Link href={publicProfileUrl} target="_blank">
-                    <Button variant="outline" className="border-green-400 text-green-700 hover:bg-green-50">
+                    <Button variant="outline" className="border-green-400 text-ink hover:bg-paper-deep">
                       <ExternalLink className="w-4 h-4 mr-2" />
                       Ver mi perfil público
                     </Button>
@@ -504,7 +504,7 @@ export default async function DashboardPage() {
                   {absolutePublicUrl && (
                     <CopyLinkButton
                       url={absolutePublicUrl}
-                      className="border-gray-300 text-gray-700 hover:bg-gray-50"
+                      className="border-ink text-ink hover:bg-paper-deep"
                     />
                   )}
                 </>
@@ -519,38 +519,38 @@ export default async function DashboardPage() {
           </div>
 
           {((!isClubOrAgency && profileCompletion.percentage < 100) || shouldShowClubCompletionBanner) && (
-            <div className="mt-4 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <div className="mt-4 bg-paper-deep border border-ink p-4">
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <h3 className="text-sm font-medium text-yellow-800">
+                  <h3 className="text-sm font-medium text-hot-deep">
                     {isClubOrAgency ? 'Completa tu página pública' : 'Completa tu perfil'} ({profileCompletion.percentage}%)
                   </h3>
-                  <p className="text-sm text-yellow-700">{profileHint}</p>
+                  <p className="text-sm text-hot-deep">{profileHint}</p>
                 </div>
                 <Link href={profileCtaHref}>
-                  <Button size="sm" variant="outline" className="border-yellow-300 text-yellow-800 hover:bg-yellow-100">
+                  <Button size="sm" variant="outline" className="border-ink text-hot-deep hover:bg-paper-deep">
                     Completar
                   </Button>
                 </Link>
               </div>
-              <div className="mb-3 bg-yellow-200 rounded-full h-2">
+              <div className="mb-3 bg-paper-deep h-2">
                 <div
-                  className="bg-workhoops-accent h-2 rounded-full transition-all duration-300"
+                  className="bg-workhoops-accent h-2 transition-all duration-300"
                   style={{ width: `${profileCompletion.percentage}%` }}
                 />
               </div>
               {profileCompletion.missing.length > 0 && (
-                <div className="mt-3 pt-3 border-t border-yellow-200">
-                  <p className="text-xs font-medium text-yellow-800 mb-2">Pendiente de completar:</p>
+                <div className="mt-3 pt-3 border-t border-ink">
+                  <p className="text-xs font-medium text-hot-deep mb-2">Pendiente de completar:</p>
                   <ul className="space-y-1">
                     {profileCompletion.missing.slice(0, 5).map((item, index) => (
-                      <li key={index} className="text-xs text-yellow-700 flex items-center">
-                        <span className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2"></span>
+                      <li key={index} className="text-xs text-hot-deep flex items-center">
+                        <span className="w-1.5 h-1.5 bg-hot mr-2"></span>
                         {item}
                       </li>
                     ))}
                     {profileCompletion.missing.length > 5 && (
-                      <li className="text-xs text-yellow-600 italic">...y {profileCompletion.missing.length - 5} más</li>
+                      <li className="text-xs text-hot-deep italic">...y {profileCompletion.missing.length - 5} más</li>
                     )}
                   </ul>
                 </div>
@@ -597,18 +597,18 @@ export default async function DashboardPage() {
         )}
 
         {(isPlayer || isCoach) && (
-          <div className="mb-6 bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <h2 className="text-base font-semibold text-gray-900 mb-4">Visitas a tu perfil</h2>
+          <div className="mb-6 bg-paper border border-ink/15 p-6">
+            <h2 className="text-base font-semibold text-ink mb-4">Visitas a tu perfil</h2>
             <div className="flex items-end gap-6">
               <div>
-                <p className="text-4xl font-bold text-[#FF6B1A]">{viewsWeek}</p>
-                <p className="text-sm text-gray-500 mt-1">esta semana</p>
+                <p className="text-4xl font-bold text-hot">{viewsWeek}</p>
+                <p className="text-sm text-ink-soft mt-1">esta semana</p>
               </div>
-              <div className="text-sm text-gray-400 pb-1">
+              <div className="text-sm text-ink-soft pb-1">
                 {viewsToday} hoy · {viewsTotal} en total
               </div>
             </div>
-            <p className={`mt-3 text-sm font-medium ${viewsWeek > 0 ? 'text-green-600' : 'text-gray-400'}`}>
+            <p className={`mt-3 text-sm font-medium ${viewsWeek > 0 ? 'text-ink' : 'text-ink-soft'}`}>
               {viewsWeek > 0
                 ? 'Los clubes te están viendo 👀'
                 : 'Comparte tu perfil para recibir visitas de clubes'}

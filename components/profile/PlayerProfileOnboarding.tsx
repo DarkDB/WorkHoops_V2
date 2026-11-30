@@ -432,7 +432,7 @@ export default function PlayerProfileOnboarding({ user, existingProfile }: Playe
             <Button
               onClick={handleFinish}
               disabled={isSaving}
-              className="bg-ink hover:bg-green-700"
+              className="bg-ink hover:bg-ink"
             >
               <Check className="w-4 h-4 mr-2" />
               Finalizar

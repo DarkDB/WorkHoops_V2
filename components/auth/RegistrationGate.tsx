@@ -15,29 +15,29 @@ export function RegistrationGate({ slug }: RegistrationGateProps) {
   const registerUrl = `/auth/register?redirect=${encodeURIComponent(redirectPath)}`
 
   return (
-    <Card className="overflow-hidden border-0 bg-hot text-white shadow-md">
+    <Card className="overflow-hidden border-0 bg-hot text-paper">
       <CardContent className="p-6">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
+        <div className="flex h-10 w-10 items-center justify-center bg-paper/15">
           <UserPlus className="h-5 w-5" />
         </div>
         <h2 className="mt-4 text-xl font-bold leading-tight">Regístrate gratis para ver la oportunidad completa</h2>
-        <p className="mt-2 text-sm leading-6 text-orange-50">
+        <p className="mt-2 text-sm leading-6 text-paper">
           Crea tu perfil en WorkHoops y accede a las condiciones completas, el club y la candidatura.
         </p>
 
-        <div className="mt-5 space-y-2 text-sm text-orange-50">
+        <div className="mt-5 space-y-2 text-sm text-paper">
           <p className="flex gap-2"><CheckCircle className="mt-0.5 h-4 w-4 shrink-0" />Consulta requisitos y condiciones.</p>
           <p className="flex gap-2"><CheckCircle className="mt-0.5 h-4 w-4 shrink-0" />Presenta tu candidatura desde tu perfil.</p>
         </div>
 
         <Button
           size="lg"
-          className="mt-6 w-full bg-white font-semibold text-workhoops-accent hover:bg-orange-50"
+          className="mt-6 w-full bg-paper font-semibold text-workhoops-accent hover:bg-paper-deep"
           onClick={() => router.push(registerUrl)}
         >
           Crear cuenta gratis
         </Button>
-        <button className="mt-3 w-full text-sm text-orange-100 underline-offset-4 hover:text-white hover:underline" onClick={() => router.push('/auth/login')}>
+        <button className="mt-3 w-full text-sm text-paper underline-offset-4 hover:text-paper hover:underline" onClick={() => router.push('/auth/login')}>
           ¿Ya tienes cuenta? Inicia sesión
         </button>
       </CardContent>

@@ -221,8 +221,8 @@ export default function TerminosPage() {
                 </p>
               </div>
 
-              <div className="bg-yellow-50 border border-yellow-200 p-4">
-                <p className="text-yellow-800 text-sm">
+              <div className="bg-paper-deep border border-ink p-4">
+                <p className="text-hot-deep text-sm">
                   <strong>Limitación de responsabilidad:</strong> La verificación no constituye una garantía 
                   completa. Los usuarios deben ejercer su propio juicio y realizar su debida diligencia.
                 </p>

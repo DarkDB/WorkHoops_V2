@@ -32,7 +32,7 @@ export function Footer() {
               <img src="/brand/simbolo.svg" alt="" aria-hidden width={36} height={36} className="h-9 w-9" />
               <span className="wh-display text-2xl text-paper">WorkHoops</span>
             </div>
-            <p className="text-gray-300 text-sm mb-4 leading-relaxed">
+            <p className="text-ink-soft text-sm mb-4 leading-relaxed">
               Herramienta de reclutamiento para clubes que quieren descubrir talento y gestionar oportunidades dentro del baloncesto.
             </p>
             <div className="flex space-x-4">
@@ -104,9 +104,9 @@ export function Footer() {
         </div>
 
         {/* Trust Badges */}
-        <div className="mt-8 pt-8 border-t border-gray-700">
+        <div className="mt-8 pt-8 border-t border-ink">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50">
+            <div className="flex items-center space-x-3 p-4 bg-ink/50">
               <div className="flex-shrink-0">
                 <Shield className="w-6 h-6 text-ink" />
               </div>
@@ -116,7 +116,7 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50">
+            <div className="flex items-center space-x-3 p-4 bg-ink/50">
               <div className="flex-shrink-0">
                 <Lock className="w-6 h-6 text-blue-500" />
               </div>
@@ -126,9 +126,9 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50">
+            <div className="flex items-center space-x-3 p-4 bg-ink/50">
               <div className="flex-shrink-0">
-                <CheckCircle className="w-6 h-6 text-orange-500" />
+                <CheckCircle className="w-6 h-6 text-hot" />
               </div>
               <div>
                 <p className="text-xs font-semibold text-paper">Controles básicos</p>
@@ -136,9 +136,9 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="flex items-center space-x-3 p-4 bg-gray-800/50">
+            <div className="flex items-center space-x-3 p-4 bg-ink/50">
               <div className="flex-shrink-0">
-                <Award className="w-6 h-6 text-yellow-500" />
+                <Award className="w-6 h-6 text-hot" />
               </div>
               <div>
                 <p className="text-xs font-semibold text-paper">Gratis para Jugadores</p>
@@ -149,7 +149,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-gray-700 mt-8">
+        <div className="pt-8 border-t border-ink mt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-sm text-ink-soft">
               © 2026 WorkHoops. Todos los derechos reservados.
@@ -167,7 +167,7 @@ export function Footer() {
 
           {/* Legal Notice */}
           <div className="mt-6 pt-6 border-t border-ink/15">
-            <div className="bg-gray-800 p-4">
+            <div className="bg-ink p-4">
               <p className="text-xs text-ink-soft leading-relaxed">
                 <strong>Aviso legal:</strong> WorkHoops actúa como intermediario de difusión entre profesionales 
                 del baloncesto y organizaciones. Verificamos ofertas a nivel razonable mediante revisión manual, 

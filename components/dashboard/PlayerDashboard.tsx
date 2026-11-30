@@ -63,13 +63,13 @@ interface PlayerDashboardProps {
 const getStatusColor = (status: string) => {
   switch (status) {
     case 'aceptada':
-      return 'bg-green-100 text-green-800'
+      return 'bg-paper-deep text-ink'
     case 'en_revision':
-      return 'bg-blue-100 text-blue-800'
+      return 'bg-blue-100 text-official'
     case 'rechazada':
       return 'bg-red-100 text-red-800'
     default:
-      return 'bg-gray-100 text-gray-800'
+      return 'bg-paper-deep text-ink'
   }
 }
 
@@ -104,35 +104,35 @@ export default function PlayerDashboard({ applications, recommendations, interes
   return (
     <>
       {interestNotifications.length > 0 && (
-        <Card className="bg-paper-deep border-orange-200 mb-8">
+        <Card className="bg-paper-deep border-ink mb-8">
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle className="flex items-center space-x-2">
-                <Bell className="w-5 h-5 text-orange-600" />
-                <span className="text-orange-900">Interés en tu perfil</span>
+                <Bell className="w-5 h-5 text-hot" />
+                <span className="text-hot-deep">Interés en tu perfil</span>
               </CardTitle>
-              <Badge className="bg-orange-600 text-white">{pendingNotifications} nuevas</Badge>
+              <Badge className="bg-hot-deep text-paper">{pendingNotifications} nuevas</Badge>
             </div>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
               {interestNotifications.map((notification) => (
-                <div key={notification.id} className="bg-white rounded-lg p-4 border border-orange-200">
+                <div key={notification.id} className="bg-paper p-4 border border-ink">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center space-x-2 mb-2">
-                        <Users className="w-4 h-4 text-orange-600" />
-                        <p className="font-medium text-gray-900">
+                        <Users className="w-4 h-4 text-hot" />
+                        <p className="font-medium text-ink">
                           {notification.interestedUser.name || 'Un usuario'}
-                          <span className="text-sm font-normal text-gray-600 ml-2">
+                          <span className="text-sm font-normal text-ink-soft ml-2">
                             ({notification.interestedUser.role === 'club' ? 'Club' : 'Agencia'})
                           </span>
                         </p>
                       </div>
-                      <p className="text-sm text-gray-700 mb-2">
+                      <p className="text-sm text-ink mb-2">
                         Han mostrado interés en tu perfil. Revisa tus invitaciones y mantén tu disponibilidad activa.
                       </p>
-                      <div className="flex items-center text-xs text-gray-500">
+                      <div className="flex items-center text-xs text-ink-soft">
                         <Clock className="w-3 h-3 mr-1" />
                         {new Date(notification.createdAt).toLocaleDateString('es-ES', {
                           day: 'numeric',
@@ -143,12 +143,12 @@ export default function PlayerDashboard({ applications, recommendations, interes
                       </div>
                     </div>
                     {notification.status === 'pending' && (
-                      <Badge className="bg-orange-100 text-orange-800 border-orange-300">Nuevo</Badge>
+                      <Badge className="bg-paper-deep text-hot-deep border-ink">Nuevo</Badge>
                     )}
                   </div>
                   <div className="flex items-center space-x-2 mt-3 pt-3 border-t border-orange-100">
                     <Link href="/oportunidades" className="flex-1">
-                      <Button size="sm" className="w-full bg-orange-600 hover:bg-orange-700 text-white">
+                      <Button size="sm" className="w-full bg-hot-deep hover:bg-hot-deep text-paper">
                         <Star className="w-3 h-3 mr-2" />
                         Ver oportunidades
                       </Button>
@@ -194,11 +194,11 @@ export default function PlayerDashboard({ applications, recommendations, interes
               <div className="space-y-4">
                 {applications.length === 0 ? (
                   <div className="text-center py-10">
-                    <div className="w-16 h-16 bg-orange-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Briefcase className="w-8 h-8 text-orange-400" />
+                    <div className="w-16 h-16 bg-paper-deep flex items-center justify-center mx-auto mb-4">
+                      <Briefcase className="w-8 h-8 text-hot" />
                     </div>
-                    <p className="font-semibold text-gray-800 mb-1">Todavía no has aplicado a ninguna oferta</p>
-                    <p className="text-sm text-gray-500 mb-5">
+                    <p className="font-semibold text-ink mb-1">Todavía no has aplicado a ninguna oferta</p>
+                    <p className="text-sm text-ink-soft mb-5">
                       Hay clubes buscando jugadores ahora mismo. Encuentra la oferta que encaja con tu nivel.
                     </p>
                     <Link href="/oportunidades">
@@ -209,18 +209,18 @@ export default function PlayerDashboard({ applications, recommendations, interes
                   </div>
                 ) : (
                   applications.map((application) => (
-                    <div key={application.id} className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                    <div key={application.id} className="border border-ink p-4 hover:bg-paper-deep transition-colors">
                       <div className="flex items-start justify-between mb-2">
                         <div className="flex items-center space-x-2">
                           {getTypeIcon(application.opportunity.type)}
-                          <h3 className="font-medium text-gray-900">{application.opportunity.title}</h3>
+                          <h3 className="font-medium text-ink">{application.opportunity.title}</h3>
                         </div>
                         <Badge className={getStatusColor(application.state)}>{getStatusLabel(application.state)}</Badge>
                       </div>
-                      <p className="text-sm text-gray-600 mb-2">
+                      <p className="text-sm text-ink-soft mb-2">
                         {application.opportunity.organization?.name || 'Organización'}
                       </p>
-                      <div className="flex items-center text-xs text-gray-500">
+                      <div className="flex items-center text-xs text-ink-soft">
                         <Calendar className="w-3 h-3 mr-1" />
                         Aplicado el {new Date(application.createdAt).toLocaleDateString('es-ES')}
                       </div>
@@ -243,25 +243,25 @@ export default function PlayerDashboard({ applications, recommendations, interes
             <CardContent>
               <div className="space-y-4">
                 {recommendations.length === 0 ? (
-                  <div className="text-center py-8 text-gray-500">
-                    <Star className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+                  <div className="text-center py-8 text-ink-soft">
+                    <Star className="w-12 h-12 mx-auto mb-3 text-ink-soft" />
                     <p className="text-sm">No hay recomendaciones por ahora</p>
                   </div>
                 ) : (
                   recommendations.map((rec) => (
-                    <div key={rec.id} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                    <div key={rec.id} className="border border-ink p-4 hover: transition-shadow">
                       <div className="flex items-center space-x-2 mb-2">
                         {getTypeIcon(rec.type)}
-                        <h3 className="font-medium text-gray-900 text-sm">{rec.title}</h3>
+                        <h3 className="font-medium text-ink text-sm">{rec.title}</h3>
                       </div>
-                      <p className="text-sm text-gray-600 mb-2">{rec.organization?.name || 'Organización'}</p>
+                      <p className="text-sm text-ink-soft mb-2">{rec.organization?.name || 'Organización'}</p>
                       <div className="space-y-1">
-                        <div className="flex items-center text-xs text-gray-500">
+                        <div className="flex items-center text-xs text-ink-soft">
                           <MapPin className="w-3 h-3 mr-1" />
                           {rec.city || 'España'}
                         </div>
                         {rec.deadline && (
-                          <div className="flex items-center text-xs text-orange-600">
+                          <div className="flex items-center text-xs text-hot">
                             <Clock className="w-3 h-3 mr-1" />
                             Cierra {new Date(rec.deadline).toLocaleDateString('es-ES')}
                           </div>

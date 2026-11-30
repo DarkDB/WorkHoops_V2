@@ -72,7 +72,7 @@ export default async function CandidatesPage({ params }: { params: { opportunity
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       <CandidatesManager 
         opportunity={JSON.parse(JSON.stringify(opportunity))}

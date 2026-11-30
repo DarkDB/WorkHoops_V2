@@ -146,7 +146,7 @@ export function NotificationBell() {
         <div className="max-h-96 overflow-y-auto">
           {notifications.length === 0 ? (
             <div className="p-8 text-center text-ink-soft">
-              <Bell className="w-12 h-12 mx-auto mb-2 text-gray-300" />
+              <Bell className="w-12 h-12 mx-auto mb-2 text-ink-soft" />
               <p className="text-sm">No tienes notificaciones</p>
             </div>
           ) : (

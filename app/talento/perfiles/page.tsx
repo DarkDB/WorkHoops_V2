@@ -485,13 +485,13 @@ export default function PerfilesPage() {
 
             {!session && (
               <div className="mt-8 border border-ink bg-paper p-8 text-center">
-                <Users className="w-10 h-10 mx-auto mb-3 text-orange-400" />
+                <Users className="w-10 h-10 mx-auto mb-3 text-hot" />
                 <p className="text-lg font-semibold text-ink mb-1">
                   Hay más de 150 jugadores y entrenadores en WorkHoops
                 </p>
                 <p className="text-sm text-ink-soft mb-4">Regístrate gratis para contactar con cualquier jugador</p>
                 <Link href="/auth/register">
-                  <Button className="bg-orange-500 hover:bg-hot-deep text-paper font-semibold px-6">
+                  <Button className="bg-hot hover:bg-hot-deep text-paper font-semibold px-6">
                     Ver todos los perfiles →
                   </Button>
                 </Link>

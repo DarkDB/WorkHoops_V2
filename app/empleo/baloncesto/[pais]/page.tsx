@@ -347,15 +347,15 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
                 </p>
                 <ul className="space-y-2 text-sm text-hot">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-orange-500" />
+                    <CheckCircle className="w-4 h-4 text-hot" />
                     Perfil visible para clubes
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-orange-500" />
+                    <CheckCircle className="w-4 h-4 text-hot" />
                     Aplica con un clic
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-orange-500" />
+                    <CheckCircle className="w-4 h-4 text-hot" />
                     Alertas de nuevas ofertas
                   </li>
                 </ul>
@@ -408,18 +408,18 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
       </div>
 
       {/* Bottom CTA */}
-      <div className="bg-gray-900 text-paper">
+      <div className="bg-ink text-paper">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
           <h2 className="text-2xl font-bold mb-4">
             La plataforma de empleo de baloncesto en {data.nombre}
           </h2>
-          <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
+          <p className="text-ink-soft mb-8 max-w-2xl mx-auto">
             WorkHoops conecta a jugadores, entrenadores y staff técnico con los mejores clubes
             y organizaciones de baloncesto en {data.nombre} y toda la comunidad hispanohablante.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/registro">
-              <Button size="lg" className="bg-orange-500 hover:bg-hot-deep">
+              <Button size="lg" className="bg-hot hover:bg-hot-deep">
                 Registrarse gratis
               </Button>
             </Link>

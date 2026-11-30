@@ -313,7 +313,7 @@ export default function PublicarPage() {
           {/* Notice Card */}
           <Card className="bg-paper-deep border-workhoops-accent/30">
             <CardContent className="p-8 text-center">
-              <Shield className="w-16 h-16 mx-auto mb-4 text-orange-500" />
+              <Shield className="w-16 h-16 mx-auto mb-4 text-hot" />
               <h2 className="text-2xl font-bold text-ink mb-2">
                 Solo Clubs y Agencias pueden publicar
               </h2>

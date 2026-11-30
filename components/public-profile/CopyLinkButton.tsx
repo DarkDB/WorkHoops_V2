@@ -32,12 +32,12 @@ export default function CopyLinkButton({ url, className, label = '📋 Copiar en
   return (
     <button
       onClick={handleCopy}
-      className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition-all duration-200 ${className || 'border-gray-300 text-gray-700 hover:bg-gray-50'}`}
+      className={`flex items-center gap-2 px-4 py-2  border text-sm font-medium transition-all duration-200 ${className || 'border-ink text-ink hover:bg-paper-deep'}`}
     >
       {copied ? (
         <>
-          <Check className="w-4 h-4 text-green-600" />
-          <span className="text-green-700">¡Copiado!</span>
+          <Check className="w-4 h-4 text-ink" />
+          <span className="text-ink">¡Copiado!</span>
         </>
       ) : (
         <span>{label}</span>
