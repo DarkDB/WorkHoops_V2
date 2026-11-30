@@ -72,7 +72,7 @@ export default async function AdminUsersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       <AdminUsersManager users={JSON.parse(JSON.stringify(usersWithProfiles))} />
     </div>

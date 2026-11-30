@@ -53,9 +53,9 @@ function ProgressIndicator({ step }: { step: number }) {
   return (
     <div className="flex flex-col items-center space-y-1 mb-6">
       <div className="flex items-center space-x-2">
-        <div className={`w-3 h-3  ${step === 1 ? 'bg-workhoops-accent' : 'bg-gray-300'}`} />
+        <div className={`w-3 h-3  ${step === 1 ? 'bg-workhoops-accent' : 'bg-paper-deep'}`} />
         <div className={`w-16 h-0.5 ${step === 2 ? 'bg-workhoops-accent' : 'bg-paper-deep'}`} />
-        <div className={`w-3 h-3  ${step === 2 ? 'bg-workhoops-accent' : 'bg-gray-300'}`} />
+        <div className={`w-3 h-3  ${step === 2 ? 'bg-workhoops-accent' : 'bg-paper-deep'}`} />
       </div>
       <span className="text-xs text-ink-soft">Paso {step} de 2</span>
     </div>

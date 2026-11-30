@@ -31,12 +31,12 @@ export default function ShareButton({ className }: ShareButtonProps) {
   return (
     <button
       onClick={handleCopy}
-      className={`flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-all duration-200 border border-white/20 ${className || ''}`}
+      className={`flex items-center gap-2 px-4 py-2  bg-paper/10 hover:bg-paper/20 text-paper text-sm font-medium transition-all duration-200 border border-white/20 ${className || ''}`}
     >
       {copied ? (
         <>
-          <Check className="w-4 h-4 text-green-400" />
-          <span className="text-green-300">¡Enlace copiado!</span>
+          <Check className="w-4 h-4 text-ink-soft" />
+          <span className="text-paper">¡Enlace copiado!</span>
         </>
       ) : (
         <>

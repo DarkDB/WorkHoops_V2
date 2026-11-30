@@ -93,8 +93,8 @@ export default function ClubShortlistManager({ initialItems }: ClubShortlistMana
     return (
       <Card>
         <CardContent className="p-12 text-center">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">Tu shortlist está vacía</h3>
-          <p className="text-gray-600 mb-6">
+          <h3 className="text-lg font-semibold text-ink mb-2">Tu shortlist está vacía</h3>
+          <p className="text-ink-soft mb-6">
             Guarda jugadores desde el buscador para empezar tu pipeline de scouting.
           </p>
           <Link href="/talento/perfiles">
@@ -112,8 +112,8 @@ export default function ClubShortlistManager({ initialItems }: ClubShortlistMana
           <CardContent className="p-5">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
-                <h3 className="font-semibold text-gray-900">{item.talentProfile.fullName}</h3>
-                <div className="flex items-center gap-3 text-sm text-gray-600 mt-1">
+                <h3 className="font-semibold text-ink">{item.talentProfile.fullName}</h3>
+                <div className="flex items-center gap-3 text-sm text-ink-soft mt-1">
                   <span className="flex items-center">
                     <MapPin className="w-3 h-3 mr-1" />
                     {item.talentProfile.city}, {item.talentProfile.country}
@@ -153,7 +153,7 @@ export default function ClubShortlistManager({ initialItems }: ClubShortlistMana
 
                 <Button
                   variant="ghost"
-                  className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                  className="text-hot-deep hover:text-hot-deep hover:bg-paper-deep"
                   onClick={() => handleRemove(item.talentProfileId)}
                   disabled={loadingKey === `remove-${item.talentProfileId}`}
                 >

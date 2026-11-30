@@ -38,7 +38,7 @@ export default async function ClubShortlistPage() {
   })
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -50,11 +50,11 @@ export default async function ClubShortlistPage() {
             </Button>
           </Link>
 
-          <h1 className="text-3xl font-bold text-gray-900 flex items-center">
+          <h1 className="text-3xl font-bold text-ink flex items-center">
             <Bookmark className="w-7 h-7 mr-3 text-workhoops-accent" />
             Shortlist de scouting
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-ink-soft mt-1">
             Gestiona talento guardado, seguimiento y decisiones de reclutamiento.
           </p>
         </div>

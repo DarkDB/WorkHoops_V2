@@ -46,9 +46,9 @@ export default function ActivationChecklist({ items, role, profileSlug }: Activa
 
   if (allDone) {
     return (
-      <div className="mb-6 bg-green-50 border border-green-200 rounded-xl p-4 flex items-center gap-3">
-        <Trophy className="w-6 h-6 text-green-600 shrink-0" />
-        <p className="text-sm font-semibold text-green-800">
+      <div className="mb-6 bg-paper-deep border border-ink p-4 flex items-center gap-3">
+        <Trophy className="w-6 h-6 text-ink shrink-0" />
+        <p className="text-sm font-semibold text-ink">
           Perfil completo — ¡Los clubes pueden encontrarte!
         </p>
       </div>
@@ -69,26 +69,26 @@ export default function ActivationChecklist({ items, role, profileSlug }: Activa
   }
 
   return (
-    <div className="mb-6 bg-white border border-gray-200 rounded-xl shadow-sm p-5">
+    <div className="mb-6 bg-paper border border-ink p-5">
       <div className="mb-3">
-        <h3 className="text-base font-bold text-gray-900">Completa tu perfil 🏀</h3>
-        <p className="text-sm text-gray-500">Aparece en más búsquedas de clubes</p>
+        <h3 className="text-base font-bold text-ink">Completa tu perfil 🏀</h3>
+        <p className="text-sm text-ink-soft">Aparece en más búsquedas de clubes</p>
       </div>
 
       {/* Progress bar */}
-      <div className="mb-1 flex items-center justify-between text-xs text-gray-500">
+      <div className="mb-1 flex items-center justify-between text-xs text-ink-soft">
         <span>{completedCount} de {totalCount} completados</span>
-        <span className="font-medium text-orange-500">{progressPercent}%</span>
+        <span className="font-medium text-hot">{progressPercent}%</span>
       </div>
-      <div className="bg-gray-100 rounded-full h-2 mb-4">
+      <div className="bg-paper-deep h-2 mb-4">
         <div
-          className="bg-orange-500 h-2 rounded-full transition-all duration-500"
+          className="bg-hot h-2 transition-all duration-500"
           style={{ width: `${progressPercent}%` }}
         />
       </div>
 
       {progressPercent >= 80 && progressPercent < 100 && (
-        <p className="text-xs text-orange-600 font-medium mb-3">
+        <p className="text-xs text-hot font-medium mb-3">
           ¡Casi listo! Un perfil completo recibe 3x más visitas
         </p>
       )}
@@ -99,13 +99,13 @@ export default function ActivationChecklist({ items, role, profileSlug }: Activa
           <li key={item.id} className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
               {item.completed ? (
-                <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-ink shrink-0" />
               ) : (
-                <Circle className="w-5 h-5 text-gray-300 shrink-0" />
+                <Circle className="w-5 h-5 text-ink-soft shrink-0" />
               )}
               <span
                 className={`text-sm truncate ${
-                  item.completed ? 'text-gray-400 line-through' : 'text-gray-700'
+                  item.completed ? 'text-ink-soft line-through' : 'text-ink'
                 }`}
               >
                 {item.label}
@@ -116,7 +116,7 @@ export default function ActivationChecklist({ items, role, profileSlug }: Activa
               item.id === 'share' ? (
                 <button
                   onClick={handleShareClick}
-                  className="flex items-center gap-1 text-xs font-medium text-orange-500 hover:text-orange-600 border border-orange-200 rounded px-2 py-0.5 shrink-0 transition-colors"
+                  className="flex items-center gap-1 text-xs font-medium text-hot hover:text-hot border border-ink rounded px-2 py-0.5 shrink-0 transition-colors"
                 >
                   <Share2 className="w-3 h-3" />
                   {copied ? '¡Copiado!' : item.ctaLabel}
@@ -124,7 +124,7 @@ export default function ActivationChecklist({ items, role, profileSlug }: Activa
               ) : (
                 <Link
                   href={item.ctaHref}
-                  className="text-xs font-medium text-orange-500 hover:text-orange-600 border border-orange-200 rounded px-2 py-0.5 shrink-0 transition-colors"
+                  className="text-xs font-medium text-hot hover:text-hot border border-ink rounded px-2 py-0.5 shrink-0 transition-colors"
                 >
                   {item.ctaLabel}
                 </Link>

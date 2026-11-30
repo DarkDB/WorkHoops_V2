@@ -278,11 +278,11 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
           </nav>
 
           <h1 className="text-3xl lg:text-4xl font-black mb-3">{pageTitle}</h1>
-          <p className="text-gray-300 text-lg max-w-2xl">{metaDesc}</p>
+          <p className="text-ink-soft text-lg max-w-2xl">{metaDesc}</p>
 
           <div className="flex flex-wrap gap-3 mt-6">
             {parsed.position && (
-              <Badge className="bg-orange-500 text-paper border-0 text-sm px-3 py-1">
+              <Badge className="bg-hot text-paper border-0 text-sm px-3 py-1">
                 {parsed.position.label}
               </Badge>
             )}
@@ -292,7 +292,7 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
               </Badge>
             )}
             {parsed.city && (
-              <Badge className="bg-gray-600 text-paper border-0 text-sm px-3 py-1">
+              <Badge className="bg-ink text-paper text-sm px-3 py-1">
                 <MapPin className="w-3 h-3 mr-1 inline" />
                 {parsed.city}
               </Badge>
@@ -347,7 +347,7 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
                             )}
                           </div>
                         </div>
-                        <ChevronRight className="w-5 h-5 text-gray-300 flex-shrink-0 mt-1" />
+                        <ChevronRight className="w-5 h-5 text-ink-soft flex-shrink-0 mt-1" />
                       </div>
                     </div>
                   </Link>
@@ -357,7 +357,7 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
           </>
         ) : (
           <div className="bg-paper border border-ink p-10 text-center mb-10">
-            <Briefcase className="w-10 h-10 text-gray-300 mx-auto mb-3" />
+            <Briefcase className="w-10 h-10 text-ink-soft mx-auto mb-3" />
             <h2 className="text-lg font-semibold text-ink mb-2">
               No hay ofertas activas ahora mismo para {pageTitle.toLowerCase()}
             </h2>
@@ -377,7 +377,7 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
           <h2 className="text-2xl font-black mb-3">
             ¿Buscas trabajo de {parsed.position?.label || 'baloncesto'} en España?
           </h2>
-          <p className="text-gray-300 mb-6 max-w-xl mx-auto">
+          <p className="text-ink-soft mb-6 max-w-xl mx-auto">
             Crea tu perfil gratis en WorkHoops. Los clubes te encuentran a ti —
             sin necesidad de enviar CVs uno a uno.
           </p>

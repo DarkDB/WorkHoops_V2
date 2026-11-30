@@ -67,17 +67,17 @@ export default function AdminUsersManager({ users }: AdminUsersManagerProps) {
   const getRoleColor = (role: string) => {
     switch (role) {
       case 'admin':
-        return 'bg-purple-100 text-purple-800'
+        return 'bg-paper-deep text-official'
       case 'club':
-        return 'bg-blue-100 text-blue-800'
+        return 'bg-blue-100 text-official'
       case 'agencia':
-        return 'bg-green-100 text-green-800'
+        return 'bg-paper-deep text-ink'
       case 'jugador':
-        return 'bg-orange-100 text-orange-800'
+        return 'bg-paper-deep text-hot-deep'
       case 'entrenador':
-        return 'bg-teal-100 text-teal-800'
+        return 'bg-paper-deep text-ink-soft'
       default:
-        return 'bg-gray-100 text-gray-800'
+        return 'bg-paper-deep text-ink'
     }
   }
 
@@ -93,8 +93,8 @@ export default function AdminUsersManager({ users }: AdminUsersManagerProps) {
   }
 
   const getPlanColor = (plan: string | null) => {
-    if (!plan || plan === 'gratis') return 'bg-gray-100 text-gray-800'
-    return 'bg-yellow-100 text-yellow-800'
+    if (!plan || plan === 'gratis') return 'bg-paper-deep text-ink'
+    return 'bg-paper-deep text-hot-deep'
   }
 
   const stats = {
@@ -116,55 +116,55 @@ export default function AdminUsersManager({ users }: AdminUsersManagerProps) {
             Volver al panel
           </Button>
         </Link>
-        <h1 className="text-3xl font-bold text-gray-900 flex items-center">
-          <Users className="w-8 h-8 mr-3 text-blue-600" />
+        <h1 className="text-3xl font-bold text-ink flex items-center">
+          <Users className="w-8 h-8 mr-3 text-official" />
           Gestión de Usuarios
         </h1>
-        <p className="text-gray-600 mt-2">Administra usuarios y suscripciones del sistema</p>
+        <p className="text-ink-soft mt-2">Administra usuarios y suscripciones del sistema</p>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-6">
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-gray-600">Total</p>
+            <p className="text-xs text-ink-soft">Total</p>
             <p className="text-2xl font-bold">{stats.total}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-gray-600">Admins</p>
-            <p className="text-2xl font-bold text-purple-600">{stats.admin}</p>
+            <p className="text-xs text-ink-soft">Admins</p>
+            <p className="text-2xl font-bold text-official">{stats.admin}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-gray-600">Clubs</p>
-            <p className="text-2xl font-bold text-blue-600">{stats.club}</p>
+            <p className="text-xs text-ink-soft">Clubs</p>
+            <p className="text-2xl font-bold text-official">{stats.club}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-gray-600">Agencias</p>
-            <p className="text-2xl font-bold text-green-600">{stats.agencia}</p>
+            <p className="text-xs text-ink-soft">Agencias</p>
+            <p className="text-2xl font-bold text-ink">{stats.agencia}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-gray-600">Jugadores</p>
-            <p className="text-2xl font-bold text-orange-600">{stats.jugador}</p>
+            <p className="text-xs text-ink-soft">Jugadores</p>
+            <p className="text-2xl font-bold text-hot">{stats.jugador}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-gray-600">Entrenadores</p>
-            <p className="text-2xl font-bold text-teal-600">{stats.entrenador}</p>
+            <p className="text-xs text-ink-soft">Entrenadores</p>
+            <p className="text-2xl font-bold text-official">{stats.entrenador}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-gray-600">Plan Pro</p>
-            <p className="text-2xl font-bold text-yellow-600">{stats.pro}</p>
+            <p className="text-xs text-ink-soft">Plan Pro</p>
+            <p className="text-2xl font-bold text-hot-deep">{stats.pro}</p>
           </CardContent>
         </Card>
       </div>
@@ -175,7 +175,7 @@ export default function AdminUsersManager({ users }: AdminUsersManagerProps) {
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-soft w-4 h-4" />
                 <Input
                   placeholder="Buscar por nombre o email..."
                   value={searchTerm}
@@ -224,22 +224,22 @@ export default function AdminUsersManager({ users }: AdminUsersManagerProps) {
         </CardHeader>
         <CardContent>
           {filteredUsers.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
-              <Users className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+            <div className="text-center py-8 text-ink-soft">
+              <Users className="w-12 h-12 mx-auto mb-3 text-ink-soft" />
               <p>No se encontraron usuarios</p>
             </div>
           ) : (
             <div className="space-y-4">
               {filteredUsers.map((user) => (
-                <div key={user.id} className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                <div key={user.id} className="border border-ink p-4 hover:bg-paper-deep transition-colors">
                   <div className="flex items-start justify-between">
                     <div className="flex items-start space-x-3 flex-1">
-                      <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
-                        <UserCircle className="w-6 h-6 text-gray-500" />
+                      <div className="w-10 h-10 bg-paper-deep flex items-center justify-center">
+                        <UserCircle className="w-6 h-6 text-ink-soft" />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center space-x-2 mb-1">
-                          <h3 className="font-semibold text-gray-900">{user.name || 'Sin nombre'}</h3>
+                          <h3 className="font-semibold text-ink">{user.name || 'Sin nombre'}</h3>
                           <Badge className={getRoleColor(user.role)}>
                             {getRoleLabel(user.role)}
                           </Badge>
@@ -250,14 +250,14 @@ export default function AdminUsersManager({ users }: AdminUsersManagerProps) {
                             </Badge>
                           )}
                         </div>
-                        <div className="flex items-center text-sm text-gray-600 space-x-1">
+                        <div className="flex items-center text-sm text-ink-soft space-x-1">
                           <Mail className="w-3 h-3" />
                           <span>{user.email}</span>
                           {user.emailVerified && (
-                            <span className="text-green-600 ml-2">✓ Verificado</span>
+                            <span className="text-ink ml-2">✓ Verificado</span>
                           )}
                         </div>
-                        <div className="flex items-center text-xs text-gray-500 mt-1 space-x-3">
+                        <div className="flex items-center text-xs text-ink-soft mt-1 space-x-3">
                           <div className="flex items-center">
                             <Calendar className="w-3 h-3 mr-1" />
                             Registro: {new Date(user.createdAt).toLocaleDateString('es-ES')}
@@ -271,7 +271,7 @@ export default function AdminUsersManager({ users }: AdminUsersManagerProps) {
                         </div>
                         {/* Plan details */}
                         {user.planType && (
-                          <div className="mt-2 text-xs bg-purple-50 text-purple-700 px-2 py-1 rounded inline-block">
+                          <div className="mt-2 text-xs bg-paper-deep text-official px-2 py-1 rounded inline-block">
                             Plan: {user.planType === 'pro' ? 'Pro (4.99€/mes)' : user.planType.replace('_', ' ')}
                             {user.planStart && (
                               <span className="ml-2">
@@ -286,12 +286,12 @@ export default function AdminUsersManager({ users }: AdminUsersManagerProps) {
                           </div>
                         )}
                         {user.talentProfile && (
-                          <div className="mt-2 text-xs bg-orange-50 text-orange-700 px-2 py-1 rounded inline-block">
+                          <div className="mt-2 text-xs bg-paper-deep text-hot px-2 py-1 rounded inline-block">
                             Perfil de talento: {user.talentProfile.role}
                           </div>
                         )}
                         {user.clubAgencyProfile && (
-                          <div className="mt-2 text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded inline-block">
+                          <div className="mt-2 text-xs bg-paper-deep text-blue-700 px-2 py-1 rounded inline-block">
                             Perfil de club: {user.clubAgencyProfile.organizationType}
                           </div>
                         )}

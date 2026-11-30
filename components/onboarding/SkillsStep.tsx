@@ -83,7 +83,7 @@ export default function SkillsStep({ formData, updateFormData }: SkillsStepProps
       {/* Habilidades Ofensivas */}
       <Card className="p-6">
         <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
-          <span className="w-2 h-8 bg-orange-500 rounded mr-3"></span>
+          <span className="w-2 h-8 bg-hot rounded mr-3"></span>
           Habilidades Ofensivas
         </h3>
         <div className="space-y-6">
@@ -191,7 +191,7 @@ export default function SkillsStep({ formData, updateFormData }: SkillsStepProps
       {/* Atributos Mentales */}
       <Card className="p-6">
         <h3 className="text-lg font-semibold mb-4 text-ink flex items-center">
-          <span className="w-2 h-8 bg-purple-500 rounded mr-3"></span>
+          <span className="w-2 h-8 bg-official rounded mr-3"></span>
           Atributos Mentales
         </h3>
         <div className="space-y-6">

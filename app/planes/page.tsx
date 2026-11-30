@@ -97,8 +97,8 @@ const plans = [
     cta: 'Destacar mi oferta',
     targetAudience: 'Clubes que quieren llenar su plaza rápido',
     icon: <Star className="w-6 h-6" />,
-    bgColor: 'bg-yellow-50',
-    borderColor: 'border-yellow-200'
+    bgColor: 'bg-paper-deep',
+    borderColor: 'border-ink'
   }
 ]
 

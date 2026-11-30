@@ -81,14 +81,14 @@ export default function ClubInterestForm({ clubSlug, initialValues }: ClubIntere
 
   if (submitted) {
     return (
-      <div className="rounded-lg border border-green-200 bg-green-50 p-4">
-        <p className="font-semibold text-green-900">Solicitud enviada</p>
+      <div className="border border-ink bg-paper-deep p-4">
+        <p className="font-semibold text-ink">Solicitud enviada</p>
         {session?.user ? (
-          <p className="text-sm text-green-800 mt-1">
+          <p className="text-sm text-ink mt-1">
             El club revisará tu información y podrá contactarte si encajas con su búsqueda.
           </p>
         ) : (
-          <p className="text-sm text-green-800 mt-1">
+          <p className="text-sm text-ink mt-1">
             El club revisará tu información. Si aún no tienes cuenta, crea tu perfil en 1 click para aumentar tus opciones:{' '}
             <a href="/auth/register" className="underline font-medium">
               Registrarme en WorkHoops
@@ -188,7 +188,7 @@ export default function ClubInterestForm({ clubSlug, initialValues }: ClubIntere
       </div>
 
       <div className="flex flex-wrap gap-3 items-center">
-        <Button type="submit" className="bg-workhoops-accent hover:bg-orange-600" disabled={loading}>
+        <Button type="submit" className="bg-workhoops-accent hover:bg-hot-deep" disabled={loading}>
           {loading ? (
             <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />

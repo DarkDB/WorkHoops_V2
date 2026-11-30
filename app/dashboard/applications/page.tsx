@@ -44,15 +44,15 @@ export default async function ApplicationsPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'aceptada':
-        return 'bg-green-100 text-green-800 border-green-200'
+        return 'bg-paper-deep text-ink border-ink'
       case 'en_revision':
-        return 'bg-blue-100 text-blue-800 border-blue-200'
+        return 'bg-blue-100 text-official border-official'
       case 'rechazada':
-        return 'bg-red-100 text-red-800 border-red-200'
+        return 'bg-red-100 text-red-800 border-hot-deep'
       case 'finalizada':
-        return 'bg-purple-100 text-purple-800 border-purple-200'
+        return 'bg-paper-deep text-official border-official'
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-200'
+        return 'bg-paper-deep text-ink border-ink'
     }
   }
 
@@ -109,7 +109,7 @@ export default async function ApplicationsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -126,15 +126,15 @@ export default async function ApplicationsPage() {
           
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">{isCoach ? 'Mis Procesos' : 'Mis Aplicaciones'}</h1>
-              <p className="text-gray-600 mt-1">
+              <h1 className="text-3xl font-bold text-ink">{isCoach ? 'Mis Procesos' : 'Mis Aplicaciones'}</h1>
+              <p className="text-ink-soft mt-1">
                 {isCoach
                   ? 'Gestiona tus candidaturas y procesos como entrenador'
                   : 'Gestiona todas tus solicitudes enviadas'}
               </p>
             </div>
             
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-ink-soft">
               Total: {applications.length} aplicaciones
             </div>
           </div>
@@ -145,10 +145,10 @@ export default async function ApplicationsPage() {
           <Card>
             <CardContent className="p-4">
               <div className="text-center">
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-2xl font-bold text-ink">
                   {applications.filter(app => app.state === 'enviada').length}
                 </p>
-                <p className="text-sm text-gray-600">Enviadas</p>
+                <p className="text-sm text-ink-soft">Enviadas</p>
               </div>
             </CardContent>
           </Card>
@@ -156,10 +156,10 @@ export default async function ApplicationsPage() {
           <Card>
             <CardContent className="p-4">
               <div className="text-center">
-                <p className="text-2xl font-bold text-blue-600">
+                <p className="text-2xl font-bold text-official">
                   {applications.filter(app => app.state === 'en_revision').length}
                 </p>
-                <p className="text-sm text-gray-600">En revisión</p>
+                <p className="text-sm text-ink-soft">En revisión</p>
               </div>
             </CardContent>
           </Card>
@@ -167,10 +167,10 @@ export default async function ApplicationsPage() {
           <Card>
             <CardContent className="p-4">
               <div className="text-center">
-                <p className="text-2xl font-bold text-green-600">
+                <p className="text-2xl font-bold text-ink">
                   {applications.filter(app => app.state === 'aceptada').length}
                 </p>
-                <p className="text-sm text-gray-600">Aceptadas</p>
+                <p className="text-sm text-ink-soft">Aceptadas</p>
               </div>
             </CardContent>
           </Card>
@@ -178,10 +178,10 @@ export default async function ApplicationsPage() {
           <Card>
             <CardContent className="p-4">
               <div className="text-center">
-                <p className="text-2xl font-bold text-red-600">
+                <p className="text-2xl font-bold text-hot-deep">
                   {applications.filter(app => app.state === 'rechazada').length}
                 </p>
-                <p className="text-sm text-gray-600">Rechazadas</p>
+                <p className="text-sm text-ink-soft">Rechazadas</p>
               </div>
             </CardContent>
           </Card>
@@ -191,11 +191,11 @@ export default async function ApplicationsPage() {
         {applications.length === 0 && (
           <Card>
             <CardContent className="p-12 text-center">
-              <Briefcase className="w-16 h-16 mx-auto mb-4 text-gray-300" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              <Briefcase className="w-16 h-16 mx-auto mb-4 text-ink-soft" />
+              <h3 className="text-lg font-semibold text-ink mb-2">
                 {isCoach ? 'No has iniciado procesos aún' : 'No has enviado aplicaciones aún'}
               </h3>
-              <p className="text-gray-600 mb-6 max-w-md mx-auto">
+              <p className="text-ink-soft mb-6 max-w-md mx-auto">
                 {isCoach
                   ? 'Explora oportunidades para entrenador y activa tu perfil profesional'
                   : 'Explora oportunidades y aplica a las que más te interesen'}
@@ -218,18 +218,18 @@ export default async function ApplicationsPage() {
             <CardContent>
               <div className="space-y-4">
                 {applications.map((application) => (
-                  <div key={application.id} className="border border-gray-200 rounded-lg p-6 hover:bg-gray-50 transition-colors">
+                  <div key={application.id} className="border border-ink p-6 hover:bg-paper-deep transition-colors">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-start space-x-3">
                         <div className="mt-1">
                           {getTypeIcon(application.opportunity.type)}
                         </div>
                         <div>
-                          <h3 className="font-semibold text-gray-900 text-lg mb-1">
+                          <h3 className="font-semibold text-ink text-lg mb-1">
                             {application.opportunity.title}
                           </h3>
-                          <p className="text-gray-600 mb-2">{application.opportunity.organization?.name || 'Organización'}</p>
-                          <div className="flex items-center space-x-4 text-sm text-gray-500">
+                          <p className="text-ink-soft mb-2">{application.opportunity.organization?.name || 'Organización'}</p>
+                          <div className="flex items-center space-x-4 text-sm text-ink-soft">
                             <div className="flex items-center">
                               <MapPin className="w-3 h-3 mr-1" />
                               {application.opportunity.city || application.opportunity.country}
@@ -249,7 +249,7 @@ export default async function ApplicationsPage() {
                     </div>
                     
                     <div className="flex items-center justify-between">
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-ink-soft">
                         {application.opportunity.deadline ? (
                           <>Cierre: {new Date(application.opportunity.deadline).toLocaleDateString('es-ES')}</>
                         ) : (
@@ -264,7 +264,7 @@ export default async function ApplicationsPage() {
                           </Button>
                         </Link>
                         {application.state === 'aceptada' && (
-                        <Button size="sm" className="bg-green-600 hover:bg-green-700">
+                        <Button size="sm" className="bg-ink hover:bg-ink">
                           {isCoach ? 'Ver siguiente paso' : 'Ver detalles'}
                         </Button>
                         )}

@@ -128,7 +128,7 @@ export default async function ClubesPage({ searchParams }: ClubesPageProps) {
           {items.length === 0 ? (
             <Card>
               <CardContent className="p-10 text-center">
-                <Building2 className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+                <Building2 className="w-12 h-12 mx-auto mb-3 text-ink-soft" />
                 <p className="text-ink-soft">No hay clubes que coincidan con el filtro actual.</p>
               </CardContent>
             </Card>
@@ -206,13 +206,13 @@ export default async function ClubesPage({ searchParams }: ClubesPageProps) {
               {!isLoggedIn && (
                 <div className="mt-6 relative">
                   <div className="border border-ink bg-paper/80 -sm p-8 text-center">
-                    <Building2 className="w-10 h-10 mx-auto mb-3 text-orange-400" />
+                    <Building2 className="w-10 h-10 mx-auto mb-3 text-hot" />
                     <p className="text-lg font-semibold text-ink mb-1">
                       Hay {hiddenCount} clubs más en WorkHoops
                     </p>
                     <p className="text-sm text-ink-soft mb-4">Regístrate gratis para verlos todos</p>
                     <Link href="/auth/register">
-                      <Button className="bg-orange-500 hover:bg-hot-deep text-paper font-semibold px-6">
+                      <Button className="bg-hot hover:bg-hot-deep text-paper font-semibold px-6">
                         Ver todos los clubs →
                       </Button>
                     </Link>

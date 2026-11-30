@@ -37,10 +37,10 @@ const statusLabel: Record<LeadStatus, string> = {
 }
 
 const statusClassName: Record<LeadStatus, string> = {
-  NEW: 'bg-blue-100 text-blue-800',
-  REVIEWED: 'bg-yellow-100 text-yellow-800',
-  CONTACTED: 'bg-green-100 text-green-800',
-  REJECTED: 'bg-gray-100 text-gray-700'
+  NEW: 'bg-blue-100 text-official',
+  REVIEWED: 'bg-paper-deep text-hot-deep',
+  CONTACTED: 'bg-paper-deep text-ink',
+  REJECTED: 'bg-paper-deep text-ink'
 }
 
 export default function ClubLeadsManager({ initialLeads }: ClubLeadsManagerProps) {
@@ -97,7 +97,7 @@ export default function ClubLeadsManager({ initialLeads }: ClubLeadsManagerProps
     <div className="space-y-6">
       <div className="grid md:grid-cols-3 gap-4">
         <div className="md:col-span-2 relative">
-          <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ink-soft absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -121,7 +121,7 @@ export default function ClubLeadsManager({ initialLeads }: ClubLeadsManagerProps
 
       {filteredLeads.length === 0 ? (
         <Card>
-          <CardContent className="p-8 text-center text-gray-600">
+          <CardContent className="p-8 text-center text-ink-soft">
             No hay jugadores interesados con los filtros actuales.
           </CardContent>
         </Card>
@@ -133,11 +133,11 @@ export default function ClubLeadsManager({ initialLeads }: ClubLeadsManagerProps
                 <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
                   <div className="space-y-3 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-lg font-semibold text-gray-900">{lead.fullName}</h3>
+                      <h3 className="text-lg font-semibold text-ink">{lead.fullName}</h3>
                       <Badge className={statusClassName[lead.status]}>{statusLabel[lead.status]}</Badge>
                     </div>
 
-                    <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+                    <div className="flex flex-wrap gap-4 text-sm text-ink-soft">
                       <span>{lead.position || 'Posición no indicada'}</span>
                       {lead.age ? <span>{lead.age} años</span> : null}
                       {lead.height ? <span>{lead.height} cm</span> : null}
@@ -163,18 +163,18 @@ export default function ClubLeadsManager({ initialLeads }: ClubLeadsManagerProps
                     </div>
 
                     {lead.message ? (
-                      <p className="text-sm text-gray-700 whitespace-pre-wrap bg-gray-50 rounded-md p-3 border">
+                      <p className="text-sm text-ink whitespace-pre-wrap bg-paper-deep p-3 border">
                         {lead.message}
                       </p>
                     ) : null}
 
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-ink-soft">
                       Recibido el {new Date(lead.createdAt).toLocaleDateString('es-ES')} a las {new Date(lead.createdAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
                     </p>
                   </div>
 
                   <div className="min-w-[220px]">
-                    <p className="text-sm font-medium text-gray-700 mb-2">Estado del lead</p>
+                    <p className="text-sm font-medium text-ink mb-2">Estado del lead</p>
                     <Select
                       value={lead.status}
                       onValueChange={(value) => updateStatus(lead.id, value as LeadStatus)}
@@ -191,9 +191,9 @@ export default function ClubLeadsManager({ initialLeads }: ClubLeadsManagerProps
                       </SelectContent>
                     </Select>
                     {savingLeadId === lead.id ? (
-                      <p className="text-xs text-gray-500 mt-2">Guardando...</p>
+                      <p className="text-xs text-ink-soft mt-2">Guardando...</p>
                     ) : (
-                      <Button variant="ghost" size="sm" className="mt-2 w-full text-gray-500" disabled>
+                      <Button variant="ghost" size="sm" className="mt-2 w-full text-ink-soft" disabled>
                         Seguimiento mínimo activo
                       </Button>
                     )}

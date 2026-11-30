@@ -54,13 +54,13 @@ interface CoachDashboardProps {
 const getStatusColor = (status: string) => {
   switch (status) {
     case 'aceptada':
-      return 'bg-green-100 text-green-800'
+      return 'bg-paper-deep text-ink'
     case 'en_revision':
-      return 'bg-blue-100 text-blue-800'
+      return 'bg-blue-100 text-official'
     case 'rechazada':
       return 'bg-red-100 text-red-800'
     default:
-      return 'bg-gray-100 text-gray-800'
+      return 'bg-paper-deep text-ink'
   }
 }
 
@@ -88,8 +88,8 @@ export default function CoachDashboard({ applications, recommendations, coachPro
           </CardHeader>
           <CardContent>
             {applications.length === 0 ? (
-              <div className="text-center py-8 text-gray-500">
-                <Briefcase className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+              <div className="text-center py-8 text-ink-soft">
+                <Briefcase className="w-12 h-12 mx-auto mb-3 text-ink-soft" />
                 <p>Aún no has aplicado a oportunidades de staff técnico</p>
                 <Link href="/oportunidades">
                   <Button variant="outline" size="sm" className="mt-4">
@@ -100,13 +100,13 @@ export default function CoachDashboard({ applications, recommendations, coachPro
             ) : (
               <div className="space-y-4">
                 {applications.map((application) => (
-                  <div key={application.id} className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                  <div key={application.id} className="border border-ink p-4 hover:bg-paper-deep transition-colors">
                     <div className="flex items-start justify-between mb-2">
-                      <h3 className="font-medium text-gray-900">{application.opportunity.title}</h3>
+                      <h3 className="font-medium text-ink">{application.opportunity.title}</h3>
                       <Badge className={getStatusColor(application.state)}>{getStatusLabel(application.state)}</Badge>
                     </div>
-                    <p className="text-sm text-gray-600 mb-2">{application.opportunity.organization?.name || 'Organización'}</p>
-                    <div className="flex items-center text-xs text-gray-500">
+                    <p className="text-sm text-ink-soft mb-2">{application.opportunity.organization?.name || 'Organización'}</p>
+                    <div className="flex items-center text-xs text-ink-soft">
                       <Calendar className="w-3 h-3 mr-1" />
                       Aplicado el {new Date(application.createdAt).toLocaleDateString('es-ES')}
                     </div>
@@ -126,20 +126,20 @@ export default function CoachDashboard({ applications, recommendations, coachPro
           </CardHeader>
           <CardContent>
             {recommendations.length === 0 ? (
-              <div className="text-gray-500 text-sm">No hay recomendaciones disponibles en este momento.</div>
+              <div className="text-ink-soft text-sm">No hay recomendaciones disponibles en este momento.</div>
             ) : (
               <div className="space-y-4">
                 {recommendations.map((rec) => (
-                  <div key={rec.id} className="border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
-                    <h3 className="font-medium text-gray-900 text-sm">{rec.title}</h3>
-                    <p className="text-sm text-gray-600 mt-1">{rec.organization?.name || 'Organización'}</p>
+                  <div key={rec.id} className="border border-ink p-4 hover: transition-shadow">
+                    <h3 className="font-medium text-ink text-sm">{rec.title}</h3>
+                    <p className="text-sm text-ink-soft mt-1">{rec.organization?.name || 'Organización'}</p>
                     <div className="mt-2 space-y-1">
-                      <div className="flex items-center text-xs text-gray-500">
+                      <div className="flex items-center text-xs text-ink-soft">
                         <MapPin className="w-3 h-3 mr-1" />
                         {rec.city || 'España'}
                       </div>
                       {rec.deadline && (
-                        <div className="flex items-center text-xs text-orange-600">
+                        <div className="flex items-center text-xs text-hot">
                           <Clock className="w-3 h-3 mr-1" />
                           Cierra {new Date(rec.deadline).toLocaleDateString('es-ES')}
                         </div>
@@ -159,7 +159,7 @@ export default function CoachDashboard({ applications, recommendations, coachPro
       </div>
 
       <div className="space-y-6">
-        <Card className="bg-blue-50 border-blue-200">
+        <Card className="bg-paper-deep border-official">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2 text-blue-900">
               <GraduationCap className="w-5 h-5" />

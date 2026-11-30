@@ -74,7 +74,7 @@ export default async function EntrenadorPublicPage({ params }: PageProps) {
       {/* Hero Section */}
       <div className="bg-[#0f0f1a] text-paper relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, #FF6B1A 0%, transparent 50%), radial-gradient(circle at 80% 20%, #FF6B1A 0%, transparent 40%)' }} />
+          <div className="absolute inset-0" />
         </div>
 
         <div className="relative max-w-3xl mx-auto px-4 py-10 sm:py-14">
@@ -94,7 +94,7 @@ export default async function EntrenadorPublicPage({ params }: PageProps) {
 
             {/* Badges */}
             <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
-              <span className="bg-[#FF6B1A] text-paper text-sm font-semibold px-3 py-1">
+              <span className="bg-hot text-paper text-sm font-semibold px-3 py-1">
                 Entrenador
               </span>
               {profile.currentLevel && (
@@ -103,7 +103,7 @@ export default async function EntrenadorPublicPage({ params }: PageProps) {
                 </span>
               )}
               {isPro && (
-                <span className="bg-yellow-400 text-yellow-900 text-sm font-bold px-3 py-1">
+                <span className="bg-hot text-ink text-sm font-bold px-3 py-1">
                   ★ Pro
                 </span>
               )}
@@ -111,7 +111,7 @@ export default async function EntrenadorPublicPage({ params }: PageProps) {
 
             {/* Location */}
             {(profile.city || profile.nationality) && (
-              <p className="text-gray-300 flex items-center gap-1 text-sm">
+              <p className="text-ink-soft flex items-center gap-1 text-sm">
                 <MapPin className="w-4 h-4" />
                 {[profile.city, profile.nationality].filter(Boolean).join(', ')}
               </p>
@@ -229,7 +229,7 @@ export default async function EntrenadorPublicPage({ params }: PageProps) {
 
         {/* CTA for clubs */}
         <div className="bg-paper-deep border border-ink p-6 sm:p-8 text-center">
-          <Trophy className="w-8 h-8 text-[#FF6B1A] mx-auto mb-3" />
+          <Trophy className="w-8 h-8 text-hot mx-auto mb-3" />
           <h2 className="text-xl font-bold text-ink mb-2">
             ¿Buscas entrenador? Contacta con {firstName}
           </h2>
@@ -238,7 +238,7 @@ export default async function EntrenadorPublicPage({ params }: PageProps) {
           </p>
           <Link
             href={`/auth/register?redirect=/entrenador/${params.slug}`}
-            className="inline-block bg-[#FF6B1A] hover:bg-hot-deep text-paper font-semibold px-6 py-3 transition-colors"
+            className="inline-block bg-hot hover:bg-hot-deep text-paper font-semibold px-6 py-3 transition-colors"
           >
             Contactar con este entrenador →
           </Link>
@@ -249,7 +249,7 @@ export default async function EntrenadorPublicPage({ params }: PageProps) {
         <div className="text-center pb-6">
           <p className="text-sm text-ink-soft">
             Perfil creado en{' '}
-            <Link href="/" className="text-[#FF6B1A] font-semibold hover:underline">
+            <Link href="/" className="text-hot font-semibold hover:underline">
               WorkHoops
             </Link>
             {' '}— La plataforma de baloncesto

@@ -91,15 +91,15 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'aceptada':
-        return 'bg-green-100 text-green-800'
+        return 'bg-paper-deep text-ink'
       case 'en_revision':
-        return 'bg-blue-100 text-blue-800'
+        return 'bg-blue-100 text-official'
       case 'rechazada':
         return 'bg-red-100 text-red-800'
       case 'pendiente':
-        return 'bg-yellow-100 text-yellow-800'
+        return 'bg-paper-deep text-hot-deep'
       default:
-        return 'bg-gray-100 text-gray-800'
+        return 'bg-paper-deep text-ink'
     }
   }
 
@@ -185,11 +185,11 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
             Volver al dashboard
           </Button>
         </Link>
-        <h1 className="text-3xl font-bold text-gray-900 flex items-center">
+        <h1 className="text-3xl font-bold text-ink flex items-center">
           <Users className="w-8 h-8 mr-3 text-workhoops-accent" />
           Candidatos
         </h1>
-        <p className="text-gray-600 mt-2">
+        <p className="text-ink-soft mt-2">
           {opportunity.title} - {opportunity.city}
         </p>
       </div>
@@ -198,32 +198,32 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Total</p>
+            <p className="text-sm text-ink-soft">Total</p>
             <p className="text-2xl font-bold">{stats.total}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Nuevas</p>
-            <p className="text-2xl font-bold text-yellow-600">{stats.enviada}</p>
+            <p className="text-sm text-ink-soft">Nuevas</p>
+            <p className="text-2xl font-bold text-hot-deep">{stats.enviada}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">En Revisión</p>
-            <p className="text-2xl font-bold text-blue-600">{stats.en_revision}</p>
+            <p className="text-sm text-ink-soft">En Revisión</p>
+            <p className="text-2xl font-bold text-official">{stats.en_revision}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Aceptadas</p>
-            <p className="text-2xl font-bold text-green-600">{stats.aceptada}</p>
+            <p className="text-sm text-ink-soft">Aceptadas</p>
+            <p className="text-2xl font-bold text-ink">{stats.aceptada}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Rechazadas</p>
-            <p className="text-2xl font-bold text-red-600">{stats.rechazada}</p>
+            <p className="text-sm text-ink-soft">Rechazadas</p>
+            <p className="text-2xl font-bold text-hot-deep">{stats.rechazada}</p>
           </CardContent>
         </Card>
       </div>
@@ -234,7 +234,7 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-1">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-ink-soft w-4 h-4" />
                 <Input
                   placeholder="Buscar por nombre o email..."
                   value={searchTerm}
@@ -269,8 +269,8 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
         </CardHeader>
         <CardContent>
           {filteredApplications.length === 0 ? (
-            <div className="text-center py-12 text-gray-500">
-              <Users className="w-16 h-16 mx-auto mb-4 text-gray-300" />
+            <div className="text-center py-12 text-ink-soft">
+              <Users className="w-16 h-16 mx-auto mb-4 text-ink-soft" />
               <p className="text-lg font-medium mb-2">
                 {opportunity.applications.length === 0 
                   ? 'Aún no hay candidatos' 
@@ -287,7 +287,7 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
               {filteredApplications.map((application) => (
                 <div 
                   key={application.id} 
-                  className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors"
+                  className="border border-ink p-4 hover:bg-paper-deep transition-colors"
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex items-start space-x-4 flex-1">
@@ -300,7 +300,7 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
                       
                       <div className="flex-1">
                         <div className="flex items-center space-x-2 mb-1">
-                          <h3 className="font-semibold text-gray-900">
+                          <h3 className="font-semibold text-ink">
                             {application.user.name || 'Sin nombre'}
                           </h3>
                           <Badge className={getStatusColor(application.state)}>
@@ -311,7 +311,7 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
                           </Badge>
                         </div>
                         
-                        <div className="flex flex-wrap gap-3 text-sm text-gray-600 mb-2">
+                        <div className="flex flex-wrap gap-3 text-sm text-ink-soft mb-2">
                           <div className="flex items-center">
                             <Mail className="w-3 h-3 mr-1" />
                             {application.user.email}
@@ -327,7 +327,7 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
                         </div>
 
                         {application.user.talentProfile && (
-                          <div className="text-sm text-gray-600 bg-blue-50 px-3 py-2 rounded-md inline-block">
+                          <div className="text-sm text-ink-soft bg-paper-deep px-3 py-2 inline-block">
                             <Briefcase className="w-3 h-3 inline mr-1" />
                             {application.user.talentProfile.role}
                             {application.user.talentProfile.position && ` - ${application.user.talentProfile.position}`}
@@ -335,7 +335,7 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
                         )}
 
                         {application.message && (
-                          <div className="mt-2 text-sm text-gray-700 italic bg-gray-50 p-2 rounded">
+                          <div className="mt-2 text-sm text-ink italic bg-paper-deep p-2 rounded">
                             &quot;{application.message}&quot;
                           </div>
                         )}
@@ -372,7 +372,7 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
                                 </Avatar>
                                 <div>
                                   <h3 className="text-xl font-bold">{selectedCandidate.user.name}</h3>
-                                  <p className="text-gray-600">{selectedCandidate.user.email}</p>
+                                  <p className="text-ink-soft">{selectedCandidate.user.email}</p>
                                   <Badge className="mt-1">{selectedCandidate.user.role}</Badge>
                                 </div>
                               </div>
@@ -383,34 +383,34 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
                                     <h4 className="font-semibold mb-2">Información Deportiva</h4>
                                     <div className="grid grid-cols-2 gap-3 text-sm">
                                       <div>
-                                        <p className="text-gray-600">Rol:</p>
+                                        <p className="text-ink-soft">Rol:</p>
                                         <p className="font-medium">{selectedCandidate.user.talentProfile.role}</p>
                                       </div>
                                       {selectedCandidate.user.talentProfile.position && (
                                         <div>
-                                          <p className="text-gray-600">Posición:</p>
+                                          <p className="text-ink-soft">Posición:</p>
                                           <p className="font-medium">{selectedCandidate.user.talentProfile.position}</p>
                                         </div>
                                       )}
                                       <div>
-                                        <p className="text-gray-600">Ciudad:</p>
+                                        <p className="text-ink-soft">Ciudad:</p>
                                         <p className="font-medium">{selectedCandidate.user.talentProfile.city}</p>
                                       </div>
                                       <div>
-                                        <p className="text-gray-600">Edad:</p>
+                                        <p className="text-ink-soft">Edad:</p>
                                         <p className="font-medium">
                                           {new Date().getFullYear() - new Date(selectedCandidate.user.talentProfile.birthDate).getFullYear()} años
                                         </p>
                                       </div>
                                       {selectedCandidate.user.talentProfile.height && (
                                         <div>
-                                          <p className="text-gray-600">Altura:</p>
+                                          <p className="text-ink-soft">Altura:</p>
                                           <p className="font-medium">{selectedCandidate.user.talentProfile.height} cm</p>
                                         </div>
                                       )}
                                       {selectedCandidate.user.talentProfile.weight && (
                                         <div>
-                                          <p className="text-gray-600">Peso:</p>
+                                          <p className="text-ink-soft">Peso:</p>
                                           <p className="font-medium">{selectedCandidate.user.talentProfile.weight} kg</p>
                                         </div>
                                       )}
@@ -420,7 +420,7 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
                                   {selectedCandidate.user.talentProfile.bio && (
                                     <div className="border-t pt-3">
                                       <h4 className="font-semibold mb-2">Biografía</h4>
-                                      <p className="text-sm text-gray-700">{selectedCandidate.user.talentProfile.bio}</p>
+                                      <p className="text-sm text-ink">{selectedCandidate.user.talentProfile.bio}</p>
                                     </div>
                                   )}
 
@@ -433,7 +433,7 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
                                             href={selectedCandidate.user.talentProfile.videoUrl} 
                                             target="_blank" 
                                             rel="noopener noreferrer"
-                                            className="text-sm text-blue-600 hover:underline block"
+                                            className="text-sm text-official hover:underline block"
                                           >
                                             📹 Video destacado
                                           </a>
@@ -443,7 +443,7 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
                                             href={selectedCandidate.user.talentProfile.socialUrl} 
                                             target="_blank" 
                                             rel="noopener noreferrer"
-                                            className="text-sm text-blue-600 hover:underline block"
+                                            className="text-sm text-official hover:underline block"
                                           >
                                             🔗 Redes sociales
                                           </a>
@@ -461,8 +461,8 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
                                   </div>
                                 </div>
                               ) : (
-                                <div className="text-center py-8 text-gray-500">
-                                  <User className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+                                <div className="text-center py-8 text-ink-soft">
+                                  <User className="w-12 h-12 mx-auto mb-3 text-ink-soft" />
                                   <p>Este usuario no ha completado su perfil de talento</p>
                                 </div>
                               )}
@@ -475,7 +475,7 @@ export default function CandidatesManager({ opportunity: initialOpportunity }: C
                         <div className="flex space-x-2">
                           <Button
                             size="sm"
-                            className="bg-green-600 hover:bg-green-700"
+                            className="bg-ink hover:bg-ink"
                             onClick={() => handleUpdateStatus(application.id, 'aceptada')}
                             disabled={isUpdating}
                           >

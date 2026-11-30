@@ -8,11 +8,11 @@ import { prisma } from '@/lib/prisma'
 
 const categories = [
   { value: 'preparacion', label: 'Preparación', color: 'bg-blue-100 text-official' },
-  { value: 'carrera', label: 'Carrera', color: 'bg-purple-100 text-purple-800' },
+  { value: 'carrera', label: 'Carrera', color: 'bg-paper-deep text-official' },
   { value: 'recursos', label: 'Recursos', color: 'bg-paper-deep text-ink' },
   { value: 'salud', label: 'Salud', color: 'bg-red-100 text-red-800' },
-  { value: 'tactica', label: 'Táctica', color: 'bg-yellow-100 text-yellow-800' },
-  { value: 'mental', label: 'Mental', color: 'bg-indigo-100 text-indigo-800' },
+  { value: 'tactica', label: 'Táctica', color: 'bg-paper-deep text-hot-deep' },
+  { value: 'mental', label: 'Mental', color: 'bg-paper-deep text-ink-soft' },
 ]
 
 export default async function RecursosPage({

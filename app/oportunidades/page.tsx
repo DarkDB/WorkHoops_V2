@@ -343,11 +343,11 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
                 Torneos
               </Badge>
             </Link>
-            <span className="text-gray-300 mx-1">|</span>
+            <span className="text-ink-soft mx-1">|</span>
             <Link href={searchParams.includeExpired === 'true' ? '/oportunidades' : '/oportunidades?includeExpired=true'}>
               <Badge 
                 variant={searchParams.includeExpired === 'true' ? 'default' : 'outline'}
-                className={searchParams.includeExpired === 'true' ? 'bg-gray-600' : ''}
+                className={searchParams.includeExpired === 'true' ? 'bg-ink' : ''}
               >
                 {searchParams.includeExpired === 'true' ? 'Ocultando vencidas' : 'Ver vencidas'}
               </Badge>
@@ -359,7 +359,7 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
         <Suspense fallback={<OpportunitiesLoading />}>
           {opportunities.length === 0 ? (
             <div className="text-center py-16 space-y-4">
-              <Inbox className="w-12 h-12 text-gray-300 mx-auto" />
+              <Inbox className="w-12 h-12 text-ink-soft mx-auto" />
               <h3 className="text-xl font-semibold text-ink">No se encontraron oportunidades</h3>
               <p className="text-ink-soft">
                 {searchParams.search || searchParams.type || searchParams.level || searchParams.city

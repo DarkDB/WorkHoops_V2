@@ -94,10 +94,10 @@ const leadStatusLabel: Record<LeadStatus, string> = {
 }
 
 const leadStatusClass: Record<LeadStatus, string> = {
-  NEW: 'bg-blue-100 text-blue-800',
-  REVIEWED: 'bg-yellow-100 text-yellow-800',
-  CONTACTED: 'bg-green-100 text-green-800',
-  REJECTED: 'bg-gray-100 text-gray-700'
+  NEW: 'bg-blue-100 text-official',
+  REVIEWED: 'bg-paper-deep text-hot-deep',
+  CONTACTED: 'bg-paper-deep text-ink',
+  REJECTED: 'bg-paper-deep text-ink'
 }
 
 type InboxItem =
@@ -251,13 +251,13 @@ export default function DashboardClubAgency({
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'publicada':
-        return 'bg-green-100 text-green-800'
+        return 'bg-paper-deep text-ink'
       case 'borrador':
-        return 'bg-gray-100 text-gray-800'
+        return 'bg-paper-deep text-ink'
       case 'cerrada':
         return 'bg-red-100 text-red-800'
       default:
-        return 'bg-gray-100 text-gray-800'
+        return 'bg-paper-deep text-ink'
     }
   }
 
@@ -285,13 +285,13 @@ export default function DashboardClubAgency({
     <>
       {/* Banner: sin oferta activa */}
       {activeOpportunities === 0 && (
-        <div className="mb-6 bg-orange-50 border-2 border-orange-300 rounded-xl p-5 flex items-start gap-4">
-          <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-            <Briefcase className="w-5 h-5 text-orange-600" />
+        <div className="mb-6 bg-paper-deep border-2 border-ink p-5 flex items-start gap-4">
+          <div className="w-10 h-10 bg-paper-deep flex items-center justify-center shrink-0 mt-0.5">
+            <Briefcase className="w-5 h-5 text-hot" />
           </div>
           <div className="flex-1">
-            <h3 className="font-bold text-gray-900">Tu club no tiene ninguna oferta activa</h3>
-            <p className="text-sm text-gray-600 mt-1">
+            <h3 className="font-bold text-ink">Tu club no tiene ninguna oferta activa</h3>
+            <p className="text-sm text-ink-soft mt-1">
               Los jugadores no pueden encontrarte todavía. La descripción del club es para contar vuestra historia —
               para recibir candidaturas necesitas publicar una oferta por separado.
             </p>
@@ -310,14 +310,14 @@ export default function DashboardClubAgency({
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Ofertas activas</p>
-                <p className="text-3xl font-bold text-gray-900">{activeOpportunities}</p>
+                <p className="text-sm font-medium text-ink-soft">Ofertas activas</p>
+                <p className="text-3xl font-bold text-ink">{activeOpportunities}</p>
               </div>
-              <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                <Briefcase className="w-6 h-6 text-green-600" />
+              <div className="w-12 h-12 bg-paper-deep flex items-center justify-center">
+                <Briefcase className="w-6 h-6 text-ink" />
               </div>
             </div>
-            <div className="mt-2 text-sm text-gray-500">{draftOpportunities} en borrador</div>
+            <div className="mt-2 text-sm text-ink-soft">{draftOpportunities} en borrador</div>
           </CardContent>
         </Card>
 
@@ -325,14 +325,14 @@ export default function DashboardClubAgency({
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Candidaturas</p>
-                <p className="text-3xl font-bold text-gray-900">{totalApplications}</p>
+                <p className="text-sm font-medium text-ink-soft">Candidaturas</p>
+                <p className="text-3xl font-bold text-ink">{totalApplications}</p>
               </div>
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                <Users className="w-6 h-6 text-blue-600" />
+              <div className="w-12 h-12 bg-blue-100 flex items-center justify-center">
+                <Users className="w-6 h-6 text-official" />
               </div>
             </div>
-            <div className="mt-2 text-sm text-gray-500">Desde ofertas publicadas</div>
+            <div className="mt-2 text-sm text-ink-soft">Desde ofertas publicadas</div>
           </CardContent>
         </Card>
 
@@ -340,14 +340,14 @@ export default function DashboardClubAgency({
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Leads nuevos</p>
-                <p className="text-3xl font-bold text-gray-900">{newLeads}</p>
+                <p className="text-sm font-medium text-ink-soft">Leads nuevos</p>
+                <p className="text-3xl font-bold text-ink">{newLeads}</p>
               </div>
-              <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
-                <Inbox className="w-6 h-6 text-orange-600" />
+              <div className="w-12 h-12 bg-paper-deep flex items-center justify-center">
+                <Inbox className="w-6 h-6 text-hot" />
               </div>
             </div>
-            <div className="mt-2 text-sm text-gray-500">Pendientes de revisión</div>
+            <div className="mt-2 text-sm text-ink-soft">Pendientes de revisión</div>
           </CardContent>
         </Card>
 
@@ -355,14 +355,14 @@ export default function DashboardClubAgency({
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Leads totales</p>
-                <p className="text-3xl font-bold text-gray-900">{totalLeads}</p>
+                <p className="text-sm font-medium text-ink-soft">Leads totales</p>
+                <p className="text-3xl font-bold text-ink">{totalLeads}</p>
               </div>
-              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                <Mail className="w-6 h-6 text-purple-600" />
+              <div className="w-12 h-12 bg-paper-deep flex items-center justify-center">
+                <Mail className="w-6 h-6 text-official" />
               </div>
             </div>
-            <div className="mt-2 text-sm text-gray-500">Formulario “Quiero jugar”</div>
+            <div className="mt-2 text-sm text-ink-soft">Formulario “Quiero jugar”</div>
           </CardContent>
         </Card>
       </div>
@@ -373,23 +373,23 @@ export default function DashboardClubAgency({
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="text-base">Inbox de reclutamiento</CardTitle>
-                <div className="text-xs text-gray-500">
+                <div className="text-xs text-ink-soft">
                   {newLeads} nuevos • {pendingInvitations} invitaciones • {pendingShortlist} shortlist
                 </div>
               </div>
             </CardHeader>
             <CardContent>
               {inboxItems.length === 0 ? (
-                <p className="text-sm text-gray-500">Sin pendientes. Buen ritmo de seguimiento.</p>
+                <p className="text-sm text-ink-soft">Sin pendientes. Buen ritmo de seguimiento.</p>
               ) : (
                 <div className="space-y-3">
                   {inboxItems.map((item) => (
-                    <div key={item.key} className="border rounded-lg p-3">
+                    <div key={item.key} className="border p-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-gray-900">{item.title}</p>
-                          <p className="text-xs text-gray-600 mt-1">{item.subtitle}</p>
-                          <p className="text-xs text-gray-500 mt-1">
+                          <p className="text-sm font-medium text-ink">{item.title}</p>
+                          <p className="text-xs text-ink-soft mt-1">{item.subtitle}</p>
+                          <p className="text-xs text-ink-soft mt-1">
                             {new Date(item.at).toLocaleDateString('es-ES')} {new Date(item.at).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
                           </p>
                         </div>
@@ -426,7 +426,7 @@ export default function DashboardClubAgency({
                   <span>Mis ofertas</span>
                 </CardTitle>
                 <Link href="/publicar">
-                  <Button size="sm" className="bg-workhoops-accent hover:bg-orange-600">
+                  <Button size="sm" className="bg-workhoops-accent hover:bg-hot-deep">
                     <PlusCircle className="w-4 h-4 mr-2" />
                     Nueva oferta
                   </Button>
@@ -436,8 +436,8 @@ export default function DashboardClubAgency({
             <CardContent>
               <div className="space-y-4">
                 {opportunities.length === 0 ? (
-                  <div className="text-center py-8 text-gray-500">
-                    <Briefcase className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+                  <div className="text-center py-8 text-ink-soft">
+                    <Briefcase className="w-12 h-12 mx-auto mb-3 text-ink-soft" />
                     <p>Aún no has publicado ninguna oferta</p>
                     <Link href="/publicar">
                       <Button variant="outline" size="sm" className="mt-4">
@@ -447,20 +447,20 @@ export default function DashboardClubAgency({
                   </div>
                 ) : (
                   opportunities.map((opportunity) => (
-                    <div key={opportunity.id} className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                    <div key={opportunity.id} className="border border-ink p-4 hover:bg-paper-deep transition-colors">
                       <div className="flex items-start justify-between mb-2">
                         <div className="flex items-center space-x-2 flex-1">
                           {getTypeIcon(opportunity.type)}
-                          <h3 className="font-medium text-gray-900">{opportunity.title}</h3>
+                          <h3 className="font-medium text-ink">{opportunity.title}</h3>
                         </div>
                         <Badge className={getStatusColor(opportunity.status)}>{getStatusLabel(opportunity.status)}</Badge>
                       </div>
-                      <div className="flex items-center text-sm text-gray-600 mb-2">
+                      <div className="flex items-center text-sm text-ink-soft mb-2">
                         <MapPin className="w-4 h-4 mr-1" />
                         {opportunity.city}
                       </div>
-                      <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
-                        <div className="flex items-center text-xs text-gray-500">
+                      <div className="flex items-center justify-between mt-3 pt-3 border-t border-ink/15">
+                        <div className="flex items-center text-xs text-ink-soft">
                           <Calendar className="w-3 h-3 mr-1" />
                           Publicado el {new Date(opportunity.createdAt).toLocaleDateString('es-ES')}
                         </div>
@@ -469,7 +469,7 @@ export default function DashboardClubAgency({
                             <Button
                               variant={opportunity._count.applications > 0 ? 'default' : 'ghost'}
                               size="sm"
-                              className={opportunity._count.applications > 0 ? 'bg-workhoops-accent hover:bg-orange-600' : ''}
+                              className={opportunity._count.applications > 0 ? 'bg-workhoops-accent hover:bg-hot-deep' : ''}
                             >
                               <Users className="w-4 h-4 mr-1" />
                               {opportunity._count.applications} candidato{opportunity._count.applications !== 1 ? 's' : ''}
@@ -479,7 +479,7 @@ export default function DashboardClubAgency({
                             <Button variant="ghost" size="sm">Ver</Button>
                           </Link>
                           <Link href={`/oportunidades/${opportunity.slug}/edit`}>
-                            <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700">
+                            <Button variant="ghost" size="sm" className="text-official hover:text-blue-700">
                               Editar
                             </Button>
                           </Link>
@@ -505,19 +505,19 @@ export default function DashboardClubAgency({
             </CardHeader>
             <CardContent>
               {recentLeads.length === 0 ? (
-                <p className="text-sm text-gray-500">Aún no has recibido leads desde tu página pública.</p>
+                <p className="text-sm text-ink-soft">Aún no has recibido leads desde tu página pública.</p>
               ) : (
                 <div className="space-y-3">
                   {recentLeads.map((lead) => (
-                    <div key={lead.id} className="border rounded-lg p-3">
+                    <div key={lead.id} className="border p-3">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="font-medium text-sm text-gray-900">{lead.fullName}</p>
+                        <p className="font-medium text-sm text-ink">{lead.fullName}</p>
                         <Badge className={leadStatusClass[lead.status]}>{leadStatusLabel[lead.status]}</Badge>
                       </div>
                       <a href={`mailto:${lead.email}`} className="text-xs text-workhoops-accent hover:underline mt-1 inline-block">
                         {lead.email}
                       </a>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-ink-soft mt-1">
                         {new Date(lead.createdAt).toLocaleDateString('es-ES')}
                       </p>
                     </div>

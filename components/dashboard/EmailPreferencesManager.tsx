@@ -92,7 +92,7 @@ export default function EmailPreferencesManager() {
   }
 
   if (loading) {
-    return <p className="text-sm text-gray-500">Cargando preferencias...</p>
+    return <p className="text-sm text-ink-soft">Cargando preferencias...</p>
   }
 
   return (
@@ -108,7 +108,7 @@ export default function EmailPreferencesManager() {
             </CardHeader>
             <CardContent className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="space-y-1">
-                <p className="text-sm text-gray-600">{category.description}</p>
+                <p className="text-sm text-ink-soft">{category.description}</p>
                 <div className="flex items-center gap-2">
                   <Label htmlFor={`pref-${category.key}`} className="text-sm">Activado</Label>
                   <Checkbox

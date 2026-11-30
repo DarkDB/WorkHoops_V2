@@ -47,7 +47,7 @@ export default async function AdminOpportunitiesPage() {
   })
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper-deep">
       <Navbar />
       <AdminOpportunitiesManager opportunities={JSON.parse(JSON.stringify(opportunities))} />
     </div>

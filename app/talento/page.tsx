@@ -211,7 +211,7 @@ export default function TalentoPage() {
                   <span>Verificación disponible</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Star className="w-4 h-4 text-orange-500" />
+                  <Star className="w-4 h-4 text-hot" />
                   <span>Red profesional</span>
                 </div>
               </div>

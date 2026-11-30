@@ -191,7 +191,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
   const getSkillColor = (value: number) => {
     if (value >= 4) return 'bg-ink'
     if (value >= 3) return 'bg-blue-500'
-    return 'bg-gray-400'
+    return 'bg-ink-soft'
   }
 
   const getCoachSkillLabel = (skill: string) => {
@@ -690,7 +690,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
                   )}
                   {!isCoach && (profile as any).willingToTravel && (
                     <div>
-                      <Badge className="bg-purple-100 text-purple-800">
+                      <Badge className="bg-paper-deep text-official">
                         <MapPin className="w-3 h-3 mr-1" />
                         Disponible para viajar
                       </Badge>
