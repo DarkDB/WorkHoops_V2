@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site-url'
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import { NextAuthProvider } from '@/components/providers/NextAuthProvider'
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL(process.env.APP_URL || 'http://localhost:3000'),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     title: 'WorkHoops - Oportunidades de baloncesto en España',
     description: 'La plataforma que conecta el talento del baloncesto con las mejores oportunidades profesionales.',

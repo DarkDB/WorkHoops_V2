@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site-url'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -202,10 +203,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     openGraph: {
       title: `${title} | WorkHoops`,
       description,
-      url: `https://workhoops.es/trabajo/${params.slug}`,
+      url: `${SITE_URL}/trabajo/${params.slug}`,
     },
     alternates: {
-      canonical: `https://workhoops.es/trabajo/${params.slug}`,
+      canonical: `${SITE_URL}/trabajo/${params.slug}`,
     },
   }
 }
