@@ -356,10 +356,10 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-hot" />
-                    Alertas de nuevas ofertas
+                    Ficha con enlace propio para compartir
                   </li>
                 </ul>
-                <Link href="/registro">
+                <Link href="/auth/register">
                   <Button className="w-full bg-hot-deep hover:bg-hot-deep">
                     Crear perfil gratis
                   </Button>
@@ -418,7 +418,7 @@ export default function EmpleoBaloncestoPaisPage({ params }: { params: { pais: s
             y organizaciones de baloncesto en {data.nombre} y toda la comunidad hispanohablante.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/registro">
+            <Link href="/auth/register">
               <Button size="lg" className="bg-hot hover:bg-hot-deep">
                 Registrarse gratis
               </Button>

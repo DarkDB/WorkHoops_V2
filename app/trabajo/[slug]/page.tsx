@@ -362,11 +362,11 @@ export default async function TrabajoSlugPage({ params }: { params: { slug: stri
               No hay ofertas activas ahora mismo para {pageTitle.toLowerCase()}
             </h2>
             <p className="text-ink-soft text-sm mb-5">
-              Regístrate y activa alertas — te avisamos en cuanto salga una oferta nueva.
+              Crea tu ficha gratis: es lo que ve un club cuando busca a alguien como tú.
             </p>
             <Link href="/auth/register">
               <Button className="bg-workhoops-accent hover:bg-hot-deep">
-                Crear alerta gratuita
+                Crear mi ficha gratis
               </Button>
             </Link>
           </div>

@@ -277,8 +277,7 @@ export default async function HomePage() {
             <h2 className="wh-display mt-3 text-5xl text-ink lg:text-6xl">Tu ficha, en serio</h2>
             <p className="mt-5 max-w-[48ch] flex-1 text-lg leading-relaxed text-ink-soft">
               Puesto, categoría, altura y vídeo en una página con dirección propia que puedes
-              mandar por WhatsApp. Es lo que ve un club cuando busca a alguien como tú, y te
-              avisamos de cada oferta que encaje.
+              mandar por WhatsApp. Es lo que ve un club cuando busca a alguien como tú.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row">
               <Link
@@ -312,15 +311,15 @@ export default async function HomePage() {
               <div className="border-2 border-dashed border-ink/40 px-6 py-14 text-center">
                 <p className="wh-display text-4xl text-ink">Hoy no hay ninguna abierta</p>
                 <p className="mx-auto mt-4 max-w-[55ch] text-ink-soft">
-                  Los clubes publican a lo largo de toda la temporada. Deja tu ficha hecha y te
-                  avisamos en cuanto se abra una que encaje contigo.
+                  Los clubes publican a lo largo de toda la temporada. Mientras tanto, deja tu
+                  ficha hecha: es lo que ve un club cuando busca.
                 </p>
                 <div className="mt-8 flex flex-col justify-center sm:flex-row">
                   <Link
                     href="/auth/register"
                     className="wh-band inline-flex items-center justify-center border-2 border-hot bg-hot px-6 py-3.5 text-paper transition-colors hover:bg-hot-deep"
                   >
-                    Avisadme de las nuevas
+                    Crear mi ficha
                   </Link>
                   <Link
                     href="/publicar"

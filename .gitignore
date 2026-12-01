@@ -45,3 +45,4 @@ yarn-error.log*
 *credentials.json*
 .impeccable/review/
 .impeccable/reference/
+.email-preview-out/

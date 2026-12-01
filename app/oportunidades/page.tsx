@@ -295,8 +295,8 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
           {/* Banner informativo: solo anuncia novedades cuando las hay de verdad */}
           <div className="mt-4 mb-2 inline-flex items-center gap-2 bg-paper-deep border border-ink text-hot-deep text-sm font-medium px-4 py-2">
             {newThisWeek > 0
-              ? `🔥 ${newThisWeek} ${newThisWeek === 1 ? 'oferta nueva' : 'ofertas nuevas'} esta semana · Regístrate para no perderte ninguna`
-              : '📩 Regístrate gratis y te avisamos en cuanto se publique una oferta que encaje contigo'}
+              ? `${newThisWeek} ${newThisWeek === 1 ? 'oferta nueva' : 'ofertas nuevas'} esta semana`
+              : 'Los clubes publican a lo largo de la temporada. Deja tu ficha hecha y que te encuentren'}
           </div>
 
           {/* Simple search */}

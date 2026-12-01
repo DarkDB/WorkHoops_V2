@@ -174,7 +174,7 @@ export function Navbar() {
                     )}
                     {isClubLike && (
                       <DropdownMenuItem asChild>
-                        <Link href="/dashboard/opportunities" className="cursor-pointer">
+                        <Link href="/dashboard" className="cursor-pointer">
                           <FileText className="mr-2 h-4 w-4" />
                           Mis Oportunidades
                         </Link>
