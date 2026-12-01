@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site-url'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { MapPin, Briefcase, Users, ArrowRight, CheckCircle } from 'lucide-react'
@@ -181,7 +182,7 @@ export async function generateMetadata({
 
   const title = `Empleo Baloncesto ${data.nombre} | WorkHoops`
   const description = `Encuentra ofertas de empleo en baloncesto en ${data.nombre}. Jugadores, entrenadores, staff técnico y más. Conecta con los mejores clubes y organizaciones.`
-  const canonicalUrl = `${process.env.APP_URL || 'https://workhoops.es'}/empleo/baloncesto/${params.pais}`
+  const canonicalUrl = `${SITE_URL}/empleo/baloncesto/${params.pais}`
 
   return {
     title,

@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
 
-const APP_URL = process.env.APP_URL || 'https://workhoops.es'
+import { SITE_URL as APP_URL } from '@/lib/site-url'
 
 const PAISES = ['espana', 'mexico', 'argentina', 'colombia']
 const POSICIONES = ['base', 'escolta', 'alero', 'pivot', 'entrenador']

@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 
-const APP_URL = process.env.APP_URL || 'https://workhoops.es'
+import { SITE_URL as APP_URL } from '@/lib/site-url'
 
 export default function robots(): MetadataRoute.Robots {
   return {
