@@ -27,13 +27,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
-      url: `${APP_URL}/registro`,
+      url: `${APP_URL}/auth/register`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: `${APP_URL}/login`,
+      url: `${APP_URL}/auth/login`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.5,

@@ -467,7 +467,7 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
                     Notificaciones de ofertas
                   </li>
                 </ul>
-                <Link href="/registro">
+                <Link href="/auth/register">
                   <Button className="w-full bg-hot-deep hover:bg-hot-deep">
                     Crear perfil gratis
                   </Button>
@@ -543,7 +543,7 @@ export default function EmpleoPosicionPage({ params }: { params: { posicion: str
             Regístrate gratis y accede a ofertas de clubs de España, México, Argentina y más.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/registro">
+            <Link href="/auth/register">
               <Button size="lg" className="bg-hot hover:bg-hot-deep">
                 Crear mi perfil
               </Button>

@@ -19,7 +19,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:seed:prod": "tsx prisma/seed-production.ts",
     "db:studio": "prisma studio",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "emails:render": "tsx scripts/render-emails.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.4.0",

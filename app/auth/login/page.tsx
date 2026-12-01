@@ -122,7 +122,7 @@ function LoginContent() {
             <ul className="space-y-1">
               {[
                 'Tu perfil visible para los clubes de la plataforma',
-                'Aviso por email cuando se publica una oferta que encaja',
+                'Tus candidaturas y su estado, en un solo sitio',
                 'Gratis para jugadores y entrenadores',
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2 text-xs text-ink-soft">
