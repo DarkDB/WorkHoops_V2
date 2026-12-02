@@ -39,6 +39,9 @@ export async function GET(request: NextRequest) {
     const hasPlayerSpecificFilter = !!(position || minHeight || maxHeight || minAge || maxAge || availabilityStatus || availableOnly)
     const includeCoaches = includeCoachesBase && !hasPlayerSpecificFilter
 
+    const adultCutoff = new Date()
+    adultCutoff.setFullYear(adultCutoff.getFullYear() - 18)
+
     let allProfiles: any[] = []
 
     if (includePlayers) {
@@ -99,6 +102,17 @@ export async function GET(request: NextRequest) {
         playerWhere.birthDate = birthDateFilter
       }
 
+      // Sin sesion solo se listan mayores de edad con edad conocida: un
+      // birthDate nulo no cumple el filtro, asi que tambien queda fuera.
+      if (!isAuthenticated) {
+        playerWhere.birthDate = {
+          ...(playerWhere.birthDate ?? {}),
+          lte: playerWhere.birthDate?.lte && playerWhere.birthDate.lte < adultCutoff
+            ? playerWhere.birthDate.lte
+            : adultCutoff
+        }
+      }
+
       const playerProfiles = await prisma.talentProfile.findMany({
         where: playerWhere,
         include: {
@@ -154,6 +168,12 @@ export async function GET(request: NextRequest) {
 
       if (level) {
         coachWhere.currentLevel = { contains: level, mode: 'insensitive' }
+      }
+
+      // Misma regla que con los jugadores: sin edad conocida o menor, no se muestra a anonimos.
+      if (!isAuthenticated) {
+        // Solo hay el anio de nacimiento: -19 garantiza que ya cumplio 18.
+        coachWhere.birthYear = { lte: adultCutoff.getFullYear() - 1 }
       }
 
       const coachProfiles = await prisma.coachProfile.findMany({
