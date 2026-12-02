@@ -5,6 +5,9 @@ import { prisma } from '@/lib/prisma'
 
 export const dynamic = 'force-dynamic'
 
+const PAGE_SIZE_DEFAULT = 12
+const PAGE_SIZE_MAX = 24
+
 const clampNumber = (value: string | null, min: number, max: number): number | null => {
   if (!value) return null
   const parsed = Number(value)
@@ -28,6 +31,8 @@ export async function GET(request: NextRequest) {
     const maxHeight = clampNumber(searchParams.get('maxHeight'), 140, 240)
     const minAge = clampNumber(searchParams.get('minAge'), 10, 60)
     const maxAge = clampNumber(searchParams.get('maxAge'), 10, 60)
+    const pageSize = Math.round(clampNumber(searchParams.get('pageSize'), 6, PAGE_SIZE_MAX) ?? PAGE_SIZE_DEFAULT)
+    const requestedPage = Math.max(1, Math.round(clampNumber(searchParams.get('page'), 1, 1000) ?? 1))
 
     const includePlayers = role === 'all' || role === 'jugador'
     const includeCoachesBase = role === 'all' || role === 'entrenador'
@@ -190,11 +195,22 @@ export async function GET(request: NextRequest) {
 
     allProfiles.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
 
-    const limitedProfiles = isAuthenticated ? allProfiles : allProfiles.slice(0, 6)
+    const total = allProfiles.length
+    const totalPages = Math.max(1, Math.ceil(total / pageSize))
+    const page = Math.min(requestedPage, totalPages)
+
+    // Sin sesion solo se ve la primera pagina; el resto queda tras el registro.
+    const locked = !isAuthenticated && page > 1
+    const start = (page - 1) * pageSize
+    const pageProfiles = locked ? [] : allProfiles.slice(start, start + pageSize)
 
     return NextResponse.json({
-      profiles: limitedProfiles,
-      total: allProfiles.length
+      profiles: pageProfiles,
+      total,
+      page,
+      pageSize,
+      totalPages,
+      locked
     })
   } catch (error) {
     console.error('Error fetching talent profiles:', error)
