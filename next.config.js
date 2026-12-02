@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    // Las fuentes de la imagen al compartir se leen con fs: hay que decirle a
+    // Vercel que las empaquete con la funcion.
+    outputFileTracingIncludes: {
+      '/talento/perfiles/[id]/opengraph-image': ['./lib/og-fonts/**/*'],
+    },
+  },
   images: {
     domains: [
       'images.unsplash.com',

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
@@ -29,11 +30,45 @@ import Link from 'next/link'
 import ContactButton from './ContactButton'
 import ClubRecruitmentActions from '@/components/talent/ClubRecruitmentActions'
 import { formatLocation, toValidDate } from '@/lib/utils'
+import { getShareProfile } from '@/lib/talent-share'
+import { SITE_URL } from '@/lib/site-url'
+import { positionLabel } from '@/components/talent/TalentBill'
 import { euPassportLabel, relocationPreferenceLabel } from '@/lib/recruiting-preferences'
 
 interface PageProps {
   params: {
     id: string
+  }
+}
+
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const profile = await getShareProfile(params.id)
+  if (!profile) return { title: 'Ficha no disponible | WorkHoops', robots: { index: false, follow: false } }
+
+  const url = `${SITE_URL}/talento/perfiles/${profile.id}`
+
+  // Menores o edad sin constar: ni nombre, ni imagen, ni indexacion.
+  if (!profile.adult) {
+    return {
+      title: 'Ficha de talento | WorkHoops',
+      description: 'Ficha de talento en WorkHoops, el escaparate del baloncesto español.',
+      robots: { index: false, follow: false },
+      openGraph: { title: 'Ficha de talento | WorkHoops', url },
+      twitter: { card: 'summary_large_image', title: 'Ficha de talento | WorkHoops' },
+    }
+  }
+
+  const role = profile.role === 'jugador' ? positionLabel(profile.position) || 'Jugador' : 'Entrenador'
+  const parts = [role, profile.height ? `${profile.height} cm` : null, profile.city, profile.currentLevel].filter(Boolean)
+  const title = `${profile.fullName} · ${parts.slice(0, 3).join(' · ')} | WorkHoops`
+  const description = `Ficha de ${profile.fullName} en WorkHoops: ${parts.join(', ')}. Mira su perfil completo y contacta.`
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: 'profile' },
+    twitter: { card: 'summary_large_image', title, description },
   }
 }
 
