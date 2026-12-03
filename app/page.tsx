@@ -6,6 +6,8 @@ import { prisma } from '@/lib/prisma'
 import { getSiteStats } from '@/lib/site-stats'
 import { getHomeTalent } from '@/lib/home-talent'
 import { TalentBill } from '@/components/talent/TalentBill'
+import { JsonLd } from '@/components/shared/JsonLd'
+import { organizationJsonLd, websiteJsonLd } from '@/lib/structured-data'
 
 export const revalidate = 300
 
@@ -99,6 +101,8 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-paper">
+      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
       <Navbar />
 
       {/* El cartel: la hoja a sangre, sin costura de heroe */}
