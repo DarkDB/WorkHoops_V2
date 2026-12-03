@@ -6,6 +6,7 @@ import { prisma } from '@/lib/prisma'
 import { generateUniqueClubSlug, shouldRegenerateClubSlug } from '@/lib/club-slug'
 import { calculateClubProfileCompletion } from '@/lib/club-profile-completion'
 import { z } from 'zod'
+import { SITE_URL } from '@/lib/site-url'
 
 const clubAgencyProfileOnboardingSchema = z.object({
   legalName: z.string().optional(),
@@ -166,7 +167,7 @@ export async function POST(request: NextRequest) {
           const user = await prisma.user.findUnique({ where: { id: session.user.id } })
           if (user) {
             const { sendProfileCompletedEmail } = await import('@/lib/email')
-            const profileUrl = `${process.env.APP_URL}/club/${updatedProfile.slug || updatedProfile.id}`
+            const profileUrl = `${SITE_URL}/club/${updatedProfile.slug || updatedProfile.id}`
             await sendProfileCompletedEmail(user.name!, user.email!, user.role, profileUrl)
             logger.info({ to: user.email }, '[CLUB PROFILE] Profile completed email sent')
           }
@@ -197,7 +198,7 @@ export async function POST(request: NextRequest) {
           const user = await prisma.user.findUnique({ where: { id: session.user.id } })
           if (user) {
             const { sendProfileCompletedEmail } = await import('@/lib/email')
-            const profileUrl = `${process.env.APP_URL}/club/${newProfile.slug || newProfile.id}`
+            const profileUrl = `${SITE_URL}/club/${newProfile.slug || newProfile.id}`
             await sendProfileCompletedEmail(user.name!, user.email!, user.role, profileUrl)
             logger.info({ to: user.email }, '[CLUB PROFILE] Profile completed email sent')
           }

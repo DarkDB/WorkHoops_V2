@@ -9,6 +9,7 @@ import { trackFunnelEvent } from '@/lib/funnel-events'
 import { logEmailEvent, shouldSendEmail } from '@/lib/email-lifecycle'
 import { PHYSICAL_LIMITS } from '@/lib/physical-validations'
 import { canReceiveClubInterest } from '@/lib/agency-identity'
+import { SITE_URL } from '@/lib/site-url'
 
 const createClubLeadSchema = z.object({
   fullName: z.string().min(2, 'El nombre es requerido'),
@@ -142,7 +143,7 @@ export async function POST(request: NextRequest, context: { params: { slug: stri
           playerEmail: validatedData.email,
           playerPhone: validatedData.phone || null,
           message: validatedData.message,
-          leadsUrl: `${process.env.APP_URL || 'https://workhoops.es'}/dashboard/leads`
+          leadsUrl: `${SITE_URL}/dashboard/leads`
         })
         await logEmailEvent({
           userId: club.userId,

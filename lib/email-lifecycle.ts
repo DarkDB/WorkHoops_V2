@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma'
+import { decideReminder, type ReminderHistoryEntry } from '@/lib/email-reminders'
 
 type EmailStatus = 'sent' | 'skipped' | 'failed'
 
@@ -21,25 +22,63 @@ interface LogEmailEventParams {
   error?: string
 }
 
+async function isCategoryEnabled(userId: string, category: string) {
+  const preference = await prisma.emailPreference.findUnique({
+    where: {
+      userId_category: {
+        userId,
+        category
+      }
+    },
+    select: {
+      enabled: true
+    }
+  })
+
+  return !preference || preference.enabled
+}
+
+interface ShouldSendReminderParams {
+  userId: string
+  category: string
+  template: string
+  // Inicio del ciclo: la ultima novedad que el destinatario tiene pendiente.
+  // Una novedad posterior a los envios anteriores abre un ciclo nuevo.
+  cycleStart: Date
+  gapsHours?: number[]
+}
+
+// Recordatorios con tope: ver lib/email-reminders.ts para las reglas.
+export async function shouldSendReminder(params: ShouldSendReminderParams) {
+  const { userId, category, template, cycleStart, gapsHours } = params
+
+  if (!(await isCategoryEnabled(userId, category))) {
+    return false
+  }
+
+  const events = await prisma.emailEvent.findMany({
+    where: {
+      userId,
+      template,
+      status: { in: ['sent', 'failed'] },
+      createdAt: { gte: cycleStart }
+    },
+    select: { status: true, createdAt: true }
+  })
+
+  const history: ReminderHistoryEntry[] = events.map((event) => ({
+    status: event.status === 'failed' ? 'failed' : 'sent',
+    createdAt: event.createdAt
+  }))
+
+  return decideReminder({ now: new Date(), history, gapsHours }).allowed
+}
+
 export async function shouldSendEmail(params: ShouldSendParams) {
   const { userId, category, template, dedupeKey, minIntervalHours = 24 } = params
 
-  if (userId) {
-    const preference = await prisma.emailPreference.findUnique({
-      where: {
-        userId_category: {
-          userId,
-          category
-        }
-      },
-      select: {
-        enabled: true
-      }
-    })
-
-    if (preference && !preference.enabled) {
-      return false
-    }
+  if (userId && !(await isCategoryEnabled(userId, category))) {
+    return false
   }
 
   if (dedupeKey) {

@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { rateLimitByUser, getRateLimitHeaders } from '@/lib/rate-limit'
 import { z } from 'zod'
+import { SITE_URL } from '@/lib/site-url'
 
 export const dynamic = 'force-dynamic'
 
@@ -89,7 +90,7 @@ export async function POST(request: NextRequest) {
     // Send email notification using Resend
     try {
       const { sendInterestNotificationEmail } = await import('@/lib/email')
-      const profileUrl = `${process.env.APP_URL || 'https://workhoops.es'}/talento/perfiles/${profileId}`
+      const profileUrl = `${SITE_URL}/talento/perfiles/${profileId}`
       
       await sendInterestNotificationEmail(
         profile.user.email!,

@@ -7,6 +7,7 @@ import { createNotification } from '@/lib/notifications'
 import { trackFunnelEvent } from '@/lib/funnel-events'
 import { logEmailEvent, shouldSendEmail } from '@/lib/email-lifecycle'
 import { isPublicPlayerProfile } from '@/lib/agency-pilot-safety'
+import { SITE_URL } from '@/lib/site-url'
 
 export const dynamic = 'force-dynamic'
 
@@ -131,7 +132,7 @@ export async function POST(request: NextRequest) {
           session.user.name || 'Un club',
           type,
           message || null,
-          `${process.env.APP_URL || 'https://workhoops.es'}/talento/perfiles/${profileId}`
+          `${SITE_URL}/talento/perfiles/${profileId}`
         )
         await logEmailEvent({
           userId: talentProfile.userId,

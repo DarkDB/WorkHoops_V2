@@ -1,32 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { isCronAuthorized } from '@/lib/cron-auth'
 import { sendClubWeeklyRecruitingSummaryEmail } from '@/lib/email'
 import { logEmailEvent, shouldSendEmail } from '@/lib/email-lifecycle'
+import { hasRecentActivity } from '@/lib/email-reminders'
+import { getUnsubscribeLinks } from '@/lib/email-unsubscribe'
+import { SITE_URL } from '@/lib/site-url'
 
 export const dynamic = 'force-dynamic'
 
-function isAuthorized(request: NextRequest) {
-  const cronSecret = process.env.CRON_SECRET
-  if (!cronSecret) {
-    return true
-  }
-
-  const authHeader = request.headers.get('authorization')
-  if (authHeader === `Bearer ${cronSecret}`) {
-    return true
-  }
-
-  const vercelCron = request.headers.get('x-vercel-cron')
-  if (vercelCron === '1') {
-    return true
-  }
-
-  return false
-}
-
+// Solo se envia si esta semana ha pasado algo (lead, invitacion o talento guardado
+// nuevo o movido). Los pendientes antiguos los cubren los recordatorios, que tienen tope.
 export async function GET(request: NextRequest) {
   try {
-    if (!isAuthorized(request)) {
+    if (!isCronAuthorized(request)) {
       return NextResponse.json({ message: 'Unauthorized' }, { status: 401 })
     }
 
@@ -49,35 +36,42 @@ export async function GET(request: NextRequest) {
     })
 
     let sent = 0
-    const weekKey = new Date().toISOString().slice(0, 10)
+    let quiet = 0
+    const now = new Date()
+    const weekKey = now.toISOString().slice(0, 10)
 
     for (const club of clubs) {
-      const [newLeads, pendingInvitations, pendingShortlist] = await Promise.all([
-        prisma.clubLead.count({
-          where: {
-            clubUserId: club.id,
-            status: 'NEW'
-          }
+      const [leads, invitations, shortlist] = await Promise.all([
+        prisma.clubLead.aggregate({
+          where: { clubUserId: club.id, status: 'NEW' },
+          _count: { _all: true },
+          _max: { createdAt: true }
         }),
-        prisma.talentInvitation.count({
-          where: {
-            clubUserId: club.id,
-            status: {
-              in: ['SENT', 'VIEWED']
-            }
-          }
+        prisma.talentInvitation.aggregate({
+          where: { clubUserId: club.id, status: { in: ['SENT', 'VIEWED'] } },
+          _count: { _all: true },
+          _max: { updatedAt: true }
         }),
-        prisma.talentShortlist.count({
-          where: {
-            clubUserId: club.id,
-            status: {
-              in: ['SAVED', 'CONTACTED']
-            }
-          }
+        prisma.talentShortlist.aggregate({
+          where: { clubUserId: club.id, status: { in: ['SAVED', 'CONTACTED'] } },
+          _count: { _all: true },
+          _max: { updatedAt: true }
         })
       ])
 
+      const newLeads = leads._count._all
+      const pendingInvitations = invitations._count._all
+      const pendingShortlist = shortlist._count._all
+
       if (newLeads + pendingInvitations + pendingShortlist === 0) {
+        continue
+      }
+
+      if (!hasRecentActivity({
+        now,
+        lastActivity: [leads._max.createdAt, invitations._max.updatedAt, shortlist._max.updatedAt]
+      })) {
+        quiet += 1
         continue
       }
 
@@ -98,17 +92,7 @@ export async function GET(request: NextRequest) {
         minIntervalHours: 24 * 6
       })
 
-      if (!canSend) {
-        await logEmailEvent({
-          userId: club.id,
-          email: clubEmail,
-          category: 'club_digest',
-          template: 'club_weekly_recruiting_summary',
-          dedupeKey,
-          status: 'skipped'
-        })
-        continue
-      }
+      if (!canSend) continue
 
       try {
         await sendClubWeeklyRecruitingSummaryEmail({
@@ -117,7 +101,8 @@ export async function GET(request: NextRequest) {
           newLeads,
           pendingInvitations,
           pendingShortlist,
-          dashboardUrl: `${process.env.APP_URL || 'https://workhoops.es'}/dashboard`
+          dashboardUrl: `${SITE_URL}/dashboard`,
+          unsubscribe: getUnsubscribeLinks(club.id, 'club_digest')
         })
         await logEmailEvent({
           userId: club.id,
@@ -145,7 +130,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       success: true,
       processed: clubs.length,
-      sent
+      sent,
+      quiet
     })
   } catch (error) {
     console.error('Error in weekly club summary cron:', error)

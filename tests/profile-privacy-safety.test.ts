@@ -10,8 +10,20 @@ import * as completion from '../lib/profile-completion'
 import * as physical from '../lib/physical-validations'
 import * as technical from '../lib/onboarding-technical-validation'
 import * as recruiting from '../lib/recruiting-preferences'
+import * as siteUrl from '../lib/site-url'
+import * as cronAuth from '../lib/cron-auth'
+import * as emailReminders from '../lib/email-reminders'
+import * as emailUnsubscribe from '../lib/email-unsubscribe'
 
 type Handler = (request: Request, context?: { params: { slug: string } }) => Promise<Response>
+
+// Modulos puros (sin base de datos, sesion ni correo): las rutas usan los reales.
+const pureModules: Record<string, unknown> = {
+  '@/lib/site-url': siteUrl,
+  '@/lib/cron-auth': cronAuth,
+  '@/lib/email-reminders': emailReminders,
+  '@/lib/email-unsubscribe': emailUnsubscribe
+}
 
 // Run the actual route source with external services stubbed; no DB/auth/email is loaded.
 function loadRoute(path: string, mocks: Record<string, unknown>) {
@@ -23,6 +35,7 @@ function loadRoute(path: string, mocks: Record<string, unknown>) {
   const require = createRequire(import.meta.url)
   const mockedRequire = (name: string) => {
     if (name in mocks) return mocks[name]
+    if (name in pureModules) return pureModules[name]
     if (name.startsWith('@/') || name.startsWith('next-auth')) {
       throw new Error(`Unmocked service: ${name}`)
     }
@@ -493,8 +506,8 @@ test('engagement cron fails closed and accepts only the configured Bearer secret
       const read = async () => { reads++; return [] }
       const rejectEffect = () => { throw new Error('Unexpected cron write/email') }
       const handler = loadRoute('app/api/cron/engagement-nudges/route.ts', {
-        '@/lib/prisma': { prisma: { user: { findMany: read }, talentProfile: { findMany: read } } },
-        '@/lib/email-lifecycle': { logEmailEvent: rejectEffect, shouldSendEmail: rejectEffect },
+        '@/lib/prisma': { prisma: { user: { findMany: read }, talentInvitation: { findMany: read } } },
+        '@/lib/email-lifecycle': { logEmailEvent: rejectEffect, shouldSendEmail: rejectEffect, shouldSendReminder: rejectEffect },
         '@/lib/email': {
           sendClubRecruitingNudgeEmail: rejectEffect, sendTalentInvitationReminderEmail: rejectEffect,
           sendIncompleteClubProfileEmail: rejectEffect
@@ -507,11 +520,93 @@ test('engagement cron fails closed and accepts only the configured Bearer secret
       assert.equal(response.status, entry.allowed ? 200 : 401)
       assert.equal(reads, entry.allowed ? 3 : 0)
       assert.deepEqual(await response.json(), entry.allowed
-        ? { success: true, clubSent: 0, talentSent: 0, incompleteClubsSent: 0 }
+        ? { success: true, clubSent: 0, talentSent: 0, incompleteClubsSent: 0, heldBack: 0 }
         : { message: 'Unauthorized' })
     }
   } finally {
     if (previous === undefined) delete process.env.CRON_SECRET
     else process.env.CRON_SECRET = previous
+  }
+})
+
+test('the other email crons also fail closed: no secret, wrong secret or a spoofed x-vercel-cron header is rejected', async () => {
+  const previous = process.env.CRON_SECRET
+  try {
+    const routes = [
+      'app/api/cron/club-weekly-summary/route.ts',
+      'app/api/cron/club-no-offer-reminder/route.ts'
+    ]
+    const cases = [
+      { configured: undefined, headers: {}, allowed: false },
+      { configured: undefined, headers: { 'x-vercel-cron': '1' }, allowed: false },
+      { configured: 'test-cron-token', headers: { 'x-vercel-cron': '1' }, allowed: false },
+      { configured: 'test-cron-token', headers: { authorization: 'Bearer wrong-token' }, allowed: false },
+      { configured: 'test-cron-token', headers: { authorization: 'Bearer test-cron-token' }, allowed: true }
+    ]
+    for (const route of routes) {
+      for (const entry of cases) {
+        if (entry.configured === undefined) delete process.env.CRON_SECRET
+        else process.env.CRON_SECRET = entry.configured
+        let reads = 0
+        const read = async () => { reads++; return [] }
+        const rejectEffect = () => { throw new Error('Unexpected cron write/email') }
+        const handler = loadRoute(route, {
+          '@/lib/prisma': { prisma: { user: { findMany: read } } },
+          '@/lib/email-lifecycle': { logEmailEvent: rejectEffect, shouldSendEmail: rejectEffect },
+          '@/lib/email': {
+            sendClubWeeklyRecruitingSummaryEmail: rejectEffect, sendClubNoOfferReminderEmail: rejectEffect
+          },
+          '@/lib/logger': { default: { error: rejectEffect, info: rejectEffect } }
+        }).GET
+        const response = await handler(new Request('https://example.com/api/cron', {
+          headers: entry.headers as Record<string, string>
+        }))
+        assert.equal(response.status, entry.allowed ? 200 : 401, `${route} ${JSON.stringify(entry)}`)
+        assert.equal(reads, entry.allowed ? 1 : 0)
+      }
+    }
+  } finally {
+    if (previous === undefined) delete process.env.CRON_SECRET
+    else process.env.CRON_SECRET = previous
+  }
+})
+
+test('unsubscribe: a GET never changes preferences, a signed POST does, a forged one does not', async () => {
+  const previous = process.env.NEXTAUTH_SECRET
+  process.env.NEXTAUTH_SECRET = 'secreto-de-prueba'
+  try {
+    const writes: unknown[] = []
+    const route = loadRoute('app/api/email/unsubscribe/route.ts', {
+      '@/lib/prisma': { prisma: { emailPreference: { upsert: async (args: unknown) => { writes.push(args) } } } }
+    }) as unknown as { GET: Handler; POST: Handler }
+
+    const token = emailUnsubscribe.createUnsubscribeToken('user-1', 'talent_nudges') as string
+    const url = `https://www.workhoops.com/api/email/unsubscribe?t=${encodeURIComponent(token)}`
+
+    const get = await route.GET(new Request(url) as never)
+    assert.equal(get.status, 303)
+    assert.equal(writes.length, 0)
+
+    // Baja con un clic de Gmail: POST con el cuerpo del RFC 8058.
+    const oneClick = await route.POST(new Request(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: 'List-Unsubscribe=One-Click'
+    }) as never)
+    assert.equal(oneClick.status, 200)
+    assert.equal(writes.length, 1)
+    assert.deepEqual((writes[0] as { create: { userId: string, category: string, enabled: boolean } }).create,
+      { userId: 'user-1', category: 'talent_nudges', enabled: false, frequency: 'immediate' })
+
+    const forged = await route.POST(new Request(`${url}x`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: 'List-Unsubscribe=One-Click'
+    }) as never)
+    assert.equal(forged.status, 400)
+    assert.equal(writes.length, 1)
+  } finally {
+    if (previous === undefined) delete process.env.NEXTAUTH_SECRET
+    else process.env.NEXTAUTH_SECRET = previous
   }
 })

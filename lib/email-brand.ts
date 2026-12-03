@@ -50,7 +50,7 @@ export function emailHeader(tagline = 'Baloncesto español. Quién está libre.'
   </div>`
 }
 
-export function emailFooter(appUrl: string) {
+export function emailFooter(appUrl: string, unsubscribeUrl?: string) {
   return `
   <div style="background: ${EMAIL_COLORS.ink}; padding: 24px 28px; border-top: 4px solid ${EMAIL_COLORS.red};">
     <p style="font-family: ${EMAIL_DISPLAY_FONT}; color: ${EMAIL_COLORS.paper}; margin: 0 0 8px; font-size: 18px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">WorkHoops</p>
@@ -60,7 +60,11 @@ export function emailFooter(appUrl: string) {
     </p>
     <p style="color: ${EMAIL_COLORS.paperOnInkMuted}; font-size: 12px; line-height: 1.6; margin: 0;">
       Recibes este correo porque tienes una cuenta en WorkHoops.
-      <a href="${appUrl}/dashboard/notifications" style="color: ${EMAIL_COLORS.paper}; text-decoration: underline;">Gestionar los avisos por email</a>
+      <a href="${appUrl}/dashboard/notifications" style="color: ${EMAIL_COLORS.paper}; text-decoration: underline;">Gestionar los avisos por email</a>${
+        unsubscribeUrl
+          ? ` · <a href="${unsubscribeUrl}" style="color: ${EMAIL_COLORS.paper}; text-decoration: underline;">Dejar de recibir este tipo de aviso</a>`
+          : ''
+      }
     </p>
   </div>`
 }
