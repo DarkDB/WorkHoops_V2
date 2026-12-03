@@ -6,6 +6,7 @@ import { rateLimitByUser, getRateLimitHeaders } from '@/lib/rate-limit'
 import { z } from 'zod'
 import { trackFunnelEvent } from '@/lib/funnel-events'
 import { canContactTalent, selectPublicContactTarget } from '@/lib/agency-pilot-safety'
+import { SITE_URL } from '@/lib/site-url'
 
 export const dynamic = 'force-dynamic'
 
@@ -109,7 +110,7 @@ export async function POST(request: NextRequest) {
     // An email failure must not be reported as a successful contact.
     try {
       const { sendTalentContactEmail } = await import('@/lib/email')
-      const profileUrl = `${process.env.APP_URL || 'https://workhoops.es'}/talento/perfiles/${profileId}`
+      const profileUrl = `${SITE_URL}/talento/perfiles/${profileId}`
       
       await sendTalentContactEmail(
         profile.user.email!,

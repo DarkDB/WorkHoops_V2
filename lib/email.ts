@@ -1,9 +1,12 @@
 import { Resend } from 'resend'
 import logger from '@/lib/logger'
 import { emailHeader, emailFooter, EMAIL_DISPLAY_FONT } from '@/lib/email-brand'
+import { SITE_URL } from '@/lib/site-url'
+import { unsubscribeHeaders, type UnsubscribeLinks } from '@/lib/email-unsubscribe'
 
 let resend: Resend | null = null
-const APP_URL = process.env.APP_URL || 'https://workhoops.es'
+// Una sola direccion canonica para todos los enlaces de los correos.
+const APP_URL = SITE_URL
 const CURRENT_YEAR = new Date().getFullYear()
 
 function escapeHtml(value: string) {
@@ -1009,14 +1012,16 @@ export async function sendClubWeeklyRecruitingSummaryEmail(params: {
   pendingInvitations: number
   pendingShortlist: number
   dashboardUrl: string
+  unsubscribe?: UnsubscribeLinks | null
 }) {
-  const { clubEmail, clubName, newLeads, pendingInvitations, pendingShortlist, dashboardUrl } = params
+  const { clubEmail, clubName, newLeads, pendingInvitations, pendingShortlist, dashboardUrl, unsubscribe } = params
 
   if (!clubEmail) return null
 
   try {
     const { data, error } = await getResendClient().emails.send({
       from: 'WorkHoops <hola@workhoops.com>',
+      headers: unsubscribeHeaders(unsubscribe),
       to: [clubEmail],
       subject: `Tu resumen semanal de reclutamiento, ${clubName}`,
       html: `
@@ -1048,7 +1053,7 @@ export async function sendClubWeeklyRecruitingSummaryEmail(params: {
               </a>
             </div>
           </div>
-          ${FOOTER_HTML}
+          ${emailFooter(APP_URL, unsubscribe?.pageUrl)}
         </div>
       `
     })
@@ -1070,8 +1075,9 @@ export async function sendClubRecruitingNudgeEmail(params: {
   staleLeads: number
   staleShortlist: number
   dashboardUrl: string
+  unsubscribe?: UnsubscribeLinks | null
 }) {
-  const { clubEmail, clubName, staleLeads, staleShortlist, dashboardUrl } = params
+  const { clubEmail, clubName, staleLeads, staleShortlist, dashboardUrl, unsubscribe } = params
 
   if (!clubEmail) return null
 
@@ -1079,6 +1085,7 @@ export async function sendClubRecruitingNudgeEmail(params: {
     const safeClubName = escapeHtml(clubName)
     const { data, error } = await getResendClient().emails.send({
       from: 'WorkHoops <hola@workhoops.com>',
+      headers: unsubscribeHeaders(unsubscribe),
       to: [clubEmail],
       subject: `${safeClubName}, tienes talento pendiente por revisar`,
       html: `
@@ -1101,7 +1108,7 @@ export async function sendClubRecruitingNudgeEmail(params: {
               </a>
             </div>
           </div>
-          ${FOOTER_HTML}
+          ${emailFooter(APP_URL, unsubscribe?.pageUrl)}
         </div>
       `
     })
@@ -1119,12 +1126,14 @@ export async function sendClubRecruitingNudgeEmail(params: {
 
 export async function sendIncompleteClubProfileEmail(
   userName: string,
-  userEmail: string
+  userEmail: string,
+  unsubscribe?: UnsubscribeLinks | null
 ) {
   try {
     const safeName = escapeHtml(userName)
     const { data, error } = await getResendClient().emails.send({
       from: 'WorkHoops <hola@workhoops.com>',
+      headers: unsubscribeHeaders(unsubscribe),
       to: [userEmail],
       subject: 'Completa tu perfil en WorkHoops',
       html: `
@@ -1152,7 +1161,7 @@ export async function sendIncompleteClubProfileEmail(
             </p>
           </div>
 
-          ${FOOTER_HTML}
+          ${emailFooter(APP_URL, unsubscribe?.pageUrl)}
         </div>
       `,
     })
@@ -1175,8 +1184,9 @@ export async function sendTalentInvitationReminderEmail(params: {
   talentName: string
   pendingInvitations: number
   dashboardUrl: string
+  unsubscribe?: UnsubscribeLinks | null
 }) {
-  const { talentEmail, talentName, pendingInvitations, dashboardUrl } = params
+  const { talentEmail, talentName, pendingInvitations, dashboardUrl, unsubscribe } = params
 
   if (!talentEmail) return null
 
@@ -1184,6 +1194,7 @@ export async function sendTalentInvitationReminderEmail(params: {
     const safeTalentName = escapeHtml(talentName)
     const { data, error } = await getResendClient().emails.send({
       from: 'WorkHoops <hola@workhoops.com>',
+      headers: unsubscribeHeaders(unsubscribe),
       to: [talentEmail],
       subject: `Tienes ${pendingInvitations} ${pendingInvitations > 1 ? 'invitaciones' : 'invitación'} de clubes esperando`,
       html: `
@@ -1200,7 +1211,7 @@ export async function sendTalentInvitationReminderEmail(params: {
               </a>
             </div>
           </div>
-          ${FOOTER_HTML}
+          ${emailFooter(APP_URL, unsubscribe?.pageUrl)}
         </div>
       `
     })
@@ -1221,8 +1232,9 @@ export async function sendClubNoOfferReminderEmail(params: {
   clubEmail: string
   clubName: string
   publishUrl: string
+  unsubscribe?: UnsubscribeLinks | null
 }) {
-  const { clubEmail, clubName, publishUrl } = params
+  const { clubEmail, clubName, publishUrl, unsubscribe } = params
 
   if (!clubEmail) return null
 
@@ -1230,6 +1242,7 @@ export async function sendClubNoOfferReminderEmail(params: {
     const safeClubName = escapeHtml(clubName)
     const { data, error } = await getResendClient().emails.send({
       from: 'WorkHoops <hola@workhoops.com>',
+      headers: unsubscribeHeaders(unsubscribe),
       to: [clubEmail],
       subject: '¿Tu club ya tiene jugadores mirando? Publica tu primera oferta gratis',
       html: `
@@ -1265,7 +1278,7 @@ export async function sendClubNoOfferReminderEmail(params: {
               Cualquier duda, responde a este email y te ayudamos.
             </p>
           </div>
-          ${FOOTER_HTML}
+          ${emailFooter(APP_URL, unsubscribe?.pageUrl)}
         </div>
       `
     })

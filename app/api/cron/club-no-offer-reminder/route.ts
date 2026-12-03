@@ -1,35 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { sendClubNoOfferReminderEmail } from '@/lib/email'
+import { isCronAuthorized } from '@/lib/cron-auth'
 import { logEmailEvent, shouldSendEmail } from '@/lib/email-lifecycle'
+import { getUnsubscribeLinks } from '@/lib/email-unsubscribe'
+import { SITE_URL } from '@/lib/site-url'
 import logger from '@/lib/logger'
 
 export const dynamic = 'force-dynamic'
 
-const APP_URL = process.env.APP_URL || 'https://workhoops.es'
-
-function isAuthorized(request: NextRequest) {
-  const cronSecret = process.env.CRON_SECRET
-  if (!cronSecret) return true
-
-  const authHeader = request.headers.get('authorization')
-  if (authHeader === `Bearer ${cronSecret}`) return true
-
-  if (request.headers.get('x-vercel-cron') === '1') return true
-
-  return false
-}
-
 export async function GET(request: NextRequest) {
   try {
-    if (!isAuthorized(request)) {
+    if (!isCronAuthorized(request)) {
       return NextResponse.json({ message: 'Unauthorized' }, { status: 401 })
     }
 
     const now = new Date()
-    // Clubs registered between 23h and 25h ago (1h window to avoid double-sending)
-    const windowStart = new Date(now.getTime() - 25 * 60 * 60 * 1000)
-    const windowEnd = new Date(now.getTime() - 23 * 60 * 60 * 1000)
+    // Clubes registrados hace entre 24h y 48h. El cron corre una vez al dia, asi que la
+    // ventana tiene que cubrir 24h enteras; con una mas corta la mayoria no entraba nunca.
+    // El dedupeKey por club garantiza un solo envio.
+    const windowStart = new Date(now.getTime() - 48 * 60 * 60 * 1000)
+    const windowEnd = new Date(now.getTime() - 24 * 60 * 60 * 1000)
 
     // Find clubs registered in the window with NO active opportunities
     const clubsWithoutOffers = await prisma.user.findMany({
@@ -40,6 +31,9 @@ export async function GET(request: NextRequest) {
           gte: windowStart,
           lte: windowEnd,
         },
+        // Solo clubes con perfil creado: los que aun no lo tienen reciben el aviso de
+        // perfil incompleto, y dos correos el mismo dia serian demasiado.
+        clubAgencyProfile: { isNot: null },
         // No opportunities at all, or no active ones
         opportunities: {
           none: {
@@ -84,21 +78,14 @@ export async function GET(request: NextRequest) {
 
         if (!canSend) {
           skipped++
-          await logEmailEvent({
-            userId: club.id,
-            email: recipientEmail,
-            category: 'onboarding',
-            template: 'club_no_offer_24h',
-            dedupeKey,
-            status: 'skipped',
-          })
           continue
         }
 
         await sendClubNoOfferReminderEmail({
           clubEmail: recipientEmail,
           clubName,
-          publishUrl: `${APP_URL}/publicar?ref=reminder`,
+          publishUrl: `${SITE_URL}/publicar?ref=reminder`,
+          unsubscribe: getUnsubscribeLinks(club.id, 'onboarding'),
         })
 
         await logEmailEvent({
@@ -114,6 +101,15 @@ export async function GET(request: NextRequest) {
         logger.info({ clubId: club.id, email: recipientEmail }, 'Club no-offer 24h reminder sent')
       } catch (err) {
         errors.push(`club:${club.id}`)
+        await logEmailEvent({
+          userId: club.id,
+          email: recipientEmail,
+          category: 'onboarding',
+          template: 'club_no_offer_24h',
+          dedupeKey: `club-no-offer-24h:${club.id}`,
+          status: 'failed',
+          error: err instanceof Error ? err.message : 'Unknown error',
+        })
         logger.error({ err, clubId: club.id }, 'Failed to send club no-offer reminder')
       }
     }

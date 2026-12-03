@@ -26,6 +26,7 @@ import ApplyButton from './ApplyButton'
 import FavoriteButton from './FavoriteButton'
 import ShareButton from './ShareButton'
 import { formatDate, toValidDate } from '@/lib/utils'
+import { SITE_URL } from '@/lib/site-url'
 
 interface PageProps {
   params: {
@@ -302,7 +303,7 @@ export default async function OpportunityDetailPage({ params }: PageProps) {
               )}
               <ShareButton
                 opportunityTitle={opportunity.title}
-                opportunityUrl={`${process.env.APP_URL || 'https://workhoops.es'}/oportunidades/${opportunity.slug}`}
+                opportunityUrl={`${SITE_URL}/oportunidades/${opportunity.slug}`}
               />
             </div>
           </div>

@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import { calculateCoachProfileCompletion } from '@/lib/profile-completion'
+import { SITE_URL } from '@/lib/site-url'
 
 const coachProfileSchema = z.object({
   fullName: z.string().optional(),
@@ -162,7 +163,7 @@ export async function POST(request: NextRequest) {
           const user = await prisma.user.findUnique({ where: { id: session.user.id } })
           if (user) {
             const { sendProfileCompletedEmail } = await import('@/lib/email')
-            const profileUrl = `${process.env.APP_URL}/talento/perfiles/${updatedProfile.id}`
+            const profileUrl = `${SITE_URL}/talento/perfiles/${updatedProfile.id}`
             await sendProfileCompletedEmail(user.name!, user.email!, user.role, profileUrl)
             console.log('[COACH PROFILE] Profile completed email sent to:', user.email)
           }
@@ -191,7 +192,7 @@ export async function POST(request: NextRequest) {
           const user = await prisma.user.findUnique({ where: { id: session.user.id } })
           if (user) {
             const { sendProfileCompletedEmail } = await import('@/lib/email')
-            const profileUrl = `${process.env.APP_URL}/talento/perfiles/${newProfile.id}`
+            const profileUrl = `${SITE_URL}/talento/perfiles/${newProfile.id}`
             await sendProfileCompletedEmail(user.name!, user.email!, user.role, profileUrl)
             console.log('[COACH PROFILE] Profile completed email sent to:', user.email)
           }

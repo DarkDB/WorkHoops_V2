@@ -8,6 +8,7 @@ import { calculateTalentProfileCompletion } from '@/lib/profile-completion'
 import { normalizeOptionalNumber, PHYSICAL_LIMITS, validateNumberRange } from '@/lib/physical-validations'
 import { parseWingspanCm, WINGSPAN_FORMAT_ERROR } from '@/lib/onboarding-technical-validation'
 import { COUNTRY_OPTIONS } from '@/lib/recruiting-preferences'
+import { SITE_URL } from '@/lib/site-url'
 
 // Esquema de validación para el onboarding
 const profileOnboardingSchema = z.object({
@@ -230,7 +231,7 @@ export async function POST(request: NextRequest) {
           const user = await prisma.user.findUnique({ where: { id: session.user.id } })
           if (user) {
             const { sendProfileCompletedEmail } = await import('@/lib/email')
-            const profileUrl = `${process.env.APP_URL}/talento/perfiles/${updatedProfile.id}`
+            const profileUrl = `${SITE_URL}/talento/perfiles/${updatedProfile.id}`
             await sendProfileCompletedEmail(user.name!, user.email!, user.role, profileUrl)
             console.log('[PROFILE] Profile completed email sent to:', user.email)
           }
@@ -330,7 +331,7 @@ export async function POST(request: NextRequest) {
           const user = await prisma.user.findUnique({ where: { id: session.user.id } })
           if (user) {
             const { sendProfileCompletedEmail } = await import('@/lib/email')
-            const profileUrl = `${process.env.APP_URL}/talento/perfiles/${newProfile.id}`
+            const profileUrl = `${SITE_URL}/talento/perfiles/${newProfile.id}`
             await sendProfileCompletedEmail(user.name!, user.email!, user.role, profileUrl)
             console.log('[PROFILE] Profile completed email sent to:', user.email)
           }
