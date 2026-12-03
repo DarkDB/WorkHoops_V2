@@ -5,6 +5,7 @@ import { prisma } from '@/lib/prisma'
 import { rateLimitByIP } from '@/lib/rate-limit'
 import { normalizePlanType } from '@/lib/entitlements'
 import { logEmailEvent, shouldSendEmail } from '@/lib/email-lifecycle'
+import { trackFunnelEvent } from '@/lib/funnel-events'
 
 export const dynamic = 'force-dynamic'
 
@@ -95,6 +96,8 @@ export async function POST(request: NextRequest) {
         // DO NOT include passwordHash
       }
     })
+
+    await trackFunnelEvent({ eventName: 'user_registered', userId: user.id, role: user.role })
 
     // ========== SEND WELCOME EMAIL (non-blocking) ==========
     try {

@@ -4,6 +4,7 @@ import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import { resolveEntitlements } from '@/lib/entitlements'
+import { trackFunnelEvent } from '@/lib/funnel-events'
 
 export const dynamic = 'force-dynamic'
 
@@ -262,6 +263,13 @@ export async function POST(request: NextRequest) {
         authorId: session.user.id,
         organizationId: organization.id
       }
+    })
+
+    await trackFunnelEvent({
+      eventName: 'opportunity_published',
+      userId: session.user.id,
+      role: session.user.role,
+      metadata: { opportunityId: opportunity.id, status: opportunity.status }
     })
 
     return NextResponse.json({

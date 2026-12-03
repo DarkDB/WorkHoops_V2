@@ -175,6 +175,25 @@ export default function AdminDashboard({
           </CardContent>
         </Card>
 
+        <Card className="hover: transition-shadow border-2 border-hot">
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Briefcase className="w-5 h-5 mr-2 text-hot" />
+              Oferta rápida y enlaces
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-ink-soft mb-4">
+              Convierte el anuncio de un club en una oferta y genera enlaces con seguimiento por club.
+            </p>
+            <Link href="/admin/oferta-rapida">
+              <Button className="w-full bg-workhoops-accent hover:bg-hot-deep">
+                Abrir
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+
         <Card className="hover: transition-shadow border-2 border-official">
           <CardHeader>
             <CardTitle className="flex items-center">

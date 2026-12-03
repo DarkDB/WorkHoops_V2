@@ -264,6 +264,7 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
     countOpportunitiesThisWeek(),
   ])
 
+  const hasFilters = !!(searchParams.search || searchParams.type || searchParams.level || searchParams.city || searchParams.includeExpired === 'true')
   const GUEST_LIMIT = 6
   const visibleOpportunities = !session ? opportunities.slice(0, GUEST_LIMIT) : opportunities
   const hiddenCount = !session ? Math.max(0, pagination.total - GUEST_LIMIT) : 0
@@ -358,19 +359,33 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
         {/* Opportunities grid */}
         <Suspense fallback={<OpportunitiesLoading />}>
           {opportunities.length === 0 ? (
-            <div className="text-center py-16 space-y-4">
+            <div className="text-center py-16 space-y-4 max-w-xl mx-auto">
               <Inbox className="w-12 h-12 text-ink-soft mx-auto" />
-              <h3 className="text-xl font-semibold text-ink">No se encontraron oportunidades</h3>
-              <p className="text-ink-soft">
-                {searchParams.search || searchParams.type || searchParams.level || searchParams.city
-                  ? 'Prueba a ajustar los filtros de búsqueda para ver más resultados'
-                  : 'Sé el primero en publicar una oferta en esta categoría'}
-              </p>
-              <Link href="/publicar">
-                <Button className="bg-workhoops-accent hover:bg-workhoops-accent-hover mt-2">
-                  Publicar oferta
-                </Button>
-              </Link>
+              {hasFilters ? (
+                <>
+                  <h3 className="text-xl font-semibold text-ink">No hay ofertas con esos filtros</h3>
+                  <p className="text-ink-soft">Prueba a ajustar la búsqueda para ver más resultados.</p>
+                  <Link href="/oportunidades">
+                    <Button variant="outline" className="mt-2">Quitar filtros</Button>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <h3 className="text-xl font-semibold text-ink">Ahora mismo no hay ofertas abiertas</h3>
+                  <p className="text-ink-soft">
+                    Los clubes publican a lo largo de la temporada. Si buscas equipo, deja tu ficha hecha y te encuentran ellos.
+                    Si eres un club, publica lo que necesitas y lo verán los jugadores que ya están en WorkHoops.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                    <Link href="/auth/register?role=jugador">
+                      <Button className="w-full sm:w-auto">Crear mi ficha de jugador</Button>
+                    </Link>
+                    <Link href="/publicar">
+                      <Button variant="outline" className="w-full sm:w-auto">Publicar una oferta</Button>
+                    </Link>
+                  </div>
+                </>
+              )}
             </div>
           ) : (
             <>
