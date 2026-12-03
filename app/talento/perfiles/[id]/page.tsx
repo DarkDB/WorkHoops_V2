@@ -4,6 +4,7 @@ import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { Navbar } from '@/components/shared/Navbar'
+import { ProfileViewTracker } from '@/components/public-profile/ProfileViewTracker'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -282,6 +283,7 @@ export default async function TalentProfileDetailPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-paper-deep">
+      <ProfileViewTracker profileUserId={profile.user.id} profileType={isCoach ? 'entrenador' : 'jugador'} />
       <Navbar />
       
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

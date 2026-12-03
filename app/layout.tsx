@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import { NextAuthProvider } from '@/components/providers/NextAuthProvider'
 import { Footer } from '@/components/shared/Footer'
+import { RefCapture } from '@/components/shared/RefCapture'
 import { Toaster } from 'sonner'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -89,6 +90,7 @@ export default function RootLayout({
               duration: 4000,
             }}
           />
+          <RefCapture />
           <Analytics />
           <SpeedInsights />
         </NextAuthProvider>
