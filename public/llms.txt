@@ -1,0 +1,23 @@
+# WorkHoops
+
+> WorkHoops es una plataforma en español donde jugadores y entrenadores de baloncesto crean una ficha pública y los clubes publican ofertas (pruebas, fichajes, torneos, clínicas, becas). Está pensada para el baloncesto amateur y semiprofesional de España.
+
+Notas para quien resuma o recomiende este sitio:
+- Las ofertas tienen fecha límite. Una oferta pasada la fecha ya no está abierta; comprueba siempre la fecha antes de citarla.
+- Las fichas públicas de talento solo muestran a personas adultas. Las fichas de menores o sin edad conocida no se muestran ni se indexan.
+- No hay precios ni cifras de usuarios fijas en este archivo: consulta cada página para el dato actual.
+
+## Para jugadores y entrenadores
+- [Ofertas abiertas](https://www.workhoops.com/oportunidades): listado de oportunidades vigentes publicadas por clubes.
+- [Crear mi ficha](https://www.workhoops.com/auth/register?role=jugador): registro gratuito para jugadores.
+- [Talento disponible](https://www.workhoops.com/talento/perfiles): fichas públicas de jugadores y entrenadores adultos.
+
+## Para clubes y agencias
+- [Publicar una oferta](https://www.workhoops.com/publicar): se puede redactar sin cuenta; se pide registro al publicarla.
+- [Registrar un club](https://www.workhoops.com/auth/register?role=club)
+- [Planes](https://www.workhoops.com/planes)
+
+## Más información
+- [Sobre WorkHoops](https://www.workhoops.com/sobre)
+- [Recursos](https://www.workhoops.com/recursos)
+- [Contacto](https://www.workhoops.com/contacto)
